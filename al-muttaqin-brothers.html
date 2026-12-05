@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Al Muttaqin Brothers — Pilar 02 Majelis Ta'lim Al Muttaqin</title>
+  <meta name="description" content="Portal Resmi Al Muttaqin Brothers — Sub-Elemen Pergerakan Remaja Putra, Pemuda & Kaderisasi Kepemimpinan Majelis Ta'lim Al Muttaqin. Energi Muda, Jembatan Generasi." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ========================================================================
+       AL MUTTAQIN BROTHERS — VISUAL IDENTITY SYSTEM (BRAND GUIDELINE V1.0)
+       Palette 60-30-10:
+       - Deep Slate Charcoal : #1E293B (35% - Dominan Gelap)
+       - Warm Cream Ivory    : #F8F5EB (25% - Dominan Terang)
+       - Muttaqin Emerald    : #0B6B3A (30% - Pengikat Induk)
+       - Waqar Amber Gold    : #D4A037 (7%  - Aksen Kemuliaan)
+       - Terracotta Energy   : #C86D2D (3%  - Aksen Dinamika / CTA)
+       Geometry: Sharp 90° & 45° Chamfer, Directional Kufi 45° Lines, Octagonal Crest
+       ======================================================================== */
+    :root {
+      --bro-slate: #1E293B;
+      --bro-slate-dark: #0F172A;
+      --bro-ivory: #F8F5EB;
+      --bro-ivory-alt: #EFECE0;
+      --bro-emerald: #0B6B3A;
+      --bro-emerald-dark: #084E2A;
+      --bro-gold: #D4A037;
+      --bro-terracotta: #C86D2D;
+      --bro-ink: #1A2230;
+      --bro-muted: #526071;
+      --bro-border: rgba(30, 41, 59, 0.16);
+      --font-display: 'Plus Jakarta Sans', 'Montserrat', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-arab: 'Amiri', serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--bro-ivory);
+      color: var(--bro-ink);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* TOP ACCENT BAR */
+    .top-brand-bar {
+      height: 4px;
+      background: linear-gradient(90deg, var(--bro-slate) 0%, var(--bro-emerald) 45%, var(--bro-gold) 78%, var(--bro-terracotta) 100%);
+    }
+
+    /* ECOSYSTEM CROSS-PILLAR SWITCHER BAR (SHARP BROTHERS THEME) */
+    .eco-switcher-bar {
+      background: var(--bro-slate-dark);
+      border-bottom: 2px solid var(--bro-gold);
+      font-family: var(--font-display);
+      font-size: 0.74rem;
+      color: #E2E8F0;
+    }
+    .eco-switcher-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 8px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .eco-switcher-label {
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--bro-gold);
+      font-size: 0.7rem;
+    }
+    .eco-switcher-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .eco-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border: 1px solid rgba(212, 160, 55, 0.38);
+      color: #E2E8F0;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.72rem;
+      letter-spacing: 0.02em;
+      transition: all 0.18s ease;
+    }
+    .eco-pill:hover {
+      border-color: var(--bro-gold);
+      background: rgba(212, 160, 55, 0.16);
+      color: #FFFFFF;
+    }
+    .eco-pill.current {
+      background: var(--bro-gold);
+      border-color: var(--bro-gold);
+      color: var(--bro-slate-dark);
+      font-weight: 800;
+    }
+    .eco-pill.soon { opacity: 0.6; border-style: dashed; }
+
+    /* STICKY HEADER */
+    header.site-header {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(248, 245, 235, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--bro-slate);
+    }
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--bro-slate);
+    }
+    .brand-emblem {
+      width: 44px;
+      height: 44px;
+      background: var(--bro-slate);
+      border: 2px solid var(--bro-gold);
+      display: grid;
+      place-items: center;
+      clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px);
+      flex-shrink: 0;
+    }
+    .brand-text-wrap {
+      border-left: 2px solid var(--bro-gold);
+      padding-left: 12px;
+    }
+    .brand-parent {
+      font-family: var(--font-display);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--bro-emerald);
+    }
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: var(--bro-slate);
+      line-height: 1.15;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--bro-slate);
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 4px 0;
+      border-bottom: 2px solid transparent;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .nav-links a:hover {
+      color: var(--bro-emerald);
+      border-bottom-color: var(--bro-terracotta);
+    }
+    .nav-cta {
+      background: var(--bro-terracotta);
+      color: #FFFFFF !important;
+      padding: 8px 14px !important;
+      border: none !important;
+      clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+    }
+    .nav-cta:hover { background: #A9571F; }
+
+    /* CONTAINER & SECTION BASE */
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 18px; }
+    section { padding: 64px 0; position: relative; }
+    .section-dark { background: var(--bro-slate); color: var(--bro-ivory); }
+    .section-alt { background: var(--bro-ivory-alt); }
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--bro-emerald);
+      margin-bottom: 10px;
+    }
+    .section-dark .section-kicker { color: var(--bro-gold); }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      margin-bottom: 12px;
+      color: var(--bro-slate);
+    }
+    .section-dark .section-title { color: #FFFFFF; }
+    .section-desc {
+      max-width: 720px;
+      color: var(--bro-muted);
+      font-size: 0.96rem;
+      margin-bottom: 28px;
+    }
+    .section-dark .section-desc { color: #CBD5E1; }
+
+    /* HERO SECTION — 45° DIRECTIONAL KUFI SUPERGRAPHIC */
+    .hero {
+      background:
+        repeating-linear-gradient(
+          -45deg,
+          rgba(212, 160, 55, 0.05) 0px,
+          rgba(212, 160, 55, 0.05) 2px,
+          transparent 2px,
+          transparent 18px
+        ),
+        linear-gradient(135deg, var(--bro-slate-dark) 0%, var(--bro-slate) 58%, var(--bro-emerald-dark) 100%);
+      color: var(--bro-ivory);
+      padding: 68px 0 60px;
+      border-bottom: 4px solid var(--bro-gold);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .badge-sharp {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1px solid var(--bro-gold);
+      background: rgba(212, 160, 55, 0.14);
+      color: var(--bro-gold);
+    }
+    .badge-emerald {
+      border-color: #34D399;
+      background: rgba(11, 107, 58, 0.45);
+      color: #D1FAE5;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4.2vw, 3.1rem);
+      font-weight: 800;
+      line-height: 1.12;
+      margin-bottom: 12px;
+      color: #FFFFFF;
+    }
+    .hero h1 span { color: var(--bro-gold); }
+    .hero-tagline {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #FDE68A;
+      margin-bottom: 14px;
+      letter-spacing: 0.02em;
+    }
+    .hero-sub {
+      color: #CBD5E1;
+      font-size: 0.96rem;
+      max-width: 600px;
+      margin-bottom: 24px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .btn-sharp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      font-family: var(--font-display);
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s ease, background 0.2s ease;
+      clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+    }
+    .btn-sharp:hover { transform: translateY(-2px); }
+    .btn-terracotta { background: var(--bro-terracotta); color: #FFFFFF; }
+    .btn-terracotta:hover { background: #B15B20; }
+    .btn-gold { background: var(--bro-gold); color: var(--bro-slate-dark); }
+    .btn-gold:hover { background: #E3B249; }
+    .btn-outline-light {
+      background: transparent;
+      color: #FFFFFF;
+      border: 1.5px solid rgba(248, 245, 235, 0.55);
+      clip-path: none;
+    }
+    .btn-outline-light:hover { border-color: var(--bro-gold); color: var(--bro-gold); }
+
+    .hero-card {
+      background: rgba(15, 23, 42, 0.88);
+      border: 2px solid var(--bro-gold);
+      padding: 24px;
+      position: relative;
+    }
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      top: 6px; left: 6px; right: 6px; bottom: 6px;
+      border: 1px solid rgba(212, 160, 55, 0.3);
+      pointer-events: none;
+    }
+    .hero-card-title {
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--bro-gold);
+      margin-bottom: 14px;
+    }
+    .pillar-dna-item {
+      border-left: 3px solid var(--bro-emerald);
+      padding: 8px 0 8px 12px;
+      margin-bottom: 10px;
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .pillar-dna-item strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      color: #FFFFFF;
+    }
+    .pillar-dna-item span { font-size: 0.8rem; color: #CBD5E1; }
+
+    .cms-sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      padding: 4px 10px;
+      font-size: 0.72rem;
+      background: rgba(11, 107, 58, 0.35);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: #A7F3D0;
+    }
+
+    /* CARDS & GRIDS (SHARP 90° / CHAMFER) */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .grid-auto { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
+
+    .card-sharp {
+      background: #FFFFFF;
+      border: 1.5px solid var(--bro-border);
+      border-top: 4px solid var(--bro-slate);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card-sharp:hover {
+      transform: translateY(-3px);
+      border-top-color: var(--bro-terracotta);
+      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.09);
+    }
+    .card-code {
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--bro-emerald);
+    }
+    .card-sharp h3 {
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--bro-slate);
+      line-height: 1.3;
+    }
+    .card-sharp p { font-size: 0.88rem; color: var(--bro-muted); }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
+    .tag-chip {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      background: var(--bro-ivory);
+      border: 1px solid var(--bro-border);
+      color: var(--bro-slate);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .tag-chip.live { background: #DCFCE7; border-color: #16A34A; color: #166534; }
+    .tag-chip.roadmap { background: #FEF3C7; border-color: var(--bro-gold); color: #92400E; }
+
+    /* SCHEDULE TABLE */
+    .table-wrap { overflow-x: auto; border: 1.5px solid var(--bro-slate); background: #FFFFFF; }
+    table.schedule-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    table.schedule-table th {
+      background: var(--bro-slate);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-size: 0.74rem;
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 2px solid var(--bro-gold);
+    }
+    table.schedule-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--bro-border);
+      vertical-align: top;
+    }
+    table.schedule-table tr:nth-child(even) td { background: #FAF8F2; }
+
+    /* MERCH SVG VISUAL BOX */
+    .merch-svg-box {
+      height: 148px;
+      background: linear-gradient(135deg, var(--bro-slate) 0%, #273549 100%);
+      border: 1px solid rgba(212, 160, 55, 0.45);
+      display: grid;
+      place-items: center;
+      margin-bottom: 6px;
+      position: relative;
+      overflow: hidden;
+    }
+    .merch-svg-box svg { width: 96px; height: 96px; }
+
+    /* GALLERY CARDS */
+    .gallery-card {
+      background: #0F172A;
+      border: 1.5px solid rgba(212, 160, 55, 0.45);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.2s ease;
+    }
+    .gallery-card:hover { transform: translateY(-3px); border-color: var(--bro-gold); }
+    .gallery-img-wrap {
+      aspect-ratio: 16/10;
+      background: #1E293B;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+    }
+    .gallery-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .gallery-body { padding: 16px; }
+    .gallery-body h3 { font-family: var(--font-display); font-size: 0.98rem; color: #FFFFFF; margin-bottom: 6px; }
+    .gallery-body p { font-size: 0.82rem; color: #CBD5E1; }
+
+    /* TRACKER 100 POIN */
+    .tracker-box {
+      background: #FFFFFF;
+      border: 2px solid var(--bro-slate);
+      padding: 26px;
+    }
+    .tracker-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      border-bottom: 2px solid var(--bro-ivory-alt);
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+    }
+    .tracker-score {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--bro-emerald);
+    }
+    .tracker-bar-bg {
+      width: 100%;
+      height: 12px;
+      background: var(--bro-ivory-alt);
+      border: 1px solid var(--bro-border);
+      margin-bottom: 18px;
+    }
+    .tracker-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--bro-emerald) 0%, var(--bro-gold) 70%, var(--bro-terracotta) 100%);
+      transition: width 0.25s ease;
+    }
+    .tracker-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .tracker-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px;
+      border: 1px solid var(--bro-border);
+      background: var(--bro-ivory);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .tracker-item.checked {
+      background: #ECFDF5;
+      border-color: var(--bro-emerald);
+    }
+    .tracker-item input { margin-top: 4px; width: 18px; height: 18px; accent-color: var(--bro-emerald); }
+    .tracker-pts {
+      margin-left: auto;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.78rem;
+      color: var(--bro-terracotta);
+      white-space: nowrap;
+    }
+
+    /* AUDIO & ADAB BOX */
+    .adab-banner {
+      background: var(--bro-slate-dark);
+      color: var(--bro-ivory);
+      border-left: 6px solid var(--bro-gold);
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    /* MODAL LIGHTBOX */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.88);
+      display: none;
+      place-items: center;
+      z-index: 200;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal-content {
+      background: #FFFFFF;
+      max-width: 860px;
+      width: 100%;
+      border: 2px solid var(--bro-gold);
+      padding: 18px;
+      position: relative;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .modal-close {
+      position: absolute;
+      top: 10px; right: 12px;
+      background: var(--bro-slate);
+      color: #FFFFFF;
+      border: none;
+      width: 34px; height: 34px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+    .modal-content img { width: 100%; height: auto; display: block; margin-bottom: 12px; }
+
+    /* FOOTER */
+    footer.site-footer {
+      background: var(--bro-slate-dark);
+      color: #CBD5E1;
+      border-top: 4px solid var(--bro-gold);
+      padding: 48px 0 28px;
+      font-size: 0.86rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 28px;
+      margin-bottom: 28px;
+    }
+    .footer-title {
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--bro-gold);
+      margin-bottom: 12px;
+    }
+    .footer-list { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+    .footer-list a { color: #CBD5E1; text-decoration: none; }
+    .footer-list a:hover { color: var(--bro-gold); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: #94A3B8;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid, .grid-3, .grid-2, .tracker-list, .adab-banner, .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links { display: none; }
+    }
+  </style>
+  <script src="brothers-cms-config.js"></script>
+  <script src="ecosystem-nav.js" defer></script>
+</head>
+<body>
+  <div class="top-brand-bar"></div>
+
+  <!-- CENTRALIZED ECOSYSTEM SWITCHER BAR -->
+  <nav class="eco-switcher-bar" data-current-portal="brothers" aria-label="Navigasi Lintas 6 Portal Al Muttaqin">
+    <div class="eco-switcher-inner">
+      <span class="eco-switcher-label">Ekosistem 5 Pilar Majelis Ta'lim Al Muttaqin</span>
+      <div class="eco-switcher-links">
+        <a class="eco-pill" href="index.html">🏛️ Portal Induk</a>
+        <a class="eco-pill" href="https://ahmadizzuddinalqosam-bot.github.io/al-muttaqin-kids/" target="_blank" rel="noopener">Kids ↗</a>
+        <span class="eco-pill current" aria-current="page">Brothers</span>
+        <a class="eco-pill" href="al-muttaqin-sisters.html">Sisters</a>
+        <a class="eco-pill" href="al-muttaqin-mothers.html">Mothers</a>
+        <a class="eco-pill" href="al-muttaqin-fathers.html">Fathers</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- STICKY HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-lockup" href="#top">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 64 64" fill="none">
+            <polygon points="32,4 40,14 54,14 50,28 60,36 50,44 54,58 40,54 32,62 24,54 10,58 14,44 4,36 14,28 10,14 24,14" stroke="#D4A037" stroke-width="2.5" fill="rgba(11,107,58,0.6)"/>
+            <path d="M22 44V33C22 27.5 26.5 23 32 23C37.5 23 42 27.5 42 33V44H22Z" fill="#F8F5EB"/>
+            <rect x="44" y="24" width="4" height="20" fill="#D4A037"/>
+            <path d="M32 16C30.4 17.5 30.4 19.8 32 21C30.8 20.6 29.8 19.3 30 17.8C30.2 16.9 31 16.2 32 16Z" fill="#D4A037"/>
+          </svg>
+        </div>
+        <div class="brand-text-wrap">
+          <div class="brand-parent">Majelis Ta'lim Al Muttaqin • Pilar 02</div>
+          <div class="brand-title">AL MUTTAQIN BROTHERS</div>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="#tier">3 Tier</a>
+        <a href="#program">Program</a>
+        <a href="#jadwal">Jadwal</a>
+        <a href="#buku">Modul A5</a>
+        <a href="#merch">Merch</a>
+        <a href="#galeri">Galeri</a>
+        <a href="#tracker" class="nav-cta">Tracker 100 Poin</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-badges">
+          <span class="badge-sharp">PILAR 02 • REMAJA PUTRA & PEMUDA (13–28 THN)</span>
+          <span class="badge-sharp badge-emerald">PUTRA-ONLY • ZERO IKHTILAT</span>
+        </div>
+        <h1>AL MUTTAQIN <span>BROTHERS</span></h1>
+        <div class="hero-tagline" id="heroTagline">“Energi Muda, Jembatan Generasi”</div>
+        <p class="hero-sub" id="heroSub">
+          Sub-elemen pergerakan remaja putra, pemuda, dan kaderisasi kepemimpinan di bawah naungan Majelis Ta'lim Al Muttaqin — menghubungkan pengayoman Al Muttaqin Fathers dengan binaan adik-adik Kisah Al-Muttaqin dalam manhaj Ahlussunnah wal Jama'ah Mazhab Syafi'i.
+        </p>
+        <div class="hero-actions">
+          <a class="btn-sharp btn-terracotta" href="#program">Jelajahi 5 Program</a>
+          <a class="btn-sharp btn-gold" href="#tracker">Isi Tracker 100 Poin</a>
+          <a class="btn-sharp btn-outline-light" href="https://wa.me/6285171108518?text=Assalamu'alaikum%2C%20saya%20ingin%20bergabung%20dengan%20Al%20Muttaqin%20Brothers." target="_blank" rel="noopener">Gabung via WhatsApp ↗</a>
+        </div>
+        <div class="cms-sync-pill" id="cmsStatusBadge">⚡ Mode Standar v1.0 • Siap Auto-Sync Google Sheets</div>
+      </div>
+
+      <div class="hero-card">
+        <div class="hero-card-title">3 Pilar Karakter Brand DNA</div>
+        <div class="pillar-dna-item">
+          <strong>01. Brotherhood (Solid & Setia Kawan)</strong>
+          <span>Persaudaraan sejati berbasis iman & ukhuwah tanpa sekat status sosial, merangkul kawan baru tanpa geng tertutup.</span>
+        </div>
+        <div class="pillar-dna-item">
+          <strong>02. Courageous (Berani & Beradab)</strong>
+          <span>Tegas memegang prinsip syariat di tengah arus zaman sembari menjaga takzim kepada guru dan orang tua.</span>
+        </div>
+        <div class="pillar-dna-item">
+          <strong>03. Progressive (Adaptif & Berakar Syar'i)</strong>
+          <span>Cakap memanfaatkan teknologi, desain modern, dan literasi digital tanpa melepaskan sanad Mazhab Syafi'i.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 TIER PERSONA -->
+  <section id="tier">
+    <div class="container">
+      <div class="section-kicker">Segmentasi Pembinaan</div>
+      <h2 class="section-title">3 Tier Persona Pemuda Al Muttaqin</h2>
+      <p class="section-desc">Setiap jenjang usia mendapat pendampingan yang relevan—dari lingkaran pertemanan positif pelajar hingga kaderisasi kepemimpinan dan persiapan pra-nikah.</p>
+      <div class="grid-3" id="tierGrid"></div>
+    </div>
+  </section>
+
+  <!-- 5 PROGRAM UTAMA -->
+  <section class="section-alt" id="program">
+    <div class="container">
+      <div class="section-kicker">Pilar Pergerakan</div>
+      <h2 class="section-title">5 Program Utama Al Muttaqin Brothers</h2>
+      <p class="section-desc">Dirancang menggabungkan ketangguhan aqidah, kesehatan fisik syar'i, pengabdian sosial, dan kecakapan media dakwah modern.</p>
+      <div class="grid-auto" id="programGrid"></div>
+    </div>
+  </section>
+
+  <!-- JADWAL KEGIATAN -->
+  <section id="jadwal">
+    <div class="container">
+      <div class="section-kicker">Agenda Rutin</div>
+      <h2 class="section-title">Jadwal Kegiatan & Forum Pemuda</h2>
+      <p class="section-desc">Seluruh kegiatan kajian dan pembinaan dipusatkan di Musholla Al-Muttaqin (Jl. H. Djairi No. 171, Rawa Buaya) dengan pemisahan ruang mutlak (Putra-Only).</p>
+      <div class="table-wrap">
+        <table class="schedule-table">
+          <thead>
+            <tr>
+              <th>Kegiatan</th>
+              <th>Hari</th>
+              <th>Waktu</th>
+              <th>Tempat</th>
+              <th>Pemateri / Mentor</th>
+              <th>Target Tier</th>
+            </tr>
+          </thead>
+          <tbody id="jadwalBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- KATALOG BUKU ISO A5 -->
+  <section class="section-alt" id="buku">
+    <div class="container">
+      <div class="section-kicker">Majelis Al-Muttaqin Press • Seri MAM-BRO</div>
+      <h2 class="section-title">Katalog Modul & Buku Kajian ISO A5</h2>
+      <p class="section-desc">Disusun sesuai standar cetak ISO A5 (148×210 mm), Bookman Old Style 10 pt, dan Khat Arab Amiri 16–18 pt berharakat lengkap. File PDF & Cover otomatis terhubung saat terbit di Google Drive.</p>
+      <div class="grid-3" id="bukuGrid"></div>
+    </div>
+  </section>
+
+  <!-- MERCHANDISE & ATRIBUT -->
+  <section id="merch">
+    <div class="container">
+      <div class="section-kicker">Atribut Pergerakan</div>
+      <h2 class="section-title">Katalog Merchandise Al Muttaqin Brothers</h2>
+      <p class="section-desc">Dirancang dengan identitas warna Deep Slate Charcoal, Warm Cream Ivory, Deep Emerald, dan bordir perisai segi delapan tanpa sablon besar di punggung baju ibadah.</p>
+      <div class="grid-3" id="merchGrid"></div>
+    </div>
+  </section>
+
+  <!-- GALERI VISUAL & BLUEPRINT -->
+  <section class="section-dark" id="galeri">
+    <div class="container">
+      <div class="section-kicker">Single Source of Truth</div>
+      <h2 class="section-title">Galeri Identitas Visual & Blueprint Resmi</h2>
+      <p class="section-desc">Klik gambar untuk memperbesar pratinjau resolusi tinggi dari Google Drive resmi Al Muttaqin Brothers.</p>
+      <div class="grid-2" id="galeriGrid"></div>
+    </div>
+  </section>
+
+  <!-- TRACKER MUTABA'AH 100 POIN -->
+  <section id="tracker">
+    <div class="container">
+      <div class="section-kicker">Evaluasi Harian Pemuda</div>
+      <h2 class="section-title">Tracker Mutaba'ah Brothers — 100 Poin</h2>
+      <p class="section-desc">Centang amalan harianmu (tersimpan otomatis di browser perangkatmu) dan bagikan rekap capaian ke mentor atau grup ukhuwah via WhatsApp.</p>
+      <div class="tracker-box">
+        <div class="tracker-header">
+          <div>
+            <div style="font-family:var(--font-display);font-weight:800;font-size:1.05rem;color:var(--bro-slate);">Skor Mutaba'ah Hari Ini</div>
+            <div style="font-size:0.82rem;color:var(--bro-muted);" id="trackerDateLabel"></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+            <div class="tracker-score"><span id="trackerScore">0</span> / 100</div>
+            <button type="button" class="btn-sharp btn-gold" onclick="shareTrackerWA()">Kirim Rekap WA</button>
+            <button type="button" class="btn-sharp" style="background:#E2E8F0;color:#1E293B;" onclick="resetTracker()">Reset</button>
+          </div>
+        </div>
+        <div class="tracker-bar-bg"><div class="tracker-bar-fill" id="trackerBar"></div></div>
+        <div class="tracker-list" id="trackerList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROTOKOL ADAB & MARS RESMI -->
+  <section class="section-alt">
+    <div class="container">
+      <div class="adab-banner">
+        <div>
+          <div class="section-kicker" style="color:var(--bro-gold);">Aturan Mutlak Adab & Syar'i</div>
+          <h3 style="font-family:var(--font-display);font-size:1.35rem;color:#FFFFFF;margin-bottom:8px;">Zero Ikhtilat & Etika Pemuda Masjid</h3>
+          <p style="font-size:0.88rem;color:#CBD5E1;">
+            Seluruh kegiatan dan dokumentasi Al Muttaqin Brothers khusus jamaah putra (bebas ikhtilat), menjaga pakaian menutup aurat termasuk saat olahraga, serta menjunjung adab takzim kepada Asatidz dan orang tua.
+          </p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <a class="btn-sharp btn-gold" href="https://drive.google.com/file/d/1PY_PvSVigsLAcTmgkHW0u5HLL1Mum8-s/view?usp=drivesdk" target="_blank" rel="noopener">🎵 Putar Mars Resmi Majelis ↗</a>
+          <a class="btn-sharp btn-outline-light" href="https://drive.google.com/file/d/1jhRoc2FNbBfqHz4oTaUP6YTZ_XRItRrt/view?usp=drivesdk" target="_blank" rel="noopener">📘 Unduh Brand Guideline V1.0 ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer" id="sekretariat">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-title">Al Muttaqin Brothers • Pilar 02</div>
+          <p style="margin-bottom:10px;">Bagian resmi dari <strong>Majelis Ta'lim Al Muttaqin</strong> — Pembina: Abi Zainal Arifin &amp; Umi Kasih Nursyaibah.</p>
+          <p>📍 Jl. H. Djairi, RT 05/RW 02, No. 171, Rawa Buaya, Cengkareng, Jakarta Barat 11740</p>
+          <p>📧 mushollahalmuttaqin05@gmail.com • 📱 0851-7110-8518</p>
+        </div>
+        <div>
+          <div class="footer-title">Navigasi 6 Portal Ekosistem</div>
+          <ul class="footer-list" data-eco-footer-pillars>
+            <li><a href="index.html">Portal Induk • Family Ecosystem</a></li>
+            <li><a href="https://ahmadizzuddinalqosam-bot.github.io/al-muttaqin-kids/" target="_blank" rel="noopener">01. Al Muttaqin Kids</a></li>
+            <li><a href="al-muttaqin-brothers.html">02. Al Muttaqin Brothers (v1.0)</a></li>
+            <li><a href="al-muttaqin-sisters.html">03. Al Muttaqin Sisters (v1.0)</a></li>
+            <li><a href="al-muttaqin-mothers.html">04. Al Muttaqin Mothers</a></li>
+            <li><a href="al-muttaqin-fathers.html">05. Al Muttaqin Fathers</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-title">Kanal Resmi Majelis</div>
+          <ul class="footer-list">
+            <li><a href="https://www.instagram.com/majelisalmuttaqin05" target="_blank" rel="noopener">Instagram @majelisalmuttaqin05 ↗</a></li>
+            <li><a href="https://www.youtube.com/@MajelisAlMuttaqin05" target="_blank" rel="noopener">YouTube @MajelisAlMuttaqin05 ↗</a></li>
+            <li><a href="https://drive.google.com/drive/folders/1pNyAlZBbo8-oV3TlypCVU0AW5tNdZ86J" target="_blank" rel="noopener">Google Drive Arsip Brothers ↗</a></li>
+            <li><a href="https://wa.me/6285171108518" target="_blank" rel="noopener">WhatsApp Sekretariat ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026/2027 Majelis Ta'lim Al Muttaqin — Al Muttaqin Brothers v1.0</span>
+        <span>Energi Muda, Jembatan Generasi • Mazhab Syafi'i – Aswaja</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX MODAL -->
+  <div class="modal-backdrop" id="imgModal" onclick="if(event.target===this)closeModal()">
+    <div class="modal-content">
+      <button type="button" class="modal-close" onclick="closeModal()" aria-label="Tutup">×</button>
+      <img id="modalImg" src="" alt="" />
+      <h3 id="modalTitle" style="font-family:var(--font-display);color:var(--bro-slate);margin-bottom:4px;"></h3>
+      <p id="modalDesc" style="font-size:0.86rem;color:var(--bro-muted);margin-bottom:10px;"></p>
+      <a id="modalLink" class="btn-sharp btn-gold" href="#" target="_blank" rel="noopener">Buka File Asli di Google Drive ↗</a>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_BROTHERS_DATA = {
+      tier: [
+        { TIER: 'Tier 1', NAMA_TIER: 'Tunas / Pelajar', RENTANG_USIA: '13 – 17 Tahun (SMP/MTs – SMA/SMK)', KEBUTUHAN_UTAMA: 'Pencarian jati diri, circle pertemanan positif, aktivitas fisik & kebersamaan.', FOKUS_PROGRAM: 'Ngaji bareng sebaya, futsal/badminton jamaah, mabit remaja, tahsin & fiqih baligh.' },
+        { TIER: 'Tier 2', NAMA_TIER: 'Pergerakan Awal', RENTANG_USIA: '18 – 22 Tahun (Mahasiswa / Pekerja Awal)', KEBUTUHAN_UTAMA: 'Nalar kritis, diskusi logis, organisasi lapangan & kontribusi nyata.', FOKUS_PROGRAM: 'Kajian tematik/bedah buku, kepanitiaan PHBI & Ramadhan, tim media/dokumentasi, aksi sosial.' },
+        { TIER: 'Tier 3', NAMA_TIER: 'Senior / Pemuda Lajang', RENTANG_USIA: '23 – 28 Tahun (Profesional Muda / Kader Inti)', KEBUTUHAN_UTAMA: 'Kemandirian ekonomi/muamalah, persiapan pra-nikah & kepemimpinan.', FOKUS_PROGRAM: 'Kajian fiqih muamalah & nafkah halal, mentor bagi Tier 1 dan adik-adik Kisah Al-Muttaqin.' }
+      ],
+      program: [
+        { KODE: 'BRO-P1', NAMA_PROGRAM: 'Brotherhood Forum (Nongkrong Berilmu)', SUB_JUDUL: 'Kajian Pekanan Pemuda', KATEGORI: 'Kajian & Aqidah', DESKRIPSI: 'Kajian tematik santai namun berisi tentang aqidah Aswaja, fiqih baligh, pergaulan pemuda, dan muamalah halal bersama Asatidz dan kakak senior.', ICON_EMOJI: '🕌', STATUS: 'AKTIF' },
+        { KODE: 'BRO-P2', NAMA_PROGRAM: 'Mabit & Riyadhah Pemuda', SUB_JUDUL: 'Malam Bina Iman & Taqwa', KATEGORI: 'Pembinaan Ruhiyah', DESKRIPSI: 'Program bermalam di Musholla Al-Muttaqin: qiyamullail berjamaah, tadarus Al-Qur\'an, muhasabah, dan sarapan ukhuwah bada Subuh.', ICON_EMOJI: '🌙', STATUS: 'AKTIF' },
+        { KODE: 'BRO-P3', NAMA_PROGRAM: 'Brothers Sport & Ukhuwah', SUB_JUDUL: 'Futsal, Badminton & Fisik Sehat', KATEGORI: 'Olahraga Syar\'i', DESKRIPSI: 'Olahraga rutin putra-only dengan adab menutup aurat (celana di bawah lutut) untuk menjaga kebugaran dan solidaritas tanpa sekat.', ICON_EMOJI: '⚽', STATUS: 'AKTIF' },
+        { KODE: 'BRO-P4', NAMA_PROGRAM: 'Aksi Tanggap Pemuda Al Muttaqin', SUB_JUDUL: 'Bakti Sosial & Kepanitiaan PHBI', KATEGORI: 'Khidmat & Sosial', DESKRIPSI: 'Motor lapangan kepanitiaan Ramadhan, Qurban, kerja bakti Musholla Al-Muttaqin, dan aksi sosial lingkungan Rawa Buaya.', ICON_EMOJI: '🤝', STATUS: 'AKTIF' },
+        { KODE: 'BRO-P5', NAMA_PROGRAM: 'Kaderisasi Media & Mentor Adik', SUB_JUDUL: 'Tim Kreatif & Kakak Pendamping', KATEGORI: 'Kepemimpinan', DESKRIPSI: 'Pelatihan desain dakwah, dokumentasi Reels/Shorts, serta peran kakak pendamping bagi santri cilik Kisah Al-Muttaqin (Kids).', ICON_EMOJI: '🎬', STATUS: 'AKTIF' }
+      ],
+      jadwal: [
+        { NAMA_KEGIATAN: 'Brotherhood Forum (Nongkrong Berilmu)', HARI: 'Sabtu Malam (Pekan 1 & 3)', WAKTU: '20.00 – 21.30 WIB', TEMPAT: 'Musholla Al-Muttaqin', PENGISI_MENTOR: 'Asatidz & Kader Inti Brothers', TARGET_TIER: 'Semua Tier (13–28 Thn)' },
+        { NAMA_KEGIATAN: 'Tahsin & Fiqih Baligh Sebaya', HARI: 'Ahad Pagi (Pekan 2 & 4)', WAKTU: '08.00 – 09.30 WIB', TEMPAT: 'Musholla Al-Muttaqin', PENGISI_MENTOR: 'Mentor Senior Brothers', TARGET_TIER: 'Tier 1: Tunas / Pelajar' },
+        { NAMA_KEGIATAN: 'Brothers Sport & Ukhuwah', HARI: 'Ahad Sore (Pekan 1 & 3)', WAKTU: '16.00 – 17.30 WIB', TEMPAT: 'Lapangan Rawa Buaya', PENGISI_MENTOR: 'Koordinator Olahraga', TARGET_TIER: 'Semua Tier (Putra-Only)' },
+        { NAMA_KEGIATAN: 'Mabit & Riyadhah Pemuda', HARI: 'Sabtu–Ahad (Bulanan)', WAKTU: '20.00 – 06.00 WIB', TEMPAT: 'Musholla Al-Muttaqin', PENGISI_MENTOR: 'Pembina & Pengurus Fathers–Brothers', TARGET_TIER: 'Tier 1–3' },
+        { NAMA_KEGIATAN: 'Klinik Media Dakwah & Khidmat PHBI', HARI: 'Jumat Malam (Kondisional)', WAKTU: '20.00 – 21.30 WIB', TEMPAT: 'Ruang Media Al-Muttaqin', PENGISI_MENTOR: 'Biro Publikasi & Tim Media', TARGET_TIER: 'Tier 2 & 3 (18–28 Thn)' }
+      ],
+      buku: [
+        { KODE_SERI: 'MAM-BRO-01', JUDUL_BUKU: 'Jati Diri Pemuda Muslim & Manhaj Aswaja', SUB_JUDUL: 'Fondasi Aqidah, Adab & Solidaritas Pemuda', STATUS: 'ROADMAP', TARGET_TIER: 'Tier 1–3 (13–28 Thn)', DESKRIPSI: 'Modul ISO A5 perdana membahas jati diri pemuda masjid, sanad Mazhab Syafi\'i Aswaja, dan adab takzim kepada guru serta orang tua.', LINK_PDF_DRIVE: '' },
+        { KODE_SERI: 'MAM-BRO-02', JUDUL_BUKU: 'Fiqih Ibadah & Pergaulan Pemuda', SUB_JUDUL: 'Panduan Praktis Thaharah, Sholat & Batas Ikhtilat', STATUS: 'ROADMAP', TARGET_TIER: 'Tier 1 & 2 (13–22 Thn)', DESKRIPSI: 'Panduan fiqih keseharian remaja putra: fiqih baligh, menjaga sholat Subuh berjamaah, aurat saat olahraga, dan etika pergaulan digital.', LINK_PDF_DRIVE: '' },
+        { KODE_SERI: 'MAM-BRO-03', JUDUL_BUKU: 'Kepemimpinan, Organisasi & Khidmat Majelis', SUB_JUDUL: 'Panduan Kaderisasi, Kepanitiaan & Muamalah Halal', STATUS: 'ROADMAP', TARGET_TIER: 'Tier 2 & 3 (18–28 Thn)', DESKRIPSI: 'Bekal manajemen kepanitiaan PHBI, etika berorganisasi dalam jamaah, kemandirian nafkah halal, dan estafet kepemimpinan menuju pilar Fathers.', LINK_PDF_DRIVE: '' }
+      ],
+      merch: [
+        { KODE: 'MRC-B1', NAMA_ITEM: 'Rompi Lapangan (Field Vest) Brothers', KATEGORI: 'Atribut Lapangan', SPESIFIKASI: 'Dark Slate Charcoal (#1E293B), bordir perisai dada kiri 60 mm, aksen garis emas/reflektif rapi.', STATUS: 'PRE-ORDER', CATATAN: 'Tanpa sablon besar di punggung baju ibadah' },
+        { KODE: 'MRC-B2', NAMA_ITEM: 'Kaus Polo Al Muttaqin Brothers', KATEGORI: 'Busana Kajian', SPESIFIKASI: 'Warm Cream Ivory (#F8F5EB) / Dark Slate, bordir perisai dada kiri 60 mm, bahan katun adem.', STATUS: 'PRE-ORDER', CATATAN: 'Resmi untuk Brotherhood Forum & PHBI' },
+        { KODE: 'MRC-B3', NAMA_ITEM: 'Topi Miki Hat & Pin Monogram', KATEGORI: 'Aksesori Ibadah', SPESIFIKASI: 'Miki hat hitam/emerald dilengkapi pin logam emas Rub el Hizb diameter 20 mm.', STATUS: 'PRE-ORDER', CATATAN: 'Nyaman dipakai sholat & kajian' },
+        { KODE: 'MRC-B4', NAMA_ITEM: 'Tumbler Matte Black Brothers', KATEGORI: 'Perlengkapan Kajian', SPESIFIKASI: 'Tumbler stainless matte black berlogo perisai Al Muttaqin Brothers warna Waqar Amber Gold.', STATUS: 'PRE-ORDER', CATATAN: 'Mendukung gerakan minim plastik majelis' },
+        { KODE: 'MRC-B5', NAMA_ITEM: 'Tote Bag Kanvas Emerald & Stiker Vinyl', KATEGORI: 'Perlengkapan Literasi', SPESIFIKASI: 'Tote bag kanvas Deep Emerald (#0B6B3A) + paket stiker vinyl die-cut identitas pemuda.', STATUS: 'PRE-ORDER', CATATAN: 'Muat modul kajian ISO A5 & mushaf' },
+        { KODE: 'MRC-B6', NAMA_ITEM: 'ID Card Panitia & Lanyard Emerald-Gold', KATEGORI: 'Administrasi', SPESIFIKASI: 'Ukuran B2 (8,5×12,5 cm) latar Deep Slate & Cream dengan tali lanyard Emerald-Gold.', STATUS: 'AKTIF', CATATAN: 'Standar kepanitiaan PHBI & Ramadhan' }
+      ],
+      galeri: [
+        { KODE: 'GAL-B1', JUDUL: 'Visual Identity & Logo Lockup Board', KATEGORI: 'Identitas Visual', DESKRIPSI: 'Primary Horizontal Lockup, Secondary Shield Crest, Monochrome/Reverse Variants & Palet 60-30-10 Brothers.', LINK_GAMBAR_DRIVE: 'https://drive.google.com/file/d/1asZgWDC7na7ERGAD67iFqrOcB3MbvzZl/view?usp=drivesdk' },
+        { KODE: 'GAL-B2', JUDUL: 'Blueprint Arsitektur Desain Brothers', KATEGORI: 'Blueprint ISO A5', DESKRIPSI: 'Grid Sampul Modul MAM-BRO ISO A5, Template Halaman Isi, Pola Feed IG 3×3 & Palet Warna.', LINK_GAMBAR_DRIVE: 'https://drive.google.com/file/d/1xeuIjlxKmX6UvOxe-yT6s6v_GlMykRMt/view?usp=drivesdk' },
+        { KODE: 'GAL-B3', JUDUL: 'Template Poster Kajian Resmi Brothers', KATEGORI: 'Template Media', DESKRIPSI: 'Grid 3-Zona, Header Krem Logo Monokrom, Bingkai Geometris Kufi Slate-Emerald-Gold.', LINK_GAMBAR_DRIVE: 'https://drive.google.com/file/d/1g9f5XBfah_nhdYHtYl1IHVSb449gmqv3/view?usp=drivesdk' },
+        { KODE: 'GAL-B4', JUDUL: 'Simulasi Katalog Merchandise & Buku A5', KATEGORI: 'Katalog Atribut', DESKRIPSI: 'Simulasi rompi lapangan, kaus polo, miki hat, tumbler matte black, tote bag emerald & buku MAM-BRO.', LINK_GAMBAR_DRIVE: 'https://drive.google.com/file/d/1u3yyGAkxN8IAn_8WfGB2odXLj4GiFlxR/view?usp=drivesdk' }
+      ],
+      tracker: [
+        { KODE: 'TRK-B01', KATEGORI: 'Ibadah Wajib', AMALAN_HARIAN: 'Sholat Subuh Berjamaah di Musholla/Masjid', POIN: 15 },
+        { KODE: 'TRK-B02', KATEGORI: 'Ibadah Wajib', AMALAN_HARIAN: 'Sholat 5 Waktu Tepat Waktu (Berjamaah)', POIN: 15 },
+        { KODE: 'TRK-B03', KATEGORI: 'Al-Qur\'an', AMALAN_HARIAN: 'Tilawah Al-Qur\'an Minimal 1–2 Halaman/Hari', POIN: 10 },
+        { KODE: 'TRK-B04', KATEGORI: 'Ruhiyah', AMALAN_HARIAN: 'Wirid Pagi/Petang & Doa Harian', POIN: 10 },
+        { KODE: 'TRK-B05', KATEGORI: 'Adab Keluarga', AMALAN_HARIAN: 'Birrul Walidain (Membantu & Mendoakan Orang Tua)', POIN: 10 },
+        { KODE: 'TRK-B06', KATEGORI: 'Ilmu', AMALAN_HARIAN: 'Membaca Modul Kajian / Menyimak Materi Aswaja', POIN: 10 },
+        { KODE: 'TRK-B07', KATEGORI: 'Iffah Digital', AMALAN_HARIAN: 'Menjaga Pandangan & Etika Media Sosial', POIN: 10 },
+        { KODE: 'TRK-B08', KATEGORI: 'Fisik & Kesehatan', AMALAN_HARIAN: 'Olahraga / Aktivitas Fisik Menutup Aurat', POIN: 5 },
+        { KODE: 'TRK-B09', KATEGORI: 'Ukhuwah', AMALAN_HARIAN: 'Menyapa / Mengajak Kawan dalam Kebaikan', POIN: 10 },
+        { KODE: 'TRK-B10', KATEGORI: 'Khidmat', AMALAN_HARIAN: 'Sedekah / Kontribusi Kebersihan Musholla & Lingkungan', POIN: 5 }
+      ]
+    };
+
+    let activeTrackerItems = DEFAULT_BROTHERS_DATA.tracker;
+    const TRACKER_KEY = 'am_brothers_tracker_v1';
+
+    function driveToThumb(url) {
+      if (!url) return '';
+      const m = String(url).match(/\/d\/([a-zA-Z0-9_-]{15,})/);
+      return m ? ('https://lh3.googleusercontent.com/d/' + m[1] + '=w1200') : url;
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function getMerchSVG(kode) {
+      const svgs = {
+        'MRC-B1': '<svg viewBox="0 0 80 80" fill="none"><path d="M22 14L32 10L40 20L48 10L58 14L64 32L56 36V68H24V36L16 32L22 14Z" fill="#0F172A" stroke="#D4A037" stroke-width="2.5"/><line x1="40" y1="20" x2="40" y2="68" stroke="#D4A037" stroke-width="1.8"/><rect x="44" y="28" width="9" height="9" fill="#0B6B3A" stroke="#D4A037" stroke-width="1.2"/><line x1="24" y1="54" x2="56" y2="54" stroke="#C86D2D" stroke-width="2"/></svg>',
+        'MRC-B2': '<svg viewBox="0 0 80 80" fill="none"><path d="M24 16L33 12L40 19L47 12L56 16L68 30L59 38L54 33V68H26V33L21 38L12 30L24 16Z" fill="#F8F5EB" stroke="#D4A037" stroke-width="2.5"/><path d="M33 12L40 26L47 12" stroke="#1E293B" stroke-width="2"/><polygon points="48,28 51,31 48,34 45,31" fill="#0B6B3A" stroke="#D4A037"/></svg>',
+        'MRC-B3': '<svg viewBox="0 0 80 80" fill="none"><path d="M18 46C18 30 28 20 40 20C52 20 62 30 62 46H18Z" fill="#0B6B3A" stroke="#D4A037" stroke-width="2.5"/><rect x="14" y="45" width="52" height="10" fill="#0F172A" stroke="#D4A037" stroke-width="2"/><polygon points="40,30 43,35 48,35 44,39 45,44 40,41 35,44 36,39 32,35 37,35" fill="#D4A037"/></svg>',
+        'MRC-B4': '<svg viewBox="0 0 80 80" fill="none"><rect x="28" y="14" width="24" height="8" fill="#D4A037"/><rect x="26" y="22" width="28" height="46" fill="#0F172A" stroke="#D4A037" stroke-width="2.5"/><polygon points="40,36 46,42 40,48 34,42" fill="#0B6B3A" stroke="#D4A037" stroke-width="1.5"/></svg>',
+        'MRC-B5': '<svg viewBox="0 0 80 80" fill="none"><path d="M30 26V18C30 13 34 10 40 10C46 10 50 13 50 18V26" stroke="#D4A037" stroke-width="3"/><rect x="20" y="26" width="40" height="42" fill="#0B6B3A" stroke="#D4A037" stroke-width="2.5"/><polygon points="40,36 49,45 40,54 31,45" fill="none" stroke="#F8F5EB" stroke-width="2"/></svg>',
+        'MRC-B6': '<svg viewBox="0 0 80 80" fill="none"><path d="M28 8L40 24L52 8" stroke="#0B6B3A" stroke-width="4"/><rect x="24" y="26" width="32" height="44" fill="#F8F5EB" stroke="#D4A037" stroke-width="2.5"/><rect x="24" y="26" width="32" height="12" fill="#1E293B"/><rect x="30" y="45" width="20" height="4" fill="#1E293B"/><rect x="30" y="53" width="14" height="3" fill="#C86D2D"/></svg>'
+      };
+      return svgs[kode] || svgs['MRC-B1'];
+    }
+
+    function renderAll(data) {
+      const tiers = data.tier && data.tier.length ? data.tier : DEFAULT_BROTHERS_DATA.tier;
+      document.getElementById('tierGrid').innerHTML = tiers.map(t => `
+        <div class="card-sharp">
+          <div class="card-code">${esc(t.TIER)} • ${esc(t.RENTANG_USIA)}</div>
+          <h3>${esc(t.NAMA_TIER)}</h3>
+          <p><strong>Kebutuhan:</strong> ${esc(t.KEBUTUHAN_UTAMA)}</p>
+          <p><strong>Fokus Program:</strong> ${esc(t.FOKUS_PROGRAM)}</p>
+        </div>
+      `).join('');
+
+      const progs = data.program && data.program.length ? data.program : DEFAULT_BROTHERS_DATA.program;
+      document.getElementById('programGrid').innerHTML = progs.map(p => `
+        <div class="card-sharp">
+          <div class="card-code">${esc(p.ICON_EMOJI || '⚡')} ${esc(p.KODE)} • ${esc(p.KATEGORI)}</div>
+          <h3>${esc(p.NAMA_PROGRAM)}</h3>
+          <p style="font-weight:600;color:var(--bro-emerald);font-size:0.82rem;">${esc(p.SUB_JUDUL)}</p>
+          <p>${esc(p.DESKRIPSI)}</p>
+          <div class="tag-row"><span class="tag-chip live">${esc(p.STATUS || 'AKTIF')}</span></div>
+        </div>
+      `).join('');
+
+      const jadwals = data.jadwal && data.jadwal.length ? data.jadwal : DEFAULT_BROTHERS_DATA.jadwal;
+      document.getElementById('jadwalBody').innerHTML = jadwals.map(j => `
+        <tr>
+          <td><strong>${esc(j.NAMA_KEGIATAN)}</strong></td>
+          <td>${esc(j.HARI)}</td>
+          <td>${esc(j.WAKTU)}</td>
+          <td>${esc(j.TEMPAT)}</td>
+          <td>${esc(j.PENGISI_MENTOR)}</td>
+          <td><span class="tag-chip">${esc(j.TARGET_TIER)}</span></td>
+        </tr>
+      `).join('');
+
+      const bukus = data.buku && data.buku.length ? data.buku : DEFAULT_BROTHERS_DATA.buku;
+      document.getElementById('bukuGrid').innerHTML = bukus.map(b => {
+        const hasPdf = Boolean(b.LINK_PDF_DRIVE && String(b.LINK_PDF_DRIVE).trim());
+        const isDone = String(b.STATUS || '').toUpperCase().includes('SELESAI') || hasPdf;
+        return `
+          <div class="card-sharp">
+            <div class="card-code">${esc(b.KODE_SERI)} • ISO A5</div>
+            <h3>${esc(b.JUDUL_BUKU)}</h3>
+            <p style="font-weight:600;color:var(--bro-slate);font-size:0.82rem;">${esc(b.SUB_JUDUL)}</p>
+            <p>${esc(b.DESKRIPSI)}</p>
+            <div class="tag-row">
+              <span class="tag-chip ${isDone ? 'live' : 'roadmap'}">${esc(b.STATUS || 'ROADMAP')}</span>
+              <span class="tag-chip">${esc(b.TARGET_TIER || 'Pemuda')}</span>
+              ${hasPdf ? `<a class="tag-chip live" style="text-decoration:none;" href="${esc(b.LINK_PDF_DRIVE)}" target="_blank" rel="noopener">📄 Baca PDF ↗</a>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const merchs = data.merch && data.merch.length ? data.merch : DEFAULT_BROTHERS_DATA.merch;
+      document.getElementById('merchGrid').innerHTML = merchs.map(m => `
+        <div class="card-sharp">
+          <div class="merch-svg-box">${getMerchSVG(m.KODE)}</div>
+          <div class="card-code">${esc(m.KODE)} • ${esc(m.KATEGORI)}</div>
+          <h3>${esc(m.NAMA_ITEM)}</h3>
+          <p>${esc(m.SPESIFIKASI)}</p>
+          <div class="tag-row">
+            <span class="tag-chip ${String(m.STATUS).toUpperCase() === 'AKTIF' ? 'live' : 'roadmap'}">${esc(m.STATUS)}</span>
+            <a class="tag-chip" style="text-decoration:none;" href="https://wa.me/6285171108518?text=${encodeURIComponent('Assalamu\'alaikum, saya ingin info/pesan ' + m.NAMA_ITEM + ' (Al Muttaqin Brothers).')}" target="_blank" rel="noopener">Tanya WA ↗</a>
+          </div>
+        </div>
+      `).join('');
+
+      const galeris = data.galeri && data.galeri.length ? data.galeri : DEFAULT_BROTHERS_DATA.galeri;
+      document.getElementById('galeriGrid').innerHTML = galeris.map(g => {
+        const thumb = driveToThumb(g.LINK_GAMBAR_DRIVE);
+        return `
+          <div class="gallery-card" onclick="openModal('${esc(thumb)}','${esc(g.JUDUL)}','${esc(g.DESKRIPSI)}','${esc(g.LINK_GAMBAR_DRIVE)}')">
+            <div class="gallery-img-wrap">
+              <img src="${esc(thumb)}" alt="${esc(g.JUDUL)}" loading="lazy" />
+            </div>
+            <div class="gallery-body">
+              <div class="card-code" style="color:var(--bro-gold);margin-bottom:4px;">${esc(g.KODE)} • ${esc(g.KATEGORI)}</div>
+              <h3>${esc(g.JUDUL)}</h3>
+              <p>${esc(g.DESKRIPSI)}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      activeTrackerItems = data.tracker && data.tracker.length ? data.tracker : DEFAULT_BROTHERS_DATA.tracker;
+      renderTracker();
+    }
+
+    function loadTrackerState() {
+      try {
+        const raw = localStorage.getItem(TRACKER_KEY);
+        const today = new Date().toISOString().slice(0, 10);
+        if (!raw) return { date: today, done: {} };
+        const parsed = JSON.parse(raw);
+        if (parsed.date !== today) return { date: today, done: {} };
+        return parsed;
+      } catch (e) {
+        return { date: new Date().toISOString().slice(0, 10), done: {} };
+      }
+    }
+
+    function saveTrackerState(state) {
+      try { localStorage.setItem(TRACKER_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function renderTracker() {
+      const state = loadTrackerState();
+      document.getElementById('trackerDateLabel').textContent = 'Tanggal: ' + new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+      let total = 0;
+      document.getElementById('trackerList').innerHTML = activeTrackerItems.map(item => {
+        const checked = Boolean(state.done[item.KODE]);
+        const pts = Number(item.POIN) || 0;
+        if (checked) total += pts;
+        return `
+          <label class="tracker-item ${checked ? 'checked' : ''}">
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleTracker('${esc(item.KODE)}')" />
+            <div>
+              <div style="font-size:0.7rem;font-weight:700;color:var(--bro-emerald);text-transform:uppercase;">${esc(item.KATEGORI)}</div>
+              <div style="font-size:0.86rem;font-weight:600;color:var(--bro-slate);">${esc(item.AMALAN_HARIAN)}</div>
+            </div>
+            <span class="tracker-pts">+${pts}</span>
+          </label>
+        `;
+      }).join('');
+      document.getElementById('trackerScore').textContent = total;
+      document.getElementById('trackerBar').style.width = Math.min(100, total) + '%';
+    }
+
+    function toggleTracker(kode) {
+      const state = loadTrackerState();
+      state.done[kode] = !state.done[kode];
+      saveTrackerState(state);
+      renderTracker();
+    }
+
+    function resetTracker() {
+      saveTrackerState({ date: new Date().toISOString().slice(0, 10), done: {} });
+      renderTracker();
+    }
+
+    function shareTrackerWA() {
+      const score = document.getElementById('trackerScore').textContent;
+      const tgl = document.getElementById('trackerDateLabel').textContent;
+      const msg = `Assalamu'alaikum, berikut laporan Mutaba'ah Harian Al Muttaqin Brothers:\n${tgl}\nSkor: ${score}/100 Poin.\nEnergi Muda, Jembatan Generasi!`;
+      window.open('https://wa.me/6285171108518?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+    }
+
+    function openModal(img, title, desc, link) {
+      document.getElementById('modalImg').src = img;
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalDesc').textContent = desc;
+      document.getElementById('modalLink').href = link;
+      document.getElementById('imgModal').classList.add('open');
+    }
+    function closeModal() {
+      document.getElementById('imgModal').classList.remove('open');
+    }
+
+    async function hydrateFromCMS() {
+      const cfg = window.BROTHERS_CMS_CONFIG || {};
+      if (!cfg.APPS_SCRIPT_URL) return;
+      try {
+        const res = await fetch(cfg.APPS_SCRIPT_URL, { cache: 'no-store' });
+        const json = await res.json();
+        if (json && json.status === 'ok') {
+          if (json.profil && json.profil.TAGLINE_UTAMA) {
+            document.getElementById('heroTagline').textContent = '“' + json.profil.TAGLINE_UTAMA + '”';
+          }
+          renderAll(json);
+          document.getElementById('cmsStatusBadge').textContent = '✅ Tersinkronisasi Live dengan Google Sheets CMS Brothers';
+        }
+      } catch (err) {
+        console.warn('Fallback ke data default Brothers:', err);
+      }
+    }
+
+    renderAll(DEFAULT_BROTHERS_DATA);
+    hydrateFromCMS();
+  </script>
+</body>
+</html>

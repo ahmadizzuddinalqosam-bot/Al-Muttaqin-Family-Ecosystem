@@ -413,7 +413,7 @@
       .pillars-grid, .asatidz-grid { grid-template-columns: repeat(2, 1fr); }
     }
   
-    /* ECOSYSTEM CROSS-PILLAR SWITCHER BAR (v2.5) */
+    /* ECOSYSTEM CROSS-PILLAR SWITCHER BAR (v2.6) */
     .eco-switcher-bar {
       background: #0D422E;
       border-bottom: 1.5px solid rgba(212,160,55,0.45);
@@ -461,22 +461,23 @@
 
   </style>
   <script src="cms-config.js"></script>
+  <script src="ecosystem-nav.js" defer></script>
 </head>
 <body>
   <div class="top-brand-bar"></div>
   <div class="top-announcement" id="topAnnouncementBar"></div>
 
   <!-- ZONA 1: STICKY HEADER -->
-    <nav class="eco-switcher-bar" aria-label="Navigasi Al Muttaqin Family Ecosystem">
+    <nav class="eco-switcher-bar" data-current-portal="induk" aria-label="Navigasi Al Muttaqin Family Ecosystem">
     <div class="container eco-switcher-inner">
       <span class="eco-switcher-label">Al Muttaqin Family Ecosystem</span>
       <div class="eco-switcher-links">
-        <a href="#beranda" class="eco-pill active">Portal Induk</a>
-        <a href="https://ahmadizzuddinalqosam-bot.github.io/al-muttaqin-kids/" class="eco-pill">1. Kids v8.2 ↗</a>
-        <a href="#lima-pilar" class="eco-pill soon">2. Brothers (Segera)</a>
-        <a href="#lima-pilar" class="eco-pill soon">3. Sisters (Segera)</a>
-        <a href="al-muttaqin-mothers.html" class="eco-pill">4. Mothers v2.2</a>
-        <a href="al-muttaqin-fathers.html" class="eco-pill">5. Fathers v2.3</a>
+        <span class="eco-pill current" aria-current="page">🏛️ Portal Induk</span>
+        <a class="eco-pill" href="https://ahmadizzuddinalqosam-bot.github.io/al-muttaqin-kids/" target="_blank" rel="noopener">Kids ↗</a>
+        <a class="eco-pill" href="al-muttaqin-brothers.html">Brothers</a>
+        <a class="eco-pill" href="al-muttaqin-sisters.html">Sisters</a>
+        <a class="eco-pill" href="al-muttaqin-mothers.html">Mothers</a>
+        <a class="eco-pill" href="al-muttaqin-fathers.html">Fathers</a>
       </div>
     </div>
   </nav>
@@ -737,7 +738,7 @@
         </div>
       </div>
       <div style="text-align:center;font-size:0.78rem;color:#A9B5AE;padding-top:18px;">
-        <div class="cms-footer-bar">&copy; 2026/2027 Majelis Ta'lim Al Muttaqin • Al Muttaqin Family Ecosystem v2.5 Full-Sync 5 Pilar • <span id="cmsSyncBadge">Mode Data Bawaan (Siap CMS Sheets)</span> • <button type="button" id="btnForceCmsRefresh" class="cms-refresh-btn">↻ Segarkan CMS</button></div>
+        <div class="cms-footer-bar">&copy; 2026/2027 Majelis Ta'lim Al Muttaqin • Al Muttaqin Family Ecosystem v2.6 Full-Sync 5 Pilar • <span id="cmsSyncBadge">Mode Data Bawaan (Siap CMS Sheets)</span> • <button type="button" id="btnForceCmsRefresh" class="cms-refresh-btn">↻ Segarkan CMS</button></div>
       </div>
     </div>
   </footer>
@@ -1330,7 +1331,7 @@
             : "Auto-Sync Google Sheets CMS 5 Pilar Aktif ✓";
         }
       } catch (err) {
-        console.info("CMS Ecosystem fallback ke data bawaan v2.5:", err.message);
+        console.info("CMS Ecosystem fallback ke data bawaan v2.6:", err.message);
       }
     }
 

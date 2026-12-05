@@ -391,7 +391,7 @@
       .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); }
     }
   
-    /* ECOSYSTEM CROSS-PILLAR SWITCHER BAR (SOFT & ANGGUN v2.2) */
+    /* ECOSYSTEM CROSS-PILLAR SWITCHER BAR (SOFT & ANGGUN v2.3) */
     .eco-switcher-bar {
       background: #2F523A;
       border-bottom: 1.5px solid rgba(216,167,177,0.45);
@@ -438,20 +438,23 @@
 
   </style>
   <script src="mothers-cms-config.js"></script>
+  <script src="ecosystem-nav.js" defer></script>
 </head>
 <body>
   <div class="top-brand-bar"></div>
   <div class="top-announcement" id="topAnnouncementBar"></div>
 
   <!-- ZONA 1: STICKY HEADER -->
-    <nav class="eco-switcher-bar" aria-label="Navigasi Al Muttaqin Family Ecosystem">
+    <nav class="eco-switcher-bar" data-current-portal="mothers" aria-label="Navigasi Al Muttaqin Family Ecosystem">
     <div class="container eco-switcher-inner">
       <span class="eco-switcher-label">Al Muttaqin Family Ecosystem • Pilar 04</span>
       <div class="eco-switcher-links">
-        <a href="index.html" class="eco-pill">← Portal Induk</a>
-        <a href="https://ahmadizzuddinalqosam-bot.github.io/al-muttaqin-kids/" class="eco-pill">1. Kids v8.2 ↗</a>
-        <a href="#top" class="eco-pill active">4. Mothers (Aktif)</a>
-        <a href="al-muttaqin-fathers.html" class="eco-pill">5. Fathers v2.3</a>
+        <a class="eco-pill" href="index.html">🏛️ Portal Induk</a>
+        <a class="eco-pill" href="https://ahmadizzuddinalqosam-bot.github.io/al-muttaqin-kids/" target="_blank" rel="noopener">Kids ↗</a>
+        <a class="eco-pill" href="al-muttaqin-brothers.html">Brothers</a>
+        <a class="eco-pill" href="al-muttaqin-sisters.html">Sisters</a>
+        <span class="eco-pill current" aria-current="page">Mothers</span>
+        <a class="eco-pill" href="al-muttaqin-fathers.html">Fathers</a>
       </div>
     </div>
   </nav>
@@ -727,7 +730,7 @@
       </div>
       <div style="text-align:center;font-size:0.76rem;color:#BFD4C7;padding-top:18px;">
         <div class="cms-footer-bar">
-          &copy; 2026/2027 Majelis Ta'lim Al Muttaqin • Al Muttaqin Mothers v2.2 (Integrasi Penuh & Auto-Sync) •
+          &copy; 2026/2027 Majelis Ta'lim Al Muttaqin • Al Muttaqin Mothers v2.3 (Integrasi Penuh & Auto-Sync) •
           <span id="cmsSyncBadge">Mode Data Bawaan (Siap CMS Sheets)</span> •
           <button type="button" id="btnForceCmsRefresh" class="cms-refresh-btn">↻ Segarkan CMS</button>
         </div>
@@ -1333,7 +1336,7 @@
             : "Auto-Sync Google Sheets CMS Mothers Aktif ✓";
         }
       } catch (err) {
-        console.info("CMS Mothers fallback ke data bawaan v2.2:", err.message);
+        console.info("CMS Mothers fallback ke data bawaan v2.3:", err.message);
       }
     }
 
