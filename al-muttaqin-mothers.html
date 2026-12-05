@@ -390,6 +390,52 @@
     @media (min-width: 640px) and (max-width: 980px) {
       .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); }
     }
+  
+    /* ECOSYSTEM CROSS-PILLAR SWITCHER BAR (SOFT & ANGGUN v2.2) */
+    .eco-switcher-bar {
+      background: #2F523A;
+      border-bottom: 1.5px solid rgba(216,167,177,0.45);
+      font-family: var(--font-ui);
+      font-size: 0.74rem;
+      color: #EAF3EC;
+    }
+    .eco-switcher-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 0;
+      flex-wrap: wrap;
+    }
+    .eco-switcher-label {
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #F4DCE1;
+      white-space: nowrap;
+    }
+    .eco-switcher-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .eco-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.24);
+      color: #F3F8F5;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.72rem;
+      transition: all 0.2s ease;
+      background: rgba(255,255,255,0.08);
+    }
+    .eco-pill:hover { background: rgba(216,167,177,0.28); border-color: #D8A7B1; color: #FFF; }
+    .eco-pill.active { background: #D8A7B1; border-color: #D8A7B1; color: #243C2B; font-weight: 700; }
+
   </style>
   <script src="mothers-cms-config.js"></script>
 </head>
@@ -398,6 +444,17 @@
   <div class="top-announcement" id="topAnnouncementBar"></div>
 
   <!-- ZONA 1: STICKY HEADER -->
+    <nav class="eco-switcher-bar" aria-label="Navigasi Al Muttaqin Family Ecosystem">
+    <div class="container eco-switcher-inner">
+      <span class="eco-switcher-label">Al Muttaqin Family Ecosystem • Pilar 04</span>
+      <div class="eco-switcher-links">
+        <a href="index.html" class="eco-pill">← Portal Induk</a>
+        <a href="https://ahmadizzuddinalqosam-bot.github.io/al-muttaqin-kids/" class="eco-pill">1. Kids v8.2 ↗</a>
+        <a href="#top" class="eco-pill active">4. Mothers (Aktif)</a>
+        <a href="al-muttaqin-fathers.html" class="eco-pill">5. Fathers v2.3</a>
+      </div>
+    </div>
+  </nav>
   <header class="site-header">
     <div class="container header-inner">
       <a href="index.html" class="brand-lockup">
@@ -652,8 +709,8 @@
           <h4 style="color:var(--umm-gold-soft);margin-bottom:8px;font-size:0.9rem;">Navigasi Ekosistem</h4>
           <ul class="footer-links">
             <li><a href="index.html">← Portal Induk Family Ecosystem</a></li>
-            <li><a href="https://ahmadizzuddinalqosam-bot.github.io/al-muttaqin-kids/">1. Al Muttaqin Kids (Live v8.0) ↗</a></li>
-            <li><a href="al-muttaqin-fathers.html">5. Al Muttaqin Fathers (v2.1) ↗</a></li>
+            <li><a href="https://ahmadizzuddinalqosam-bot.github.io/al-muttaqin-kids/">1. Al Muttaqin Kids (Live v8.2) ↗</a></li>
+            <li><a href="al-muttaqin-fathers.html">5. Al Muttaqin Fathers (Live v2.3) ↗</a></li>
             <li><a href="#katalog">Katalog 11 Buku ISO A5</a></li>
           </ul>
         </div>
@@ -670,7 +727,7 @@
       </div>
       <div style="text-align:center;font-size:0.76rem;color:#BFD4C7;padding-top:18px;">
         <div class="cms-footer-bar">
-          &copy; 2026/2027 Majelis Ta'lim Al Muttaqin • Al Muttaqin Mothers v2.1 (Akurasi Visual & Auto-Sync) •
+          &copy; 2026/2027 Majelis Ta'lim Al Muttaqin • Al Muttaqin Mothers v2.2 (Integrasi Penuh & Auto-Sync) •
           <span id="cmsSyncBadge">Mode Data Bawaan (Siap CMS Sheets)</span> •
           <button type="button" id="btnForceCmsRefresh" class="cms-refresh-btn">↻ Segarkan CMS</button>
         </div>
@@ -830,7 +887,7 @@
     let MOM_PROGRAMS = [
       { no: "01", title: "Tahsin & Tartil Al-Qur'an Muslimat", freq: "Mingguan • Halaqah Talaqqi Kaum Ibu", kitab: "MAM-UMM-05, Tuhfatul Athfal & LPMQ", desc: "Perbaikan makhraj, koreksi lahn, tashih Al-Fatihah & surah pilihan agar bacaan sholat sahih dan ibu mampu menyimak hafalan anak di rumah." },
       { no: "02", title: "Kirim Doa Bersama, Yasin & Tahlil Muslimat", freq: "Rutin Pekanan / Dwimingguan", kitab: "MAM-UMM-06, Al-Adzkar & Majmu' Syarif", desc: "Hadhoroh lengkap, Surat Yasin 83 ayat, tahlil, doa arwah keluarga, dan pengikat kasih sayang antar-jamaah ibu-ibu." },
-      { no: "03", title: "Tadarus Ba'da Sholat, Wirid & Ratib Harian", freq: "Harian • Ba'da Sholat & Majelis", kitab: "MAM-UMM-07 & MAM-UMM-10 (Ratib Al-Athas & Al-Haddad)", desc: "Pembiasaan dzikir ma'tsur, QS. Al-Mulk, Al-Waqi'ah, Ar-Rahman, 22 surat pendek, Shalawat Burdah, serta Ratib Al-Athas & Ratib Al-Haddad." },
+      { no: "03", title: "Tadarus Ba'da Sholat, Wirid & Ratib Harian", freq: "Harian • Ba'da Sholat & Majelis", kitab: "MAM-UMM-07 & MAM-UMM-10 (Ratib Al-Athas & Al-Haddad)", desc: "Pembiasaan wirid ma'tsur, QS. Al-Mulk, Al-Waqi'ah, Ar-Rahman, 22 surat pendek, Shalawat Burdah, serta Ratib Al-Athas & Ratib Al-Haddad." },
       { no: "04", title: "Maulid Simtudduror & Tim Hadroh Al Banjari", freq: "Rutin Bulanan & Latihan Hadroh", kitab: "MAM-UMM-08 & MAM-UMM-09 (× Firqotun Najiyyah)", desc: "Pembacaan rawi lengkap Maulid Simtudduror, mahalul qiyam, serta 11 qasidah inti & 6 lagu pilihan bersama Tim Hadroh Firqotun Najiyyah." },
       { no: "05", title: "Fiqih Wanita & Sinergi Madrasah Ibu–Anak", freq: "Kajian Tematik & Pendampingan Rumah", kitab: "Seri MAM-UMM-01 s/d 04 & Sinergi Kids", desc: "Kajian thaharah, haid-nifas-istihadhah Mazhab Syafi'i, ketenangan rumah tangga sakinah, dan pendampingan buku Mutaba'ah anak." }
     ];
@@ -839,7 +896,7 @@
       { no: "01", siklus: "Harian • Ba'da Sholat Fardhu", prog: "Wirid & Tadarus Harian Ibu", fokus: "Wirid 5 Waktu, QS. Al-Mulk (Maghrib), Al-Waqi'ah & Ar-Rahman (Subuh)", buku: "MAM-UMM-07", ket: "Diamalkan istiqamah di rumah & musholla" },
       { no: "02", siklus: "Mingguan • Halaqah Muslimat", prog: "Tahsin & Tartil Al-Qur'an", fokus: "Talaqqi Al-Fatihah, Makharijul Huruf, Tajwid & Surah Pilihan", buku: "MAM-UMM-05", ket: "Ramah pemula hingga lanjutan, metode talaqqi" },
       { no: "03", siklus: "Rutin • Majelis Ibu-Ibu", prog: "Kirim Doa, Yasin & Tahlil", fokus: "Hadhoroh, Surat Yasin 83 Ayat, Tahlil & Doa Arwah Keluarga", buku: "MAM-UMM-06", ket: "Dilengkapi lembar catatan Shohibul Hajat" },
-      { no: "04", siklus: "Rutin • Majelis Dzikir & Ratib", prog: "Doa Belajar, Burdah & Ratib", fokus: "Al-'Aqidah Al-Ijmaliyyah, Burdah, Ratib Al-Athas (20) & Al-Haddad (22)", buku: "MAM-UMM-10", ket: "Edisi terbaru khat Arab super besar LPMQ" },
+      { no: "04", siklus: "Rutin • Majelis Wirid & Ratib", prog: "Doa Belajar, Burdah & Ratib", fokus: "Al-'Aqidah Al-Ijmaliyyah, Burdah, Ratib Al-Athas (20) & Al-Haddad (22)", buku: "MAM-UMM-10", ket: "Edisi terbaru khat Arab super besar LPMQ" },
       { no: "05", siklus: "Rutin • Maulid & Latihan Hadroh", prog: "Maulid Simtudduror & Al Banjari", fokus: "Rawi Lengkap, Mahalul Qiyam, 11 Qasidah Inti & 6 Lagu Pilihan", buku: "MAM-UMM-08 & 09", ket: "Bersama Tim Hadroh Firqotun Najiyyah" }
     ];
 
@@ -1137,7 +1194,7 @@
       const badge = document.getElementById("cmsSyncBadge");
       if (!url) return;
 
-      const cacheKey = "amk_mom_v21_cms_cache";
+      const cacheKey = "amk_mom_v22_cms_cache";
       const bypass = forceRefresh || /[?&]refresh=1/i.test(window.location.search || "");
       if (forceRefresh && badge) badge.textContent = "Menyegarkan data Mothers...";
 
@@ -1276,7 +1333,7 @@
             : "Auto-Sync Google Sheets CMS Mothers Aktif ✓";
         }
       } catch (err) {
-        console.info("CMS Mothers fallback ke data bawaan v2.1:", err.message);
+        console.info("CMS Mothers fallback ke data bawaan v2.2:", err.message);
       }
     }
 

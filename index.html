@@ -412,6 +412,53 @@
     @media (min-width: 640px) and (max-width: 980px) {
       .pillars-grid, .asatidz-grid { grid-template-columns: repeat(2, 1fr); }
     }
+  
+    /* ECOSYSTEM CROSS-PILLAR SWITCHER BAR (v2.5) */
+    .eco-switcher-bar {
+      background: #0D422E;
+      border-bottom: 1.5px solid rgba(212,160,55,0.45);
+      font-family: var(--font-ui);
+      font-size: 0.74rem;
+      color: #DCE8E1;
+    }
+    .eco-switcher-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 0;
+      flex-wrap: wrap;
+    }
+    .eco-switcher-label {
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--mtm-gold-soft);
+      white-space: nowrap;
+    }
+    .eco-switcher-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .eco-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border: 1px solid rgba(255,255,255,0.22);
+      color: #EBF3EE;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.72rem;
+      transition: all 0.2s ease;
+      background: rgba(255,255,255,0.06);
+    }
+    .eco-pill:hover { background: rgba(212,160,55,0.22); border-color: var(--mtm-gold-soft); color: #FFF; }
+    .eco-pill.active { background: var(--mtm-gold); border-color: var(--mtm-gold); color: #162B22; }
+    .eco-pill.soon { opacity: 0.65; border-style: dashed; }
+
   </style>
   <script src="cms-config.js"></script>
 </head>
@@ -420,6 +467,19 @@
   <div class="top-announcement" id="topAnnouncementBar"></div>
 
   <!-- ZONA 1: STICKY HEADER -->
+    <nav class="eco-switcher-bar" aria-label="Navigasi Al Muttaqin Family Ecosystem">
+    <div class="container eco-switcher-inner">
+      <span class="eco-switcher-label">Al Muttaqin Family Ecosystem</span>
+      <div class="eco-switcher-links">
+        <a href="#beranda" class="eco-pill active">Portal Induk</a>
+        <a href="https://ahmadizzuddinalqosam-bot.github.io/al-muttaqin-kids/" class="eco-pill">1. Kids v8.2 ↗</a>
+        <a href="#lima-pilar" class="eco-pill soon">2. Brothers (Segera)</a>
+        <a href="#lima-pilar" class="eco-pill soon">3. Sisters (Segera)</a>
+        <a href="al-muttaqin-mothers.html" class="eco-pill">4. Mothers v2.2</a>
+        <a href="al-muttaqin-fathers.html" class="eco-pill">5. Fathers v2.3</a>
+      </div>
+    </div>
+  </nav>
   <header class="site-header">
     <div class="container header-inner">
       <a href="#beranda" class="brand-lockup">
@@ -462,6 +522,7 @@
           <a href="#lima-pilar" class="btn btn-emerald">Masuk ke 5 Pilar →</a>
           <a href="al-muttaqin-fathers.html" class="btn btn-gold">Portal Fathers</a>
           <a href="al-muttaqin-mothers.html" class="btn btn-outline">Portal Mothers</a>
+          <a href="https://ahmadizzuddinalqosam-bot.github.io/al-muttaqin-kids/" class="btn btn-outline">Portal Kids ↗</a>
         </div>
         <div class="hero-trust-row">
           <span class="trust-chip">Standar Buku ISO A5 &amp; Khat LPMQ</span>
@@ -555,7 +616,7 @@
           </p>
           <ul class="adab-list" id="sonicList">
             <li><strong>Mars Resmi Majelis Ta'lim Al Muttaqin:</strong> Digunakan untuk pembukaan/penutupan acara induk, PHBI, wisuda, serta konten <em>Fathers</em> &amp; <em>Mothers</em>.</li>
-            <li><strong>Jingle Resmi Al Muttaqin Kids:</strong> Digunakan khusus untuk intro animasi Shorts, 4 serial game edukasi, dan video pembelajaran santri cilik.</li>
+            <li><strong>Jingle Resmi Al Muttaqin Kids:</strong> <a href="https://drive.google.com/file/d/1R67Dj9_n8vM5FG3whD9T1DcOmaPyPKAd/view?usp=drivesdk" target="_blank" rel="noopener" style="color:var(--mtm-emerald);font-weight:700;">[Dengarkan MP3 ↗]</a> — Digunakan khusus untuk intro animasi Shorts, 4 serial game edukasi, dan video pembelajaran santri cilik.</li>
           </ul>
         </div>
 
@@ -657,11 +718,11 @@
         <div>
           <h4 style="color:var(--mtm-gold-soft);margin-bottom:8px;font-size:0.95rem;">Navigasi 5 Pilar</h4>
           <ul class="footer-links">
-            <li><a href="https://ahmadizzuddinalqosam-bot.github.io/al-muttaqin-kids/">1. Al Muttaqin Kids (Live v8.0) ↗</a></li>
+            <li><a href="https://ahmadizzuddinalqosam-bot.github.io/al-muttaqin-kids/">1. Al Muttaqin Kids (Live v8.2) ↗</a></li>
             <li><a href="#lima-pilar">2. Al Muttaqin Brothers (Segera Hadir)</a></li>
             <li><a href="#lima-pilar">3. Al Muttaqin Sisters (Segera Hadir)</a></li>
-            <li><a href="al-muttaqin-mothers.html">4. Al Muttaqin Mothers (Live v2.1) ↗</a></li>
-            <li><a href="al-muttaqin-fathers.html">5. Al Muttaqin Fathers (Live v2.2) ↗</a></li>
+            <li><a href="al-muttaqin-mothers.html">4. Al Muttaqin Mothers (Live v2.2) ↗</a></li>
+            <li><a href="al-muttaqin-fathers.html">5. Al Muttaqin Fathers (Live v2.3) ↗</a></li>
           </ul>
         </div>
 
@@ -676,7 +737,7 @@
         </div>
       </div>
       <div style="text-align:center;font-size:0.78rem;color:#A9B5AE;padding-top:18px;">
-        <div class="cms-footer-bar">&copy; 2026/2027 Majelis Ta'lim Al Muttaqin • Al Muttaqin Family Ecosystem v2.4 Super-Adaptive Auto-Sync • <span id="cmsSyncBadge">Mode Data Bawaan (Siap CMS Sheets)</span> • <button type="button" id="btnForceCmsRefresh" class="cms-refresh-btn">↻ Segarkan CMS</button></div>
+        <div class="cms-footer-bar">&copy; 2026/2027 Majelis Ta'lim Al Muttaqin • Al Muttaqin Family Ecosystem v2.5 Full-Sync 5 Pilar • <span id="cmsSyncBadge">Mode Data Bawaan (Siap CMS Sheets)</span> • <button type="button" id="btnForceCmsRefresh" class="cms-refresh-btn">↻ Segarkan CMS</button></div>
       </div>
     </div>
   </footer>
@@ -775,7 +836,7 @@
       {
         num: "01",
         cat: "LIVE",
-        statusText: "LIVE v8.0",
+        statusText: "LIVE v8.2",
         statusCls: "st-live",
         barColor: "var(--pilar-kids-pri)",
         dotColor: "var(--pilar-kids-sec)",
@@ -820,7 +881,7 @@
       {
         num: "04",
         cat: "LIVE",
-        statusText: "LIVE v2.1",
+        statusText: "LIVE v2.3",
         statusCls: "st-live",
         barColor: "var(--pilar-mom-pri)",
         dotColor: "var(--pilar-mom-sec)",
@@ -835,7 +896,7 @@
       {
         num: "05",
         cat: "LIVE",
-        statusText: "LIVE v2.2",
+        statusText: "LIVE v2.3",
         statusCls: "st-live",
         barColor: "var(--pilar-fth-pri)",
         dotColor: "var(--pilar-fth-sec)",
@@ -928,9 +989,9 @@
       },
       {
         pilar: "PILAR 01 • KIDS",
-        badge: "LIVE • 4 SERIAL GAME & CMS v8.0",
+        badge: "LIVE • 4 SERIAL GAME & CMS v8.2",
         title: "Al-Muttaqin Heartopia 3D & 21 Katalog Buku A5",
-        desc: "Portal santri cilik berbasis Google Sheets Full Dynamic CMS v8.0, 18 buku A5 + 3 seri eksklusif, & game 3D terbaru.",
+        desc: "Portal santri cilik berbasis Google Sheets Full Dynamic CMS v8.2, 18 buku A5 + 3 seri eksklusif, & game 3D terbaru.",
         img: "https://ahmadizzuddinalqosam-bot.github.io/al-muttaqin-kids/assets/hero/MAM_HERO_KELUARGA_ALMUTTAQIN_V4.webp",
         vis: "FINAL",
         href: "https://ahmadizzuddinalqosam-bot.github.io/al-muttaqin-kids/",
@@ -1153,7 +1214,7 @@
       const badge = document.getElementById("cmsSyncBadge");
       if (!url) return;
 
-      const cacheKey = "amk_eco_v24_cms_cache";
+      const cacheKey = "amk_eco_v25_cms_cache";
       const bypass = forceRefresh || /[?&]refresh=1/i.test(window.location.search || "");
       if (forceRefresh && badge) badge.textContent = "Menyegarkan data 5 Pilar...";
 
@@ -1269,7 +1330,7 @@
             : "Auto-Sync Google Sheets CMS 5 Pilar Aktif ✓";
         }
       } catch (err) {
-        console.info("CMS Ecosystem fallback ke data bawaan v2.3:", err.message);
+        console.info("CMS Ecosystem fallback ke data bawaan v2.5:", err.message);
       }
     }
 

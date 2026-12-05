@@ -391,6 +391,55 @@
     @media (min-width: 640px) and (max-width: 980px) {
       .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); }
     }
+  
+    /* ECOSYSTEM CROSS-PILLAR SWITCHER BAR (CLASSIC & SHARP v2.3) */
+    .eco-switcher-bar {
+      background: #1A1A1A;
+      border-bottom: 2px solid var(--fth-gold);
+      font-family: var(--font-ui);
+      font-size: 0.74rem;
+      color: #E2E8E4;
+    }
+    .eco-switcher-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 0;
+      flex-wrap: wrap;
+    }
+    .eco-switcher-label {
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--fth-gold-soft);
+      white-space: nowrap;
+    }
+    .eco-switcher-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .eco-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 0;
+      border: 1px solid rgba(212,160,55,0.45);
+      color: #EAF0EC;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.71rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      transition: all 0.2s ease;
+      background: rgba(18,90,62,0.28);
+    }
+    .eco-pill:hover { background: var(--fth-emerald); border-color: var(--fth-gold-soft); color: #FFF; }
+    .eco-pill.active { background: var(--fth-gold); border-color: var(--fth-gold); color: #1A1A1A; }
+
   </style>
   <script src="fathers-cms-config.js"></script>
 </head>
@@ -399,6 +448,17 @@
   <div class="top-announcement" id="topAnnouncementBar"></div>
 
   <!-- ZONA 1: STICKY HEADER -->
+    <nav class="eco-switcher-bar" aria-label="Navigasi Al Muttaqin Family Ecosystem">
+    <div class="container eco-switcher-inner">
+      <span class="eco-switcher-label">Al Muttaqin Family Ecosystem • Pilar 05</span>
+      <div class="eco-switcher-links">
+        <a href="index.html" class="eco-pill">← Portal Induk</a>
+        <a href="https://ahmadizzuddinalqosam-bot.github.io/al-muttaqin-kids/" class="eco-pill">1. Kids v8.2 ↗</a>
+        <a href="al-muttaqin-mothers.html" class="eco-pill">4. Mothers v2.2</a>
+        <a href="#top" class="eco-pill active">5. Fathers (Aktif)</a>
+      </div>
+    </div>
+  </nav>
   <header class="site-header">
     <div class="container header-inner">
       <a href="index.html" class="brand-lockup">
@@ -675,8 +735,8 @@
           <h4 style="color:var(--fth-gold-soft);margin-bottom:8px;font-size:0.9rem;text-transform:uppercase;">Navigasi Ekosistem</h4>
           <ul class="footer-links">
             <li><a href="index.html">← Portal Induk Family Ecosystem</a></li>
-            <li><a href="https://ahmadizzuddinalqosam-bot.github.io/al-muttaqin-kids/">1. Al Muttaqin Kids (Live v8.0) ↗</a></li>
-            <li><a href="al-muttaqin-mothers.html">4. Al Muttaqin Mothers ↗</a></li>
+            <li><a href="https://ahmadizzuddinalqosam-bot.github.io/al-muttaqin-kids/">1. Al Muttaqin Kids (Live v8.2) ↗</a></li>
+            <li><a href="al-muttaqin-mothers.html">4. Al Muttaqin Mothers (Live v2.2) ↗</a></li>
             <li><a href="#katalog">Katalog 13 Buku ISO A5</a></li>
           </ul>
         </div>
@@ -693,7 +753,7 @@
       </div>
       <div style="text-align:center;font-size:0.76rem;color:#A9B5AE;padding-top:18px;">
         <div class="cms-footer-bar">
-          &copy; 2026/2027 Majelis Ta'lim Al Muttaqin • Al Muttaqin Fathers v2.2 (Akurasi Visual & Auto-Sync) •
+          &copy; 2026/2027 Majelis Ta'lim Al Muttaqin • Al Muttaqin Fathers v2.3 (Integrasi Penuh & Auto-Sync) •
           <span id="cmsSyncBadge">Mode Data Bawaan (Siap CMS Sheets)</span> •
           <button type="button" id="btnForceCmsRefresh" class="cms-refresh-btn">↻ Segarkan CMS</button>
         </div>
@@ -879,10 +939,11 @@
       { kode: "MAM-FTH-03", grp: "KURIKULUM", st: "ROADMAP", hal: "Seri A5", title: "Fiqih Ibadah & Sholat Berjamaah", desc: "Ketertiban rukun, syarat, hukum masbuq & keutamaan sholat berjamaah di musholla.", img: "https://drive.google.com/file/d/18Yy8lW3Sfpdr97wZvPOiA6bUygfWRKSV/view", vis: "ILUSTRASI", pdf: "" },
       { kode: "MAM-FTH-04", grp: "KURIKULUM", st: "ROADMAP", hal: "Seri A5", title: "Muamalah, Nafkah Halal & ZISWAF", desc: "Prinsip harta berkah, etika usaha syar'i, zakat dan kepedulian sosial jamaah.", img: "https://drive.google.com/file/d/18Yy8lW3Sfpdr97wZvPOiA6bUygfWRKSV/view", vis: "ILUSTRASI", pdf: "" },
       { kode: "MAM-FTH-05", grp: "KURIKULUM", st: "ROADMAP", hal: "Seri A5", title: "Pendidikan Anak & Teladan Rumah", desc: "Sinergi ayah-ibu dalam menanamkan cinta Al-Qur'an dan keteladanan pada anak.", img: "https://drive.google.com/file/d/18Yy8lW3Sfpdr97wZvPOiA6bUygfWRKSV/view", vis: "ILUSTRASI", pdf: "" },
-      { kode: "MAM-FTH-06", grp: "KURIKULUM", st: "ROADMAP", hal: "Seri A5", title: "Amaliyah, Wirid & Adab Majelis", desc: "Pembiasaan dzikir, doa, ratib dan akhlak mulia dalam kehidupan sehari-hari.", img: "https://drive.google.com/file/d/18Yy8lW3Sfpdr97wZvPOiA6bUygfWRKSV/view", vis: "ILUSTRASI", pdf: "" }
+      { kode: "MAM-FTH-06", grp: "KURIKULUM", st: "ROADMAP", hal: "Seri A5", title: "Amaliyah, Wirid & Adab Majelis", desc: "Pembiasaan wirid, doa, ratib dan akhlak mulia dalam kehidupan sehari-hari.", img: "https://drive.google.com/file/d/18Yy8lW3Sfpdr97wZvPOiA6bUygfWRKSV/view", vis: "ILUSTRASI", pdf: "" }
     ];
 
     let FTH_GALERI = [
+      { kat: "POSTER WEB", judul: "Poster Perilisan Resmi Web Al Muttaqin Fathers", ket: "Poster rilis resmi Portal Rijalul Muttaqin (5 Program, Jadwal Imam, 13 Buku ISO A5 & Tracker 100 Poin).", img: "https://drive.google.com/file/d/1kqd0-zCTxQB2zC5YOCFKn-ELFkC0wb7h/view", vis: "FINAL" },
       { kat: "RILISAN BUKU", judul: "Poster Perilisan Resmi MAM-RM-07", ket: "Doa Sebelum Belajar (Al-'Aqidah Al-Ijmaliyyah), Potongan Shalawat Burdah & Ratib Al-Athas Lengkap (44 hal ISO A5).", img: "https://drive.google.com/file/d/1YyDAnpyu3Ti15fI83zhVHyl0fAiQc_o8/view", vis: "FINAL" },
       { kat: "RILISAN BUKU", judul: "Poster Resmi MAM-RM-03: Yasin & Tahlil", ket: "Panduan amalan malam Jumat: Hadhoroh, Surat Yasin 83 ayat, Tahlil & Doa Arwah (60 hal ISO A5, khat 21 pt).", img: "https://drive.google.com/file/d/1M05aq26QDMVACrTK9sCsjJ_hvAGhKcPV/view", vis: "FINAL" },
       { kat: "RILISAN BUKU", judul: "Poster & Cover Resmi MAM-RM-04: Tahsin", ket: "Modul Tahsin Qur'an Dasar & Lanjutan: 28 Huruf Hijaiyah, Makhraj, Sifatul Huruf & 5 Rukun Qauli Sholat (48 hal).", img: "https://drive.google.com/file/d/1Gv_KX4C9kBXS8T6TXd3zQm4TzsrJVyaU/view", vis: "FINAL" },
@@ -1176,7 +1237,7 @@
       const badge = document.getElementById("cmsSyncBadge");
       if (!url) return;
 
-      const cacheKey = "amk_fth_v22_cms_cache";
+      const cacheKey = "amk_fth_v23_cms_cache";
       const bypass = forceRefresh || /[?&]refresh=1/i.test(window.location.search || "");
       if (forceRefresh && badge) badge.textContent = "Menyegarkan data Fathers...";
 
@@ -1316,7 +1377,7 @@
             : "Auto-Sync Google Sheets CMS Fathers Aktif ✓";
         }
       } catch (err) {
-        console.info("CMS Fathers fallback ke data bawaan v2.2:", err.message);
+        console.info("CMS Fathers fallback ke data bawaan v2.3:", err.message);
       }
     }
 
