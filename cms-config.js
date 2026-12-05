@@ -9,7 +9,7 @@
  *    dari Google Sheets & Master Peta Google Drive tanpa edit HTML lagi.
  */
 window.AL_MUTTAQIN_ECOSYSTEM_CONFIG = {
-  CMS_WEBAPP_URL: "",
+  CMS_WEBAPP_URL: "https://script.google.com/macros/s/AKfycbzbJ8IruHSR1Q8dny_CTXtVeiXt10CHfxWJH0bZNWBhl3wbP9tX32Bl3TnW8Mhy8EE/exec",
   CMS_CACHE_MINUTES: 15,
   KIDS_PORTAL_URL: "https://ahmadizzuddinalqosam-bot.github.io/al-muttaqin-kids/",
   GITHUB_USERNAME: "ahmadizzuddinalqosam-bot"
