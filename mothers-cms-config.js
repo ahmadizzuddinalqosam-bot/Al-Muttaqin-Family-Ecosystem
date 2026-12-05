@@ -7,6 +7,6 @@
  * 2. Unggah bersama al-muttaqin-mothers.html ke repositori Al-Muttaqin-Family-Ecosystem.
  */
 window.AL_MUTTAQIN_MOTHERS_CONFIG = {
-  CMS_WEBAPP_URL: "",
+  CMS_WEBAPP_URL: "https://script.google.com/macros/s/AKfycbzyLA4zsPmShygbijZWtD_UD8Lltm4yWCMG5SqbfLlmfNcTJxWXO3ZENqVfpYCnAQ4/exec",
   CMS_CACHE_MINUTES: 15
 };
