@@ -413,7 +413,7 @@
       .pillars-grid, .asatidz-grid { grid-template-columns: repeat(2, 1fr); }
     }
   
-    /* ECOSYSTEM CROSS-PILLAR SWITCHER BAR (v2.7) */
+    /* ECOSYSTEM CROSS-PILLAR SWITCHER BAR (v2.8) */
     .eco-switcher-bar {
       background: #0D422E;
       border-bottom: 1.5px solid rgba(212,160,55,0.45);
@@ -462,6 +462,7 @@
   </style>
   <script src="cms-config.js"></script>
   <script src="ecosystem-nav.js" defer></script>
+  <script src="ecosystem-adaptive-hub.js" defer></script>
 </head>
 <body>
   <div class="top-brand-bar"></div>
@@ -554,6 +555,7 @@
   </section>
 
   <!-- ZONA 2B: DIREKTORI 5 PILAR EKOSISTEM -->
+  <div id="eco-custom-blocks" data-eco-pillar="INDUK"></div>
   <section id="lima-pilar" class="block ivory-bg">
     <div class="container">
       <div class="sec-head">
@@ -652,64 +654,7 @@
   </section>
 
   <!-- SEKRETARIAT & KEUANGAN -->
-  
-  <!-- JEJAK NYATA, PRESTASI & PUSTAKA KITAB MAJELIS (ARSIP RESMI) -->
-  <section class="section" id="jejak-ekosistem" style="background:#FFFFFF;border-top:1px solid rgba(18,90,62,0.12);border-bottom:1px solid rgba(18,90,62,0.12);padding:72px 0;">
-    <div class="container">
-      <div style="text-align:center;max-width:760px;margin:0 auto 36px;">
-        <div style="font-size:0.75rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#B07D18;margin-bottom:8px;">Rekam Jejak Nyata 5 Pilar • Arsip Majelis</div>
-        <h2 style="font-family:'Cinzel',serif;font-size:clamp(1.5rem,3vw,2.15rem);color:#125A3E;margin-bottom:10px;">Prestasi, Kegiatan Lintas Generasi &amp; Pustaka Kitab</h2>
-        <p style="font-size:0.92rem;color:#475569;line-height:1.65;">Rangkuman dokumentasi program nyata Musholla Al-Muttaqin (RT 05/RW 02 Rawa Buaya) dari tahun ke tahun yang mengikat kelima pilar keluarga.</p>
-      </div>
-
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-bottom:28px;">
-        <div style="background:#F8F5EB;border:1px solid rgba(18,90,62,0.14);border-radius:14px;overflow:hidden;">
-          <div style="aspect-ratio:16/10;background:#0F172A;overflow:hidden;">
-            <img src="https://drive.google.com/thumbnail?id=1G_WOCuhef7NTgM9sbH1nKhWZP-sLkEt0&sz=w1200" alt="Juara I Festival Bedug Kecamatan Cengkareng 2024" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1G_WOCuhef7NTgM9sbH1nKhWZP-sLkEt0=w1200'" />
-          </div>
-          <div style="padding:18px;">
-            <div style="font-size:0.7rem;font-weight:700;color:#B07D18;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:6px;">Prestasi Kecamatan • 2024</div>
-            <h3 style="font-family:'Cinzel',serif;font-size:1.05rem;color:#125A3E;margin-bottom:8px;">Juara I Festival Bedug Kecamatan Cengkareng</h3>
-            <p style="font-size:0.84rem;color:#475569;line-height:1.6;">Musholla Al-Muttaqin meraih Juara I Festival Bedug Tingkat Kecamatan Cengkareng, Jakarta Barat Tahun 2024 beserta hadiah pembinaan Rp2.500.000.</p>
-          </div>
-        </div>
-
-        <div style="background:#F8F5EB;border:1px solid rgba(18,90,62,0.14);border-radius:14px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
-          <div>
-            <div style="font-size:0.7rem;font-weight:700;color:#125A3E;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:6px;">Maulid Nabi • 1448H / 2026M</div>
-            <h3 style="font-family:'Cinzel',serif;font-size:1.05rem;color:#125A3E;margin-bottom:8px;">Talk Show Lintas Generasi &amp; Moresco 05</h3>
-            <p style="font-size:0.84rem;color:#475569;line-height:1.6;">Mengusung tema <em>"Menyambung Cinta kepada Rasulullah dari Generasi ke Generasi"</em>: Talk Show Sesepuh RT 05, Pemuda Moresco 05, dan Ibu-Ibu Majelis, dilengkapi Hadroh Al Muttaqin, Storytelling Kisah Rasul, Mahallul Qiyam, &amp; Kembulan.</p>
-          </div>
-          <a href="https://drive.google.com/file/d/1WyBfmA6jqXlAiZh20z3qHXgiWMFZhy7V/view?usp=drivesdk" target="_blank" rel="noopener" style="display:inline-block;font-size:0.78rem;font-weight:700;color:#125A3E;text-decoration:none;border:1px solid #125A3E;padding:6px 12px;border-radius:8px;align-self:flex-start;">📄 Panduan Maulid 2026 ↗</a>
-        </div>
-
-        <div style="background:#F8F5EB;border:1px solid rgba(18,90,62,0.14);border-radius:14px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
-          <div>
-            <div style="font-size:0.7rem;font-weight:700;color:#125A3E;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:6px;">Operasional Terpadu • 2025–2027</div>
-            <h3 style="font-family:'Cinzel',serif;font-size:1.05rem;color:#125A3E;margin-bottom:8px;">14 Program Ramadhan &amp; Kemitraan PT IBS</h3>
-            <p style="font-size:0.84rem;color:#475569;line-height:1.6;">Tarawih, Tadarus, Bukber Harian &amp; Akbar, Pesantren Ramadhan, I'tikaf, Zakat, Tawaquf Ramadhan 2024–2025, Festival Marawis Junior &amp; RPTRA, serta <strong>Pembagian Sarana Ibadah Gratis PT Inti Berkah Sejati (IBS)</strong> untuk Majelis Ibu-Ibu (15 Sep 2026).</p>
-          </div>
-          <div style="display:flex;flex-wrap:wrap;gap:8px;">
-            <a href="https://drive.google.com/drive/folders/125YVPPKpu1pHPVLyjt77H3lwdNkDKIAf" target="_blank" rel="noopener" style="display:inline-block;font-size:0.78rem;font-weight:700;color:#FFFFFF;background:#125A3E;text-decoration:none;padding:6px 12px;border-radius:8px;">📂 Arsip Lengkap Drive ↗</a>
-            <a href="https://drive.google.com/file/d/1CY8qAdiR1uQzxxgaIezJYgxfFgfkQqoM/view?usp=drivesdk" target="_blank" rel="noopener" style="display:inline-block;font-size:0.78rem;font-weight:700;color:#125A3E;border:1px solid #125A3E;text-decoration:none;padding:6px 12px;border-radius:8px;">🎵 Playlist Sholawat ↗</a>
-          </div>
-        </div>
-      </div>
-
-      <div style="background:#F8F5EB;border:1px solid rgba(212,160,55,0.4);border-radius:14px;padding:22px;">
-        <div style="font-size:0.74rem;font-weight:700;color:#B07D18;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:10px;">Pustaka Kitab Rujukan Digital Majelis (6 PDF Resmi)</div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;">
-          <a href="https://drive.google.com/file/d/1APyNj-WQ5jwjKKDjGI6ety2XZC16q0Cd/view?usp=drivesdk" target="_blank" rel="noopener" style="background:#FFFFFF;border:1px solid rgba(18,90,62,0.14);border-radius:10px;padding:12px;text-decoration:none;color:#1E293B;font-size:0.82rem;font-weight:600;">📖 Al-Qur'an Kemenag 2019 ↗</a>
-          <a href="https://drive.google.com/file/d/1m1-kn0LKVKHy9rBYCK7t_ny-y9G0MS9I/view?usp=drivesdk" target="_blank" rel="noopener" style="background:#FFFFFF;border:1px solid rgba(18,90,62,0.14);border-radius:10px;padding:12px;text-decoration:none;color:#1E293B;font-size:0.82rem;font-weight:600;">📖 Feqih Trendy (Taqrib) ↗</a>
-          <a href="https://drive.google.com/file/d/1lsUdQwacX8wvsWWH0Y3CTd2E0qYY38EA/view?usp=drivesdk" target="_blank" rel="noopener" style="background:#FFFFFF;border:1px solid rgba(18,90,62,0.14);border-radius:10px;padding:12px;text-decoration:none;color:#1E293B;font-size:0.82rem;font-weight:600;">📖 Leadership Fundamental ↗</a>
-          <a href="https://drive.google.com/file/d/1lo2-H3O51bxHkgJPtTB0lz7i6gQjKpjH/view?usp=drivesdk" target="_blank" rel="noopener" style="background:#FFFFFF;border:1px solid rgba(18,90,62,0.14);border-radius:10px;padding:12px;text-decoration:none;color:#1E293B;font-size:0.82rem;font-weight:600;">📖 Fikih 4 Madzhab Jilid 5 ↗</a>
-          <a href="https://drive.google.com/file/d/1lmqW0ppCN0CYPlsTjR5D3vIySdju8IAO/view?usp=drivesdk" target="_blank" rel="noopener" style="background:#FFFFFF;border:1px solid rgba(18,90,62,0.14);border-radius:10px;padding:12px;text-decoration:none;color:#1E293B;font-size:0.82rem;font-weight:600;">📖 Sunan Ibnu Majah 04 ↗</a>
-          <a href="https://drive.google.com/file/d/1lmeQU_pfE-oIOFwmA5gaDHRLs9RVSXNs/view?usp=drivesdk" target="_blank" rel="noopener" style="background:#FFFFFF;border:1px solid rgba(18,90,62,0.14);border-radius:10px;padding:12px;text-decoration:none;color:#1E293B;font-size:0.82rem;font-weight:600;">📖 Syarah Shahih Bukhari 9 ↗</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
+  <section id="eco-adaptive-hub" data-eco-pillar="INDUK"></section>
   <section id="sekretariat" class="block ivory-bg">
     <div class="container sec-form-grid">
       <div class="info-panel">
@@ -796,7 +741,7 @@
         </div>
       </div>
       <div style="text-align:center;font-size:0.78rem;color:#A9B5AE;padding-top:18px;">
-        <div class="cms-footer-bar">&copy; 2026/2027 Majelis Ta'lim Al Muttaqin • Al Muttaqin Family Ecosystem v2.7 Full-Sync 5 Pilar • <span id="cmsSyncBadge">Mode Data Bawaan (Siap CMS Sheets)</span> • <button type="button" id="btnForceCmsRefresh" class="cms-refresh-btn">↻ Segarkan CMS</button></div>
+        <div class="cms-footer-bar">&copy; 2026/2027 Majelis Ta'lim Al Muttaqin • Al Muttaqin Family Ecosystem v2.8 Full-Sync 5 Pilar • <span id="cmsSyncBadge">Mode Data Bawaan (Siap CMS Sheets)</span> • <button type="button" id="btnForceCmsRefresh" class="cms-refresh-btn">↻ Segarkan CMS</button></div>
       </div>
     </div>
   </footer>
@@ -1389,7 +1334,7 @@
             : "Auto-Sync Google Sheets CMS 5 Pilar Aktif ✓";
         }
       } catch (err) {
-        console.info("CMS Ecosystem fallback ke data bawaan v2.7:", err.message);
+        console.info("CMS Ecosystem fallback ke data bawaan v2.8:", err.message);
       }
     }
 

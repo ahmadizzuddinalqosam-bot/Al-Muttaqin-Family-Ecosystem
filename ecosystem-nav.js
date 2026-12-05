@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * AL MUTTAQIN FAMILY ECOSYSTEM — CENTRALIZED NAVIGATION ENGINE (v1.1)
+ * AL MUTTAQIN FAMILY ECOSYSTEM — CENTRALIZED NAVIGATION ENGINE (v1.2)
  * ============================================================================
  * Single Source of Truth untuk bilah pintasan lintas-portal (6 Portal)
  * dan tautan 5 Pilar di Footer seluruh web Majelis Ta'lim Al Muttaqin.
@@ -47,7 +47,7 @@
       relHref: 'al-muttaqin-brothers.html',
       absHref: ECO_BASE + 'al-muttaqin-brothers.html',
       status: 'LIVE',
-      version: 'v1.1'
+      version: 'v1.2'
     },
     {
       id: 'sisters',
@@ -56,7 +56,7 @@
       relHref: 'al-muttaqin-sisters.html',
       absHref: ECO_BASE + 'al-muttaqin-sisters.html',
       status: 'LIVE',
-      version: 'v1.1'
+      version: 'v1.2'
     },
     {
       id: 'mothers',
