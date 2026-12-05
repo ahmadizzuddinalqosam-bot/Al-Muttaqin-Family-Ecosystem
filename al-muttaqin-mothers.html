@@ -670,7 +670,7 @@
       </div>
       <div style="text-align:center;font-size:0.76rem;color:#BFD4C7;padding-top:18px;">
         <div class="cms-footer-bar">
-          &copy; 2026/2027 Majelis Ta'lim Al Muttaqin • Al Muttaqin Mothers v2.0 (Brand Guidelines Ummahat V1.0) •
+          &copy; 2026/2027 Majelis Ta'lim Al Muttaqin • Al Muttaqin Mothers v2.1 (Akurasi Visual & Auto-Sync) •
           <span id="cmsSyncBadge">Mode Data Bawaan (Siap CMS Sheets)</span> •
           <button type="button" id="btnForceCmsRefresh" class="cms-refresh-btn">↻ Segarkan CMS</button>
         </div>
@@ -735,6 +735,55 @@
       return String(v || "").trim().toUpperCase() === "FINAL";
     }
 
+    function getMerchConceptSvg(nama, kat, pal) {
+      const hay = (String(nama || "") + " " + String(kat || "")).toLowerCase();
+      const pri = pal.pri, sec = pal.sec, bg = pal.bg, gold = "#D4A037";
+      let icon = "";
+      if (/tumbler/.test(hay)) {
+        icon = `<rect x="84" y="28" width="32" height="10" rx="3" fill="${sec}" stroke="${gold}" stroke-width="2"/>
+                <rect x="78" y="38" width="44" height="82" rx="8" fill="${pri}" stroke="${gold}" stroke-width="2.2"/>
+                <rect x="78" y="64" width="44" height="16" fill="${sec}" opacity="0.35"/>
+                <polygon points="100,56 106,66 100,76 94,66" fill="${gold}"/>`;
+      } else if (/mug|gelas/.test(hay)) {
+        icon = `<path d="M68 48 H122 V102 C122 112 114 118 104 118 H86 C76 118 68 112 68 102 Z" fill="${pri}" stroke="${gold}" stroke-width="2.2"/>
+                <path d="M122 60 H134 C142 60 144 68 144 77 C144 86 142 94 134 94 H122" fill="none" stroke="${pri}" stroke-width="6"/>
+                <line x1="68" y1="62" x2="122" y2="62" stroke="${gold}" stroke-width="2"/>
+                <polygon points="95,74 102,84 95,94 88,84" fill="${gold}"/>`;
+      } else if (/tote|tas|bag/.test(hay)) {
+        icon = `<path d="M82 48 C82 28 118 28 118 48" fill="none" stroke="${sec}" stroke-width="5" stroke-linecap="round"/>
+                <rect x="64" y="48" width="72" height="72" rx="8" fill="${pri}" stroke="${gold}" stroke-width="2.2"/>
+                <line x1="64" y1="66" x2="136" y2="66" stroke="${gold}" stroke-width="1.8"/>
+                <polygon points="100,76 109,88 100,100 91,88" fill="${gold}"/>`;
+      } else if (/mukena|kerudung|koko|kurta|busana/.test(hay)) {
+        icon = `<path d="M74 36 L90 30 L100 40 L110 30 L126 36 L142 54 L130 66 L122 58 V118 H78 V58 L70 66 L58 54 Z" fill="${pri}" stroke="${gold}" stroke-width="2.2"/>
+                <line x1="100" y1="40" x2="100" y2="74" stroke="${gold}" stroke-width="2"/>
+                <circle cx="111" cy="56" r="4.5" fill="${gold}"/>`;
+      } else if (/peci|songkok/.test(hay)) {
+        icon = `<path d="M56 88 C56 54 70 44 100 44 C130 44 144 54 144 88 L140 106 H60 Z" fill="${pri}" stroke="${gold}" stroke-width="2.2"/>
+                <line x1="59" y1="94" x2="141" y2="94" stroke="${gold}" stroke-width="2.2"/>
+                <circle cx="122" cy="72" r="8" fill="${gold}" stroke="${bg}" stroke-width="1.5"/>`;
+      } else if (/pin|bross|bros/.test(hay)) {
+        icon = `<circle cx="100" cy="76" r="36" fill="${pri}" stroke="${gold}" stroke-width="3"/>
+                <circle cx="100" cy="76" r="28" fill="none" stroke="${sec}" stroke-width="2" stroke-dasharray="4 3"/>
+                <polygon points="100,56 112,76 100,96 88,76" fill="${gold}"/>`;
+      } else if (/jurnal|buku|catatan/.test(hay)) {
+        icon = `<rect x="68" y="34" width="64" height="84" rx="5" fill="${pri}" stroke="${gold}" stroke-width="2.2"/>
+                <rect x="68" y="34" width="12" height="84" fill="${sec}" opacity="0.5"/>
+                <rect x="88" y="54" width="34" height="22" rx="2" fill="none" stroke="${gold}" stroke-width="1.8"/>
+                <line x1="88" y1="90" x2="122" y2="90" stroke="${gold}" stroke-width="2"/>`;
+      } else {
+        icon = `<path d="M84 28 L100 60 L116 28" fill="none" stroke="${sec}" stroke-width="4.5" stroke-linecap="round"/>
+                <rect x="74" y="60" width="52" height="62" rx="6" fill="${pri}" stroke="${gold}" stroke-width="2.2"/>
+                <rect x="84" y="72" width="32" height="22" rx="3" fill="${bg}"/>
+                <line x1="84" y1="104" x2="116" y2="104" stroke="${gold}" stroke-width="2.5"/>`;
+      }
+      return `<div style="width:100%;height:100%;background:linear-gradient(155deg,${bg} 0%,#FFFFFF 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;">
+        <svg viewBox="0 0 200 144" style="width:72%;max-height:76%;display:block;" xmlns="http://www.w3.org/2000/svg">${icon}</svg>
+        <div style="font-family:var(--font-mono);font-size:0.62rem;font-weight:700;color:${pri};letter-spacing:0.06em;margin-top:4px;text-transform:uppercase;">VISUAL KONSEP • SIAP AUTO-SYNC FOTO ASLI</div>
+      </div>`;
+    }
+
+
     function openVisualModal(item) {
       const modal = document.getElementById("visualModal");
       const box = document.getElementById("visualModalContent");
@@ -746,7 +795,7 @@
       box.innerHTML = `
         <div style="position:relative;margin-bottom:14px;">
           <span class="vis-ribbon ${ribCls}">${ribTxt}</span>
-          <img src="${normalizeDriveImg(item.img)}" alt="${item.judul || ""}" onerror="handleSmartImgError(this)" style="width:100%;max-height:430px;object-fit:contain;background:var(--umm-ivory-alt);border-radius:12px;border:1.5px solid var(--umm-border);display:block;" />
+          ${item.img ? `<img src="${normalizeDriveImg(item.img)}" alt="${item.judul || ""}" onerror="handleSmartImgError(this)" style="width:100%;max-height:430px;object-fit:contain;background:var(--umm-ivory-alt);border-radius:12px;border:1.5px solid var(--umm-border);display:block;" />` : `<div style="height:260px;border-radius:12px;overflow:hidden;border:1.5px solid var(--umm-border);">${getMerchConceptSvg(item.judul, item.tag, { pri: "#4A7C59", sec: "#D8A7B1", bg: "#F8F5EB" })}</div>`}
         </div>
         <span class="mono-label" style="color:var(--umm-sage);">${item.tag || ""}</span>
         <h3 class="display-font" style="font-size:1.38rem;color:var(--umm-charcoal);margin:6px 0 8px;">${item.judul || ""}</h3>
@@ -809,6 +858,7 @@
     ];
 
     let MOM_GALERI = [
+      { kat: "POSTER WEB", judul: "Poster Perilisan Resmi Web Al Muttaqin Mothers", ket: "Poster rilis portal digital Ummahat Al-Muttaqin (V2.2 Real-Web Preview + QR Code Terverifikasi).", img: "https://drive.google.com/file/d/1LfKIJ7-LhGWdH-u69y5BGOUk1vFupoRj/view", vis: "FINAL" },
       { kat: "RILISAN TERBARU", judul: "Poster Resmi MAM-UMM-10 (Ratib & Burdah)", ket: "Doa Belajar, Shalawat Burdah, Ratib Al-Athas (20) & Ratib Al-Haddad (22) — 60 Hal ISO A5.", img: "https://drive.google.com/file/d/16ogLtFXM1BBbfT0byHLRIAz5VYyNfivD/view", vis: "FINAL" },
       { kat: "KOLABORASI HADROH", judul: "Poster Resmi MAM-UMM-09 × Firqotun Najiyyah", ket: "Buku Sholawat Al Banjari: 11 Qasidah inti Maulid Simtudduror, kode vokal & 6 lagu pilihan.", img: "https://drive.google.com/file/d/1c_BlrHlDqWTvPdRj7jSWUeJl7IXJkJom/view", vis: "FINAL" },
       { kat: "KOLABORASI AL-JAIRY", judul: "Poster Resmi MAM-UMM-05 × Yayasan Al-Jairy", ket: "Edisi kolaborasi resmi Buku Tahsin & Tartil Muslimat bersama Yayasan Pontren Modern Al-Jairy.", img: "https://drive.google.com/file/d/14XBIe_v1BrFI5wiSxSsvY9GP0gDGkJIc/view", vis: "FINAL" },
@@ -820,12 +870,12 @@
     ];
 
     let MOM_MERCH = [
-      { no: "01", kat: "TAS KAJIAN", nama: "Tote Bag Linen-Kanvas Ummahat", spek: "Kanvas tebal krem gading & sage olive dengan bordir emblem mihrab botanical, muat mushaf, 3 buku ISO A5 & mukena.", img: "https://drive.google.com/file/d/1ErUA6KrtDbbNHklDA9bi3_RLYBkWRG4e/view", vis: "ILUSTRASI" },
-      { no: "02", kat: "IBADAH", nama: "Mukena & Kerudung Seragam Majelis", spek: "Bahan adem jatuh warna Warm Ivory / Sage Olive, rapi, syar'i & BEBAS bordir/tulisan di area punggung sholat.", img: "https://drive.google.com/file/d/1ErUA6KrtDbbNHklDA9bi3_RLYBkWRG4e/view", vis: "ILUSTRASI" },
-      { no: "03", kat: "AKSESORIS", nama: "Pin Bross Hijab Magnetik Emas-Mauve", spek: "Diameter 20 mm dengan magnet kuat (anti-merusak kerudung), paduan Waqar Gold & aksen Soft Mauve Rose.", img: "https://drive.google.com/file/d/1ErUA6KrtDbbNHklDA9bi3_RLYBkWRG4e/view", vis: "ILUSTRASI" },
-      { no: "04", kat: "ALAT TULIS", nama: "Jurnal Wirid & Catatan Kajian A5", spek: "Sampul hardbound kain sage olive/mauve berlis emas, kertas krem Bookpaper 80 gsm nyaman di mata.", img: "https://drive.google.com/file/d/1ErUA6KrtDbbNHklDA9bi3_RLYBkWRG4e/view", vis: "ILUSTRASI" },
-      { no: "05", kat: "MINUMAN", nama: "Tumbler & Mug Teh Hangat Muslimat", spek: "Warna Soft Mauve Rose & Sage Olive tahan hangat 12 jam untuk teman halaqah tahsin & majelis maulid.", img: "https://drive.google.com/file/d/1ErUA6KrtDbbNHklDA9bi3_RLYBkWRG4e/view", vis: "ILUSTRASI" },
-      { no: "06", kat: "IDENTITAS", nama: "Lanyard Soft Mauve & Kartu Muslimat", spek: "Lanyard lembut Soft Mauve Rose + kartu anggota resmi Ummahat Al-Muttaqin dengan QR profil majelis.", img: "https://drive.google.com/file/d/1ErUA6KrtDbbNHklDA9bi3_RLYBkWRG4e/view", vis: "ILUSTRASI" }
+      { no: "01", kat: "TAS KAJIAN", nama: "Tote Bag Linen-Kanvas Ummahat", spek: "Kanvas tebal krem gading & sage olive dengan bordir emblem mihrab botanical, muat mushaf, 3 buku ISO A5 & mukena.", img: "", vis: "ILUSTRASI" },
+      { no: "02", kat: "IBADAH", nama: "Mukena & Kerudung Seragam Majelis", spek: "Bahan adem jatuh warna Warm Ivory / Sage Olive, rapi, syar'i & BEBAS bordir/tulisan di area punggung sholat.", img: "", vis: "ILUSTRASI" },
+      { no: "03", kat: "AKSESORIS", nama: "Pin Bross Hijab Magnetik Emas-Mauve", spek: "Diameter 20 mm dengan magnet kuat (anti-merusak kerudung), paduan Waqar Gold & aksen Soft Mauve Rose.", img: "", vis: "ILUSTRASI" },
+      { no: "04", kat: "ALAT TULIS", nama: "Jurnal Wirid & Catatan Kajian A5", spek: "Sampul hardbound kain sage olive/mauve berlis emas, kertas krem Bookpaper 80 gsm nyaman di mata.", img: "", vis: "ILUSTRASI" },
+      { no: "05", kat: "MINUMAN", nama: "Tumbler & Mug Teh Hangat Muslimat", spek: "Warna Soft Mauve Rose & Sage Olive tahan hangat 12 jam untuk teman halaqah tahsin & majelis maulid.", img: "", vis: "ILUSTRASI" },
+      { no: "06", kat: "IDENTITAS", nama: "Lanyard Soft Mauve & Kartu Muslimat", spek: "Lanyard lembut Soft Mauve Rose + kartu anggota resmi Ummahat Al-Muttaqin dengan QR profil majelis.", img: "", vis: "ILUSTRASI" }
     ];
 
     let MOM_ADMIN = [
@@ -954,14 +1004,18 @@
     };
 
     function renderMerch() {
+      const pal = { pri: "#4A7C59", sec: "#D8A7B1", bg: "#F8F5EB" };
       document.getElementById("merchGrid").innerHTML = MOM_MERCH.map((m, i) => {
         const fin = isFinalVis(m.vis);
+        const visualHtml = m.img
+          ? `<img src="${normalizeDriveImg(m.img)}" alt="${m.nama}" loading="lazy" onerror="handleSmartImgError(this)" />`
+          : getMerchConceptSvg(m.nama, m.kat, pal);
         return `
         <article class="media-card">
           <div class="thumb-wrap" onclick="openMerchModal(${i})">
             <span class="code-tag">#${m.no} • ${m.kat}</span>
             <span class="vis-ribbon ${fin ? "is-final" : "is-ilus"}">${fin ? "Final ✓" : "Ilustrasi • Belum Final"}</span>
-            <img src="${normalizeDriveImg(m.img)}" alt="${m.nama}" loading="lazy" onerror="handleSmartImgError(this)" />
+            ${visualHtml}
             <span class="zoom-hint">Lihat ↗</span>
           </div>
           <div class="media-body">
@@ -1083,7 +1137,7 @@
       const badge = document.getElementById("cmsSyncBadge");
       if (!url) return;
 
-      const cacheKey = "amk_mom_v20_cms_cache";
+      const cacheKey = "amk_mom_v21_cms_cache";
       const bypass = forceRefresh || /[?&]refresh=1/i.test(window.location.search || "");
       if (forceRefresh && badge) badge.textContent = "Menyegarkan data Mothers...";
 
@@ -1222,7 +1276,7 @@
             : "Auto-Sync Google Sheets CMS Mothers Aktif ✓";
         }
       } catch (err) {
-        console.info("CMS Mothers fallback ke data bawaan v2.0:", err.message);
+        console.info("CMS Mothers fallback ke data bawaan v2.1:", err.message);
       }
     }
 
