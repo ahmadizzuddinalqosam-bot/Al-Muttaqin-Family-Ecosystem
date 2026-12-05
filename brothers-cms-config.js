@@ -11,7 +11,7 @@
  * 4. Tempel URL Web App (/exec) ke APPS_SCRIPT_URL di bawah ini.
  */
 window.BROTHERS_CMS_CONFIG = {
-  APPS_SCRIPT_URL: "",
+  APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbzX0rosnKXMMSCcHsvoPDNKiZ44eT_RAuTPnCpmeSb7Nlph8AZFWlMlHnjm1Dy5VOFf/exec",
   SHEET_ID: "1cp9tgLXyhuHk_L3p82vC_0m0Zdg072BgcRnQbOOPOts",
   PORTAL_ID: "brothers",
   VERSION: "v1.0"
