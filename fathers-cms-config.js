@@ -9,6 +9,6 @@
  *    milik Portal Induk.
  */
 window.AL_MUTTAQIN_FATHERS_CONFIG = {
-  CMS_WEBAPP_URL: "",
+  CMS_WEBAPP_URL: "https://script.google.com/macros/s/AKfycbw9f-D5c-4PdD2HXLONW5f2wJrUQmc76YFffRwgU8xB7d0vsG0Y6mz6Hykg7Z0yok0/exec",
   CMS_CACHE_MINUTES: 15
 };
