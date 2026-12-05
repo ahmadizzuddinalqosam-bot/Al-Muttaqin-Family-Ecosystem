@@ -11,7 +11,7 @@
  * 4. Tempel URL Web App (/exec) ke APPS_SCRIPT_URL di bawah ini.
  */
 window.SISTERS_CMS_CONFIG = {
-  APPS_SCRIPT_URL: "",
+  APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbyupNYYHIkgG5NBif9QlG7dYtxNlg_UtfpjA6AD7jHQDRbf3AOf14kcxHJewTO8k1A/exec",
   SHEET_ID: "1tieFeKShT3VIKuPnFFDvlLnYuuGv5ZMMp-3yfrxvJE0",
   PORTAL_ID: "sisters",
   VERSION: "v1.0"
