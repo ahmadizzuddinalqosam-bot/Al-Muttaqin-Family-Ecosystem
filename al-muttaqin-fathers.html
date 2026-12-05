@@ -512,6 +512,31 @@
           <tbody id="jadwalBody"></tbody>
         </table>
       </div>
+      <!-- JADWAL IMAM SHOLAT MUSHOLLA AL-MUTTAQIN (SENIN–AHAD, AUTO-SYNC TAB JADWAL_IMAM) -->
+      <div style="margin-top:34px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+          <div>
+            <span class="mono-label" style="color:var(--fth-emerald);">Musholla Al-Muttaqin RT 05/RW 02 • Subuh, Maghrib &amp; Isya</span>
+            <h3 class="classic-font" style="font-size:1.35rem;color:var(--fth-charcoal);margin-top:2px;">Jadwal Imam Sholat Harian (Senin – Ahad)</h3>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" onclick="openImamPosterModal()">Lihat Poster Resmi Jadwal Imam ↗</button>
+        </div>
+        <div class="table-wrap">
+          <table class="jadwal-tbl">
+            <thead>
+              <tr>
+                <th style="width:6%;">No</th>
+                <th style="width:14%;">Hari</th>
+                <th style="width:26%;">Nama Imam</th>
+                <th style="width:22%;">Waktu Sholat</th>
+                <th style="width:32%;">Kegiatan Tambahan &amp; Catatan</th>
+              </tr>
+            </thead>
+            <tbody id="jadwalImamBody"></tbody>
+          </table>
+        </div>
+      </div>
+
       <div class="dhawabit-box">
         <strong>Dhawabit &amp; Prinsip Kehadiran Jamaah:</strong> Tidak ada syarat kemampuan bacaan awal untuk bergabung. Bapak-bapak yang masih belajar melancarkan huruf atau makhraj dibimbing secara bertahap dan penuh adab dalam halaqah kecil bersama Dewan Asatidz.
       </div>
@@ -668,7 +693,7 @@
       </div>
       <div style="text-align:center;font-size:0.76rem;color:#A9B5AE;padding-top:18px;">
         <div class="cms-footer-bar">
-          &copy; 2026/2027 Majelis Ta'lim Al Muttaqin • Al Muttaqin Fathers v2.0 (Brand Guidelines V1.0 Compliant) •
+          &copy; 2026/2027 Majelis Ta'lim Al Muttaqin • Al Muttaqin Fathers v2.1 (Full Drive Sync • Brand Guidelines V1.0) •
           <span id="cmsSyncBadge">Mode Data Bawaan (Siap CMS Sheets)</span> •
           <button type="button" id="btnForceCmsRefresh" class="cms-refresh-btn">↻ Segarkan CMS</button>
         </div>
@@ -748,8 +773,9 @@
         </div>
         <span class="mono-label" style="color:var(--fth-emerald);">${item.tag || ""}</span>
         <h3 class="classic-font" style="font-size:1.3rem;color:var(--fth-charcoal);margin:6px 0 8px;">${item.judul || ""}</h3>
-        <p style="font-family:var(--font-ui);font-size:0.88rem;color:var(--fth-muted);">${item.ket || ""}</p>
+        <p style="font-family:var(--font-ui);font-size:0.88rem;color:var(--fth-muted);margin-bottom:12px;">${item.ket || ""}</p>
         ${note}
+        ${item.pdf ? `<a href="${item.pdf}" target="_blank" rel="noopener" class="btn btn-emerald btn-sm" style="width:100%;margin-top:6px;">Buka / Unduh PDF ISO A5 (Google Drive) ↗</a>` : ""}
       `;
       modal.classList.add("open");
     }
@@ -792,26 +818,40 @@
     ];
 
     let FTH_BOOKS = [
-      { kode: "MAM-RM-07", grp: "HARIAN", st: "TERBARU • SELESAI 100%", hal: "44 Hal", title: "Doa Sebelum Belajar, Burdah & Ratib Al-Athas", desc: "Panduan Al-'Aqidah Al-Ijmaliyyah, potongan Shalawat Burdah & Ratib Al-Athas lengkap khat 21 pt.", img: "https://drive.google.com/file/d/1YyDAnpyu3Ti15fI83zhVHyl0fAiQc_o8/view", vis: "FINAL" },
-      { kode: "MAM-RM-01", grp: "INDUK", st: "SELESAI 100%", hal: "36 Hal", title: "Master Book Rijalul Muttaqin", desc: "Pedoman komprehensif 5 program utama pengajian kaum bapak (ISO A5, margin 20-15-15-18 mm).", img: "https://drive.google.com/file/d/1IPxD86CaoOKsv01kcS20sG-KUqUwWHBE/view", vis: "ILUSTRASI" },
-      { kode: "MAM-RM-02", grp: "HARIAN", st: "SELESAI 100%", hal: "97 Hal", title: "Wirid Tadarus Ba'da Sholat (Maghrib & Subuh)", desc: "QS. Al-Mulk, QS. Al-Waqi'ah, QS. Ar-Rahman, 22 surat pendek & doa khusus berkhat besar.", img: "https://drive.google.com/file/d/1IPxD86CaoOKsv01kcS20sG-KUqUwWHBE/view", vis: "ILUSTRASI" },
-      { kode: "MAM-RM-03", grp: "HARIAN", st: "SELESAI 100%", hal: "60 Hal", title: "Kirim Doa Bersama, Yasin 83 Ayat & Tahlil", desc: "Susunan lengkap hadhoroh, Surat Yasin 83 ayat, tahlil, doa arwah & malam Jumat.", img: "https://drive.google.com/file/d/1IPxD86CaoOKsv01kcS20sG-KUqUwWHBE/view", vis: "ILUSTRASI" },
-      { kode: "MAM-RM-04", grp: "HARIAN", st: "SELESAI 100%", hal: "48 Hal", title: "Modul Tahsin Qur'an Dasar & Lanjutan", desc: "Latihan makhraj, sifat huruf, tashih Al-Fatihah & koreksi lahn bacaan kaum bapak.", img: "https://drive.google.com/file/d/1IPxD86CaoOKsv01kcS20sG-KUqUwWHBE/view", vis: "ILUSTRASI" },
-      { kode: "MAM-RM-05", grp: "HARIAN", st: "TERJADWAL", hal: "Diktat A5", title: "Diktat Safinatun Naja & Tanqihul Qaul", desc: "Fondasi fiqih ibadah praktis dan motivasi amal shalih jamaah kaum bapak.", img: "https://drive.google.com/file/d/1IPxD86CaoOKsv01kcS20sG-KUqUwWHBE/view", vis: "ILUSTRASI" },
-      { kode: "MAM-RM-06", grp: "HARIAN", st: "TERJADWAL", hal: "Diktat A5", title: "Diktat Matan Ghayatul Taqrib & Muamalah", desc: "Kajian lanjutan fiqih ibadah, keluarga, jenazah & muamalah Mazhab Syafi'i.", img: "https://drive.google.com/file/d/1IPxD86CaoOKsv01kcS20sG-KUqUwWHBE/view", vis: "ILUSTRASI" },
-      { kode: "MAM-FTH-01", grp: "KURIKULUM", st: "ROADMAP", hal: "Seri A5", title: "Fiqih Qawwam & Kepemimpinan Ayah", desc: "Peran kepala keluarga dalam membimbing ibadah, nafkah halal dan adab rumah tangga.", img: "https://drive.google.com/file/d/18Yy8lW3Sfpdr97wZvPOiA6bUygfWRKSV/view", vis: "ILUSTRASI" },
-      { kode: "MAM-FTH-02", grp: "KURIKULUM", st: "ROADMAP", hal: "Seri A5", title: "Aqidah Ahlussunnah wal Jama'ah", desc: "Penguatan pokok tauhid Asy'ariyah–Maturidiyah dan benteng aqidah keluarga muslim.", img: "https://drive.google.com/file/d/18Yy8lW3Sfpdr97wZvPOiA6bUygfWRKSV/view", vis: "ILUSTRASI" },
-      { kode: "MAM-FTH-03", grp: "KURIKULUM", st: "ROADMAP", hal: "Seri A5", title: "Fiqih Ibadah & Sholat Berjamaah", desc: "Ketertiban rukun, syarat, hukum masbuq & keutamaan sholat berjamaah di musholla.", img: "https://drive.google.com/file/d/18Yy8lW3Sfpdr97wZvPOiA6bUygfWRKSV/view", vis: "ILUSTRASI" },
-      { kode: "MAM-FTH-04", grp: "KURIKULUM", st: "ROADMAP", hal: "Seri A5", title: "Muamalah, Nafkah Halal & ZISWAF", desc: "Prinsip harta berkah, etika usaha syar'i, zakat dan kepedulian sosial jamaah.", img: "https://drive.google.com/file/d/18Yy8lW3Sfpdr97wZvPOiA6bUygfWRKSV/view", vis: "ILUSTRASI" },
-      { kode: "MAM-FTH-05", grp: "KURIKULUM", st: "ROADMAP", hal: "Seri A5", title: "Pendidikan Anak & Teladan Rumah", desc: "Sinergi ayah-ibu dalam menanamkan cinta Al-Qur'an dan keteladanan pada anak.", img: "https://drive.google.com/file/d/18Yy8lW3Sfpdr97wZvPOiA6bUygfWRKSV/view", vis: "ILUSTRASI" },
-      { kode: "MAM-FTH-06", grp: "KURIKULUM", st: "ROADMAP", hal: "Seri A5", title: "Amaliyah, Wirid & Adab Majelis", desc: "Pembiasaan dzikir, doa, ratib dan akhlak mulia dalam kehidupan sehari-hari.", img: "https://drive.google.com/file/d/18Yy8lW3Sfpdr97wZvPOiA6bUygfWRKSV/view", vis: "ILUSTRASI" }
+      { kode: "MAM-RM-07", grp: "HARIAN", st: "TERBARU • SELESAI 100%", hal: "44 Hal", title: "Doa Sebelum Belajar, Burdah & Ratib Al-Athas", desc: "Panduan Al-'Aqidah Al-Ijmaliyyah, potongan Shalawat Burdah & Ratib Al-Athas lengkap khat 21 pt.", img: "https://drive.google.com/file/d/1YyDAnpyu3Ti15fI83zhVHyl0fAiQc_o8/view", vis: "FINAL", pdf: "https://drive.google.com/file/d/13vui3dKhPt8cC-IHBhKpLWRmMVaxg5am/view" },
+      { kode: "MAM-RM-01", grp: "INDUK", st: "SELESAI 100%", hal: "36 Hal", title: "Master Book Rijalul Muttaqin", desc: "Pedoman komprehensif 5 program utama pengajian kaum bapak (ISO A5, margin 20-15-15-18 mm).", img: "https://drive.google.com/file/d/1IPxD86CaoOKsv01kcS20sG-KUqUwWHBE/view", vis: "ILUSTRASI", pdf: "https://drive.google.com/file/d/1lSE9c7bPWEa3ph7agkDun0ED1q0MUWBP/view" },
+      { kode: "MAM-RM-02", grp: "HARIAN", st: "SELESAI 100%", hal: "97 Hal", title: "Wirid Tadarus Ba'da Sholat (Maghrib & Subuh)", desc: "QS. Al-Mulk, QS. Al-Waqi'ah, QS. Ar-Rahman, 22 surat pendek & doa khusus berkhat besar.", img: "https://drive.google.com/file/d/13MRwAHjwqBjsDda7mwCzhQLCtyKIfM5B/view", vis: "FINAL", pdf: "https://drive.google.com/file/d/16rdz_tYmo2Bi2Vu-poQq97g8TaTRcbYy/view" },
+      { kode: "MAM-RM-03", grp: "HARIAN", st: "SELESAI 100%", hal: "60 Hal", title: "Kirim Doa Bersama, Yasin 83 Ayat & Tahlil", desc: "Susunan lengkap hadhoroh, Surat Yasin 83 ayat, tahlil, doa arwah & malam Jumat.", img: "https://drive.google.com/file/d/1M05aq26QDMVACrTK9sCsjJ_hvAGhKcPV/view", vis: "FINAL", pdf: "https://drive.google.com/file/d/19B2QvLCo8sBD98jZywuOIDbzXaSFQLzl/view" },
+      { kode: "MAM-RM-04", grp: "HARIAN", st: "SELESAI 100%", hal: "48 Hal", title: "Modul Tahsin Qur'an Dasar & Lanjutan", desc: "Latihan makhraj, sifat huruf, tashih Al-Fatihah & koreksi lahn bacaan kaum bapak.", img: "https://drive.google.com/file/d/1Gv_KX4C9kBXS8T6TXd3zQm4TzsrJVyaU/view", vis: "FINAL", pdf: "https://drive.google.com/file/d/1LTG4fQ9b00DqEBQ4ZqF5W13hTzJTd_gP/view" },
+      { kode: "MAM-RM-05", grp: "HARIAN", st: "TERJADWAL", hal: "Diktat A5", title: "Diktat Safinatun Naja & Tanqihul Qaul", desc: "Fondasi fiqih ibadah praktis dan motivasi amal shalih jamaah kaum bapak.", img: "https://drive.google.com/file/d/1IPxD86CaoOKsv01kcS20sG-KUqUwWHBE/view", vis: "ILUSTRASI", pdf: "" },
+      { kode: "MAM-RM-06", grp: "HARIAN", st: "TERJADWAL", hal: "Diktat A5", title: "Diktat Matan Ghayatul Taqrib & Muamalah", desc: "Kajian lanjutan fiqih ibadah, keluarga, jenazah & muamalah Mazhab Syafi'i.", img: "https://drive.google.com/file/d/1IPxD86CaoOKsv01kcS20sG-KUqUwWHBE/view", vis: "ILUSTRASI", pdf: "" },
+      { kode: "MAM-FTH-01", grp: "KURIKULUM", st: "ROADMAP", hal: "Seri A5", title: "Fiqih Qawwam & Kepemimpinan Ayah", desc: "Peran kepala keluarga dalam membimbing ibadah, nafkah halal dan adab rumah tangga.", img: "https://drive.google.com/file/d/18Yy8lW3Sfpdr97wZvPOiA6bUygfWRKSV/view", vis: "ILUSTRASI", pdf: "" },
+      { kode: "MAM-FTH-02", grp: "KURIKULUM", st: "ROADMAP", hal: "Seri A5", title: "Aqidah Ahlussunnah wal Jama'ah", desc: "Penguatan pokok tauhid Asy'ariyah–Maturidiyah dan benteng aqidah keluarga muslim.", img: "https://drive.google.com/file/d/18Yy8lW3Sfpdr97wZvPOiA6bUygfWRKSV/view", vis: "ILUSTRASI", pdf: "" },
+      { kode: "MAM-FTH-03", grp: "KURIKULUM", st: "ROADMAP", hal: "Seri A5", title: "Fiqih Ibadah & Sholat Berjamaah", desc: "Ketertiban rukun, syarat, hukum masbuq & keutamaan sholat berjamaah di musholla.", img: "https://drive.google.com/file/d/18Yy8lW3Sfpdr97wZvPOiA6bUygfWRKSV/view", vis: "ILUSTRASI", pdf: "" },
+      { kode: "MAM-FTH-04", grp: "KURIKULUM", st: "ROADMAP", hal: "Seri A5", title: "Muamalah, Nafkah Halal & ZISWAF", desc: "Prinsip harta berkah, etika usaha syar'i, zakat dan kepedulian sosial jamaah.", img: "https://drive.google.com/file/d/18Yy8lW3Sfpdr97wZvPOiA6bUygfWRKSV/view", vis: "ILUSTRASI", pdf: "" },
+      { kode: "MAM-FTH-05", grp: "KURIKULUM", st: "ROADMAP", hal: "Seri A5", title: "Pendidikan Anak & Teladan Rumah", desc: "Sinergi ayah-ibu dalam menanamkan cinta Al-Qur'an dan keteladanan pada anak.", img: "https://drive.google.com/file/d/18Yy8lW3Sfpdr97wZvPOiA6bUygfWRKSV/view", vis: "ILUSTRASI", pdf: "" },
+      { kode: "MAM-FTH-06", grp: "KURIKULUM", st: "ROADMAP", hal: "Seri A5", title: "Amaliyah, Wirid & Adab Majelis", desc: "Pembiasaan dzikir, doa, ratib dan akhlak mulia dalam kehidupan sehari-hari.", img: "https://drive.google.com/file/d/18Yy8lW3Sfpdr97wZvPOiA6bUygfWRKSV/view", vis: "ILUSTRASI", pdf: "" }
     ];
 
     let FTH_GALERI = [
-      { kat: "RILISAN BUKU", judul: "Poster Perilisan Resmi MAM-RM-07", ket: "Doa Sebelum Belajar, Potongan Shalawat Burdah & Ratib Al-Athas Lengkap (44 hal ISO A5).", img: "https://drive.google.com/file/d/1YyDAnpyu3Ti15fI83zhVHyl0fAiQc_o8/view", vis: "FINAL" },
+      { kat: "RILISAN BUKU", judul: "Poster Perilisan Resmi MAM-RM-07", ket: "Doa Sebelum Belajar (Al-'Aqidah Al-Ijmaliyyah), Potongan Shalawat Burdah & Ratib Al-Athas Lengkap (44 hal ISO A5).", img: "https://drive.google.com/file/d/1YyDAnpyu3Ti15fI83zhVHyl0fAiQc_o8/view", vis: "FINAL" },
+      { kat: "RILISAN BUKU", judul: "Poster Resmi MAM-RM-03: Yasin & Tahlil", ket: "Panduan amalan malam Jumat: Hadhoroh, Surat Yasin 83 ayat, Tahlil & Doa Arwah (60 hal ISO A5, khat 21 pt).", img: "https://drive.google.com/file/d/1M05aq26QDMVACrTK9sCsjJ_hvAGhKcPV/view", vis: "FINAL" },
+      { kat: "RILISAN BUKU", judul: "Poster & Cover Resmi MAM-RM-04: Tahsin", ket: "Modul Tahsin Qur'an Dasar & Lanjutan: 28 Huruf Hijaiyah, Makhraj, Sifatul Huruf & 5 Rukun Qauli Sholat (48 hal).", img: "https://drive.google.com/file/d/1Gv_KX4C9kBXS8T6TXd3zQm4TzsrJVyaU/view", vis: "FINAL" },
+      { kat: "COVER BUKU", judul: "Cover Resmi MAM-RM-02: Wirid Tadarus", ket: "Sampul bentang buku saku Wirid Tadarus Ba'da Sholat Maghrib & Subuh (97 hal ISO A5, Al-Mulk, Al-Waqi'ah, Ar-Rahman).", img: "https://drive.google.com/file/d/13MRwAHjwqBjsDda7mwCzhQLCtyKIfM5B/view", vis: "FINAL" },
+      { kat: "JADWAL IMAM", judul: "Poster Jadwal Imam Sholat Musholla", ket: "Jadwal Imam Sholat Subuh, Maghrib & Isya (Senin–Ahad) Musholla Al-Muttaqin RT 05/RW 02 Rawa Buaya.", img: "https://drive.google.com/file/d/10UeGQGjUy1g537vRxfSrOEfh-92QpNNd/view", vis: "FINAL" },
+      { kat: "KALIGRAFI", judul: "Teks Arab Al-'Aqidah Al-Ijmaliyyah", ket: "Naskah rujukan Doa Sebelum Belajar (Wa Ba'du Fa Inna Wal Hamdulillahi) susunan Imam Abdullah Al-Haddad RA.", img: "https://drive.google.com/file/d/1lwB-W-Mo-xtcRSN1cgra-DhtUYYq79kP/view", vis: "FINAL" },
       { kat: "POSTER KAJIAN", judul: "Template Poster Kajian Rutin Fathers", ket: "Acuan standar poster pengajian bapak: Warm Book Ivory, Deep Emerald, Charcoal & Gold.", img: "https://drive.google.com/file/d/1HA30QF_VPlsNSNtuV30JvdxV3nBYF1fN/view", vis: "ILUSTRASI" },
-      { kat: "BLUEPRINT A5", judul: "Blueprint Arsitektur Desain Fathers V1.0", ket: "Margin 20-15-15-18 mm, sudut tegas 90° / chamfer 45°, Double-Line Frame & khat LPMQ.", img: "https://drive.google.com/file/d/18Yy8lW3Sfpdr97wZvPOiA6bUygfWRKSV/view", vis: "ILUSTRASI" },
-      { kat: "TEMPLATE BUKU", judul: "Template Sampul & Halaman Dalam ISO A5", ket: "Keseragaman sampul & tata letak 6 komponen bab pada seri MAM-RM & MAM-FTH.", img: "https://drive.google.com/file/d/1IPxD86CaoOKsv01kcS20sG-KUqUwWHBE/view", vis: "ILUSTRASI" }
+      { kat: "BLUEPRINT A5", judul: "Blueprint Arsitektur Desain Fathers V1.0", ket: "Margin 20-15-15-18 mm, sudut tegas 90° / chamfer 45°, Double-Line Frame & khat LPMQ.", img: "https://drive.google.com/file/d/18Yy8lW3Sfpdr97wZvPOiA6bUygfWRKSV/view", vis: "ILUSTRASI" }
+    ];
+
+    let FTH_JADWAL_IMAM = [
+      { no: "01", hari: "Senin", nama: "Yoga Indrawan, S.M.", waktu: "Subuh, Maghrib & Isya", ket: "Ba'da Subuh: QS. Al-Waqi'ah • Ba'da Maghrib: QS. Al-Mulk" },
+      { no: "02", hari: "Selasa", nama: "Muhammad Rizki Aditia, Lc.", waktu: "Subuh, Maghrib & Isya", ket: "Ba'da Subuh: QS. Al-Waqi'ah • Ba'da Maghrib: QS. Al-Mulk" },
+      { no: "03", hari: "Rabu", nama: "Ahmad Izzuddin Al Qosam, S.H.", waktu: "Subuh, Maghrib & Isya", ket: "Ba'da Subuh: QS. Al-Waqi'ah" },
+      { no: "04", hari: "Kamis", nama: "Agus Julianto, S.Pd.", waktu: "Subuh, Maghrib & Isya", ket: "Ba'da Subuh: QS. Al-Waqi'ah • Malam Jumat: Yasin & Tahlil" },
+      { no: "05", hari: "Jumat", nama: "Dimas Purnomo Aji, S.Pd.", waktu: "Subuh, Maghrib & Isya", ket: "Bersama Abi Agus Salim • Ba'da Subuh: QS. Al-Waqi'ah" },
+      { no: "06", hari: "Sabtu", nama: "Yoga Indrawan, S.M.", waktu: "Subuh, Maghrib & Isya", ket: "Bersama Guru Wahyu • Ba'da Subuh: QS. Al-Waqi'ah / Ar-Rahman" },
+      { no: "07", hari: "Ahad", nama: "Mas Yusuf", waktu: "Subuh, Maghrib & Isya", ket: "Ba'da Subuh: QS. Al-Waqi'ah / Ar-Rahman • Ba'da Maghrib: QS. Al-Mulk" }
     ];
 
     let FTH_MERCH = [
@@ -866,10 +906,34 @@
     }
 
     let curBookFilter = "ALL";
+    window.openImamPosterModal = function() {
+      openVisualModal({
+        tag: "POSTER RESMI • JADWAL IMAM SHOLAT MUSHOLLA AL-MUTTAQIN",
+        judul: "Jadwal Imam Sholat Harian (Senin – Ahad)",
+        ket: "Jadwal resmi Imam Sholat Subuh, Maghrib & Isya RT 05/RW 02 Rawa Buaya beserta tadarus Al-Waqi'ah & Al-Mulk.",
+        img: "https://drive.google.com/file/d/10UeGQGjUy1g537vRxfSrOEfh-92QpNNd/view",
+        vis: "FINAL"
+      });
+    };
+
+    function renderJadwalImam() {
+      const tb = document.getElementById("jadwalImamBody");
+      if (!tb) return;
+      tb.innerHTML = FTH_JADWAL_IMAM.map(j => `
+        <tr>
+          <td><strong>${j.no}</strong></td>
+          <td style="color:var(--fth-emerald);font-weight:700;">${j.hari}</td>
+          <td><strong>${j.nama}</strong></td>
+          <td>${j.waktu}</td>
+          <td style="color:var(--fth-muted);">${j.ket}</td>
+        </tr>
+      `).join("");
+    }
+
     window.openBookModal = function(idx) {
       const b = FTH_BOOKS[idx];
       if (!b) return;
-      openVisualModal({ tag: `${b.kode} • ${b.st} (${b.hal})`, judul: b.title, ket: b.desc, img: b.img, vis: b.vis });
+      openVisualModal({ tag: `${b.kode} • ${b.st} (${b.hal})`, judul: b.title, ket: b.desc, img: b.img, vis: b.vis, pdf: b.pdf });
     };
 
     function renderBooks(filter) {
@@ -897,6 +961,7 @@
               <h3 class="head-font" style="font-size:0.96rem;color:var(--fth-charcoal);margin:8px 0 5px;">${b.title}</h3>
               <p style="font-family:var(--font-ui);font-size:0.81rem;color:var(--fth-muted);">${b.desc}</p>
             </div>
+            ${b.pdf ? `<a href="${b.pdf}" target="_blank" rel="noopener" class="btn btn-outline btn-sm" style="width:100%;margin-top:12px;">Baca / Unduh PDF A5 ↗</a>` : ""}
           </div>
         </article>`;
       }).join("");
@@ -1033,6 +1098,7 @@
     // Initial render
     renderPrograms();
     renderJadwal();
+    renderJadwalImam();
     renderBooks("ALL");
     renderGaleri();
     renderMerch();
@@ -1057,7 +1123,7 @@
       const badge = document.getElementById("cmsSyncBadge");
       if (!url) return;
 
-      const cacheKey = "amk_fth_v20_cms_cache";
+      const cacheKey = "amk_fth_v21_cms_cache";
       const bypass = forceRefresh || /[?&]refresh=1/i.test(window.location.search || "");
       if (forceRefresh && badge) badge.textContent = "Menyegarkan data Fathers...";
 
@@ -1126,7 +1192,19 @@
           renderJadwal();
         }
 
-        // 4. KATALOG_BUKU
+        // 3B. JADWAL_IMAM
+        if (Array.isArray(data.jadwalImam) && data.jadwalImam.length > 0) {
+          FTH_JADWAL_IMAM = data.jadwalImam.map(j => ({
+            no: j.NO || "",
+            hari: j.HARI || "",
+            nama: j.NAMA_IMAM || "",
+            waktu: j.WAKTU_SHOLAT || "",
+            ket: j.KETERANGAN || ""
+          }));
+          renderJadwalImam();
+        }
+
+        // 4. KATALOG_BUKU (+LINK_PDF)
         if (Array.isArray(data.buku) && data.buku.length > 0) {
           FTH_BOOKS = data.buku.map(b => ({
             kode: b.KODE || "",
@@ -1136,7 +1214,8 @@
             title: b.JUDUL || "",
             desc: b.DESKRIPSI || "",
             img: b.GAMBAR_URL || "",
-            vis: String(b.STATUS_VISUAL || "ILUSTRASI").toUpperCase()
+            vis: String(b.STATUS_VISUAL || "ILUSTRASI").toUpperCase(),
+            pdf: b.LINK_PDF || ""
           }));
           renderBooks(curBookFilter);
         }
@@ -1184,7 +1263,7 @@
             : "Auto-Sync Google Sheets CMS Fathers Aktif ✓";
         }
       } catch (err) {
-        console.info("CMS Fathers fallback ke data bawaan v2.0:", err.message);
+        console.info("CMS Fathers fallback ke data bawaan v2.1:", err.message);
       }
     }
 
