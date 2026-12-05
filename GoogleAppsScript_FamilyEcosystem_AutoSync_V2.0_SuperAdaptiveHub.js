@@ -128,7 +128,8 @@ function inisialisasiTabSuperAdaptiveV2() {
       ['JJK-06', 'BROTHERS,SISTERS,KIDS', '2025-2027', 'Pembinaan Rutin', 'Pesantren Ramadhan, Kajian Kitab Dasar & Tahsin Mingguan Remaja', 'Pengajian kitab Safinatunnajah, Aqidatul Awam & Ta\'lim Muta\'allim, Tadarus Ba\'da Ashar, serta program berkelanjutan Absen Ngaji Tahsin Mingguan Remaja menuju Ramadhan 2027.', '', 'https://drive.google.com/drive/folders/1LYxUFtCx8dgF4M_48BastLWxAs9EolPM', 'YA', 'YA', 'YA'],
       ['JJK-07', 'ALL,MOTHERS,FATHERS', '2024-2025', 'Tradisi Majelis', 'Tawaquf Ramadhan 2024–2025 & Silaturahmi Lebaran LMJ 2025', 'Rangkaian penutupan pengajian menjelang Ramadhan (Tawaquf) dan kebersamaan Silaturahmi Lebaran lintas keluarga jamaah Musholla Al-Muttaqin.', '', 'https://drive.google.com/drive/folders/1MmUGgs4b290wkoTqZcmKXcHk5bCxPJzJ', 'YA', 'YA', 'YA'],
       ['JJK-08', 'ALL,SISTERS,KIDS', '2024-2026', 'Syiar Sholawat', 'Playlist Resmi Sholawat Majelis Ta\'lim Al Muttaqin', 'Kumpulan audio sholawat resmi Majelis Ta\'lim Al Muttaqin untuk pembiasaan cinta Rasul bagi santri, remaja, dan keluarga.', '', 'https://drive.google.com/file/d/1CY8qAdiR1uQzxxgaIezJYgxfFgfkQqoM/view?usp=drivesdk', 'YA', 'YA', 'YA'],
-      ['JJK-09', 'BROTHERS,FATHERS', '2024', 'Dokumentasi Prestasi', 'Kebersamaan Tim Bedug Musholla Al-Muttaqin 2024', 'Dokumentasi kekompakan tim bedug pemuda Musholla Al-Muttaqin saat meraih juara pertama tingkat Kecamatan Cengkareng.', 'https://drive.google.com/file/d/1GYddmnJBNQhZ4CxedH1huNUZni85PIx9/view?usp=drivesdk', 'https://drive.google.com/drive/folders/1-9_DWbS-R7pBGJNu0vTZ6yT_SNVKzWoK', 'YA', 'YA', 'YA']
+      ['JJK-09', 'BROTHERS,FATHERS', '2024', 'Dokumentasi Prestasi', 'Kebersamaan Tim Bedug Musholla Al-Muttaqin 2024', 'Dokumentasi kekompakan tim bedug pemuda Musholla Al-Muttaqin saat meraih juara pertama tingkat Kecamatan Cengkareng.', 'https://drive.google.com/file/d/1GYddmnJBNQhZ4CxedH1huNUZni85PIx9/view?usp=drivesdk', 'https://drive.google.com/drive/folders/1-9_DWbS-R7pBGJNu0vTZ6yT_SNVKzWoK', 'YA', 'YA', 'YA'],
+      ['JJK-10', 'ALL,KIDS', '2026', 'Video Edukasi & Lomba', 'Produk Al Muttaqin — Video Edukasi & Lomba Santri Kids', 'Kumpulan video edukasi islami (Wudhu, Rakaat Sholat, Arah Kiblat, Hewan Qurban, Harakat Hijaiyah, Manasik Haji, 25 Nama Nabi, Bulan Hijriyah) serta dokumentasi Lomba Adzan, Tahsin Al-Alaq, Hafalan Surah Pendek, Mewarnai & Pawai Muharram.', '', 'https://drive.google.com/drive/folders/1GcOkYxxZYHIJVYH4Oih42uH8Bn4-PBos', 'YA', 'YA', 'YA']
     ]
   );
 
@@ -166,7 +167,8 @@ function inisialisasiTabSuperAdaptiveV2() {
       ['MAP-07', 'Hadiah PT Inti Berkah Sejati (Ibu-Ibu)', '13GUNkDA4sJCVV54TMMxWCGzGvifmtuDf', 'MOTHERS', 'JEJAK_KEGIATAN', 'TIDAK', 'YA'],
       ['MAP-08', 'Festival Marawis Junior (Al Washilah)', '1MNuPnFQXdSH4AbiF3bFreKbsmWQJCYV0', 'KIDS', 'JEJAK_KEGIATAN', 'YA', 'YA'],
       ['MAP-09', 'Festival Marawis Tingkat RPTRA', '1c0KZXSgPfo2nhFUO5go_lK39frRt0PHC', 'KIDS', 'JEJAK_KEGIATAN', 'YA', 'YA'],
-      ['MAP-10', 'Audio Sholawat Majelis', '1Igo78kCELIEWpRDW6FDjW86ruiyadZWT', 'ALL', 'JEJAK_KEGIATAN', 'TIDAK', 'YA']
+      ['MAP-10', 'Audio Sholawat Majelis', '1Igo78kCELIEWpRDW6FDjW86ruiyadZWT', 'ALL', 'JEJAK_KEGIATAN', 'TIDAK', 'YA'],
+      ['MAP-11', 'Produk Al Muttaqin (Video Edukasi & Lomba Kids)', '1GcOkYxxZYHIJVYH4Oih42uH8Bn4-PBos', 'KIDS', 'JEJAK_KEGIATAN', 'TIDAK', 'YA']
     ]
   );
 
