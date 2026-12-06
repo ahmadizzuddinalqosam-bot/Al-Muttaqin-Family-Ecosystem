@@ -457,16 +457,16 @@
 
     /* MERCH SVG VISUAL BOX */
     .merch-svg-box {
-      height: 148px;
-      background: linear-gradient(135deg, var(--bro-slate) 0%, #273549 100%);
+      aspect-ratio: 4 / 3;
+      background: #1E293B;
       border: 1px solid rgba(212, 160, 55, 0.45);
-      display: grid;
-      place-items: center;
-      margin-bottom: 6px;
+      display: block;
+      margin-bottom: 8px;
       position: relative;
       overflow: hidden;
     }
-    .merch-svg-box svg { width: 96px; height: 96px; }
+    .merch-svg-box img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s ease; }
+    .card-sharp:hover .merch-svg-box img { transform: scale(1.04); }
 
     /* GALLERY CARDS */
     .gallery-card {
@@ -1035,10 +1035,27 @@
         `;
       }).join('');
 
+      const BRO_MERCH_PHOTOS = {
+        'MRC-B1': 'assets/merch/brothers-01-vest.jpg',
+        'MRC-B2': 'assets/merch/brothers-02-polo.jpg',
+        'MRC-B3': 'assets/merch/brothers-03-mikihat.jpg',
+        'MRC-B4': 'assets/merch/brothers-04-tumbler.jpg',
+        'MRC-B5': 'assets/merch/brothers-05-totebag.jpg',
+        'MRC-B6': 'assets/merch/brothers-06-lanyard.jpg'
+      };
+      function resolveBroMerchImg(m) {
+        const raw = String(m.LINK_FOTO_DRIVE || m.GAMBAR_URL || '').trim();
+        const isSharedCollage = raw.indexOf('1u3yyGAkxN8IAn_8WfGB2odXLj4GiFlxR') !== -1;
+        if (raw && !isSharedCollage) return driveToThumb(raw);
+        return BRO_MERCH_PHOTOS[String(m.KODE || '').toUpperCase()] || BRO_MERCH_PHOTOS['MRC-B1'];
+      }
       const merchs = data.merch && data.merch.length ? data.merch : DEFAULT_BROTHERS_DATA.merch;
-      document.getElementById('merchGrid').innerHTML = merchs.map(m => `
+      document.getElementById('merchGrid').innerHTML = merchs.map(m => {
+        const photoUrl = resolveBroMerchImg(m);
+        const fallbackUrl = BRO_MERCH_PHOTOS[String(m.KODE || '').toUpperCase()] || BRO_MERCH_PHOTOS['MRC-B1'];
+        return `
         <div class="card-sharp">
-          <div class="merch-svg-box">${getMerchSVG(m.KODE)}</div>
+          <div class="merch-svg-box"><img src="${esc(photoUrl)}" alt="${esc(m.NAMA_ITEM)}" loading="lazy" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${esc(fallbackUrl)}';}" /></div>
           <div class="card-code">${esc(m.KODE)} • ${esc(m.KATEGORI)}</div>
           <h3>${esc(m.NAMA_ITEM)}</h3>
           <p>${esc(m.SPESIFIKASI)}</p>
@@ -1047,7 +1064,8 @@
             <a class="tag-chip" style="text-decoration:none;" href="https://wa.me/6285171108518?text=${encodeURIComponent('Assalamu\'alaikum, saya ingin info/pesan ' + m.NAMA_ITEM + ' (Al Muttaqin Brothers).')}" target="_blank" rel="noopener">Tanya WA ↗</a>
           </div>
         </div>
-      `).join('');
+      `;
+      }).join('');
 
       const galeris = data.galeri && data.galeri.length ? data.galeri : DEFAULT_BROTHERS_DATA.galeri;
       document.getElementById('galeriGrid').innerHTML = galeris.map(g => {

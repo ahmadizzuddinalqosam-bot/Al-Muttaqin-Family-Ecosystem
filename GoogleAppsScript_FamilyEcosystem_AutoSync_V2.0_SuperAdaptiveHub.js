@@ -406,7 +406,7 @@ function logAudit_(shLog, pilar, aksi, namaFile, url) {
  * ============================================================================
  */
 function ambilGaleriLintas5Pilar_(ssInduk, forceRefresh) {
-  const cacheKey = 'AL_MUTTAQIN_GALERI_5PILAR_V22';
+  const cacheKey = 'AL_MUTTAQIN_GALERI_5PILAR_V23';
   const cache = CacheService.getScriptCache();
   if (!forceRefresh) {
     try {
@@ -641,7 +641,19 @@ function ambilGaleriLintas5Pilar_(ssInduk, forceRefresh) {
     { PILAR: 'FATHERS', KATEGORI: 'PRODUK', JUDUL: 'Sajadah Travel Saku & Tasbih Kayu Kokka 33', KETERANGAN: 'Sajadah lipat charcoal-emerald + tasbih kokka cokelat tua', GAMBAR_URL: STUDIO_BASE + 'qawwam-04-sajadah.jpg', STATUS_VISUAL: 'FINAL', LINK_TUJUAN: 'al-muttaqin-fathers.html#merchandise' },
     { PILAR: 'FATHERS', KATEGORI: 'PRODUK', JUDUL: 'Tumbler Vacuum Matte Charcoal "Majelis Qawwam"', KETERANGAN: '500ml stainless steel matte charcoal dengan grafir laser emas', GAMBAR_URL: STUDIO_BASE + 'qawwam-05-tumbler.jpg', STATUS_VISUAL: 'FINAL', LINK_TUJUAN: 'al-muttaqin-fathers.html#merchandise' },
     { PILAR: 'FATHERS', KATEGORI: 'PRODUK', JUDUL: 'Buku Catatan Kajian & Jurnal Pemimpin Keluarga', KETERANGAN: 'Hardcover kulit sintetis charcoal-emerald emboss emas A5', GAMBAR_URL: STUDIO_BASE + 'qawwam-06-jurnal.jpg', STATUS_VISUAL: 'FINAL', LINK_TUJUAN: 'al-muttaqin-fathers.html#merchandise' },
-    { PILAR: 'FATHERS', KATEGORI: 'PRODUK', JUDUL: 'Lanyard & ID Card Panitia / Pengurus Bapak-Bapak', KETERANGAN: 'Lanyard emerald-gold + holder kulit charcoal premium', GAMBAR_URL: STUDIO_BASE + 'qawwam-07-lanyard.jpg', STATUS_VISUAL: 'FINAL', LINK_TUJUAN: 'al-muttaqin-fathers.html#merchandise' }
+    { PILAR: 'FATHERS', KATEGORI: 'PRODUK', JUDUL: 'Lanyard & ID Card Panitia / Pengurus Bapak-Bapak', KETERANGAN: 'Lanyard emerald-gold + holder kulit charcoal premium', GAMBAR_URL: STUDIO_BASE + 'qawwam-07-lanyard.jpg', STATUS_VISUAL: 'FINAL', LINK_TUJUAN: 'al-muttaqin-fathers.html#merchandise' },
+    { PILAR: 'BROTHERS', KATEGORI: 'PRODUK', JUDUL: 'Rompi Lapangan (Field Vest) Brothers', KETERANGAN: 'Dark Slate Charcoal bordir perisai emas dada kiri • Tanpa sablon punggung', GAMBAR_URL: STUDIO_BASE + 'brothers-01-vest.jpg', STATUS_VISUAL: 'FINAL', LINK_TUJUAN: 'al-muttaqin-brothers.html#merch' },
+    { PILAR: 'BROTHERS', KATEGORI: 'PRODUK', JUDUL: 'Kaus Polo Al Muttaqin Brothers', KETERANGAN: 'Warm Cream Ivory & Dark Slate katun adem • Bordir perisai dada kiri', GAMBAR_URL: STUDIO_BASE + 'brothers-02-polo.jpg', STATUS_VISUAL: 'FINAL', LINK_TUJUAN: 'al-muttaqin-brothers.html#merch' },
+    { PILAR: 'BROTHERS', KATEGORI: 'PRODUK', JUDUL: 'Topi Miki Hat & Pin Monogram Brothers', KETERANGAN: 'Miki hat hitam-emerald + pin logam emas Rub el Hizb 20mm', GAMBAR_URL: STUDIO_BASE + 'brothers-03-mikihat.jpg', STATUS_VISUAL: 'FINAL', LINK_TUJUAN: 'al-muttaqin-brothers.html#merch' },
+    { PILAR: 'BROTHERS', KATEGORI: 'PRODUK', JUDUL: 'Tumbler Matte Black Brothers', KETERANGAN: 'Stainless steel matte black grafir laser perisai Amber Gold', GAMBAR_URL: STUDIO_BASE + 'brothers-04-tumbler.jpg', STATUS_VISUAL: 'FINAL', LINK_TUJUAN: 'al-muttaqin-brothers.html#merch' },
+    { PILAR: 'BROTHERS', KATEGORI: 'PRODUK', JUDUL: 'Tote Bag Kanvas Emerald & Stiker Vinyl', KETERANGAN: 'Kanvas Deep Emerald + paket stiker vinyl die-cut pemuda', GAMBAR_URL: STUDIO_BASE + 'brothers-05-totebag.jpg', STATUS_VISUAL: 'FINAL', LINK_TUJUAN: 'al-muttaqin-brothers.html#merch' },
+    { PILAR: 'BROTHERS', KATEGORI: 'PRODUK', JUDUL: 'ID Card Panitia & Lanyard Emerald-Gold', KETERANGAN: 'Lanyard tenun Emerald-Gold + holder kulit slate panitia PHBI', GAMBAR_URL: STUDIO_BASE + 'brothers-06-lanyard.jpg', STATUS_VISUAL: 'FINAL', LINK_TUJUAN: 'al-muttaqin-brothers.html#merch' },
+    { PILAR: 'SISTERS', KATEGORI: 'PRODUK', JUDUL: 'Pin / Bros Hijab Magnetik Sisters', KETERANGAN: 'Champagne Gold beraksen enamel Dusty Rose • Pengait magnet aman serat hijab', GAMBAR_URL: STUDIO_BASE + 'sisters-01-bros.jpg', STATUS_VISUAL: 'FINAL', LINK_TUJUAN: 'al-muttaqin-sisters.html#merch' },
+    { PILAR: 'SISTERS', KATEGORI: 'PRODUK', JUDUL: 'Tote Bag Kajian Linen-Kanvas Sisters', KETERANGAN: 'Alabaster Ivory berpanel Sage Green bordir archway emas', GAMBAR_URL: STUDIO_BASE + 'sisters-02-totebag.jpg', STATUS_VISUAL: 'FINAL', LINK_TUJUAN: 'al-muttaqin-sisters.html#merch' },
+    { PILAR: 'SISTERS', KATEGORI: 'PRODUK', JUDUL: 'Notebook / Jurnal Taklim A5 Sisters', KETERANGAN: 'Hardcover linen Dusty Rose & Sage Green emboss foil emas', GAMBAR_URL: STUDIO_BASE + 'sisters-03-notebook.jpg', STATUS_VISUAL: 'FINAL', LINK_TUJUAN: 'al-muttaqin-sisters.html#merch' },
+    { PILAR: 'SISTERS', KATEGORI: 'PRODUK', JUDUL: 'Tumbler Matte Ivory Archway Sisters', KETERANGAN: '500ml matte ivory pola archway Champagne Gold & tutup Sage', GAMBAR_URL: STUDIO_BASE + 'sisters-04-tumbler.jpg', STATUS_VISUAL: 'FINAL', LINK_TUJUAN: 'al-muttaqin-sisters.html#merch' },
+    { PILAR: 'SISTERS', KATEGORI: 'PRODUK', JUDUL: 'Stiker Die-Cut Muslimah Faceless', KETERANGAN: 'Paket stiker vinyl palet Sage–Dusty Rose • 100% Zero Face Muslimah', GAMBAR_URL: STUDIO_BASE + 'sisters-05-stiker.jpg', STATUS_VISUAL: 'FINAL', LINK_TUJUAN: 'al-muttaqin-sisters.html#merch' },
+    { PILAR: 'SISTERS', KATEGORI: 'PRODUK', JUDUL: 'ID Card & Lanyard Pengurus Dusty Rose', KETERANGAN: 'Lanyard satin Dusty Rose trim emas + holder Alabaster Ivory', GAMBAR_URL: STUDIO_BASE + 'sisters-06-lanyard.jpg', STATUS_VISUAL: 'FINAL', LINK_TUJUAN: 'al-muttaqin-sisters.html#merch' }
   ];
   STUDIO_MERCH_ITEMS.forEach(item => pushItem_(item));
 
