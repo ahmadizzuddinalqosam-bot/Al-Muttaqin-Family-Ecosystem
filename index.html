@@ -565,10 +565,8 @@
           <p class="sec-sub">Setiap kartu pilar membawa identitas warna resminya sesuai <em>Master Brand Guidelines V2.1</em>. Klik portal yang sudah aktif untuk masuk ke ruang belajar masing-masing jenjang.</p>
         </div>
         <div class="filter-bar" id="pilarFilter">
-          <button class="filter-btn active" data-f="ALL">Semua (5 Pilar)</button>
+          <button class="filter-btn active" data-f="ALL">Semua (5 Pilar LIVE)</button>
           <button class="filter-btn" data-f="LIVE">Live Aktif</button>
-          <button class="filter-btn" data-f="PROGRESS">Berprogres</button>
-          <button class="filter-btn" data-f="SOON">Segera Hadir</button>
         </div>
       </div>
       <div class="pillars-grid" id="pillarsGrid"></div>
@@ -597,16 +595,17 @@
           <div class="filter-bar" id="galeriFilter">
             <button class="filter-btn active" data-g="ALL">Semua</button>
             <button class="filter-btn" data-g="KIDS">Kids</button>
-            <button class="filter-btn" data-g="FATHERS">Fathers</button>
-            <button class="filter-btn" data-g="MOTHERS">Mothers</button>
             <button class="filter-btn" data-g="BROTHERS">Brothers</button>
             <button class="filter-btn" data-g="SISTERS">Sisters</button>
+            <button class="filter-btn" data-g="MOTHERS">Mothers</button>
+            <button class="filter-btn" data-g="FATHERS">Fathers</button>
           </div>
         </div>
         <div class="ilus-notice-bar">
           <strong>Keterangan Visual &amp; Produk:</strong> Kartu berlabel <strong>Ilustrasi • Belum Final</strong> merupakan visual konsep/simulasi awal dan akan otomatis berganti menjadi <strong>Final ✓</strong> begitu foto atau desain produksi resmi tersedia di Google Drive. Klik gambar mana saja untuk memperbesar.
         </div>
         <div class="galeri-grid" id="galeriGrid"></div>
+        <div id="galeriMoreWrap" style="text-align:center;margin-top:18px;"></div>
       </div>
 
       <!-- Sonic Branding & 4 Pagar Adab Syar'i -->
@@ -721,12 +720,12 @@
 
         <div>
           <h4 style="color:var(--mtm-gold-soft);margin-bottom:8px;font-size:0.95rem;">Navigasi 5 Pilar</h4>
-          <ul class="footer-links">
-            <li><a href="https://ahmadizzuddinalqosam-bot.github.io/al-muttaqin-kids/">1. Al Muttaqin Kids (Live v8.2) ↗</a></li>
-            <li><a href="#lima-pilar">2. Al Muttaqin Brothers (Segera Hadir)</a></li>
-            <li><a href="#lima-pilar">3. Al Muttaqin Sisters (Segera Hadir)</a></li>
-            <li><a href="al-muttaqin-mothers.html">4. Al Muttaqin Mothers (Live v2.2) ↗</a></li>
-            <li><a href="al-muttaqin-fathers.html">5. Al Muttaqin Fathers (Live v2.3) ↗</a></li>
+          <ul class="footer-links" id="footerPilarLinks">
+            <li><a href="https://ahmadizzuddinalqosam-bot.github.io/al-muttaqin-kids/">1. Al Muttaqin Kids (LIVE v8.5) ↗</a></li>
+            <li><a href="al-muttaqin-brothers.html">2. Al Muttaqin Brothers (LIVE v1.2) ↗</a></li>
+            <li><a href="al-muttaqin-sisters.html">3. Al Muttaqin Sisters (LIVE v1.2) ↗</a></li>
+            <li><a href="al-muttaqin-mothers.html">4. Al Muttaqin Mothers (LIVE v2.5) ↗</a></li>
+            <li><a href="al-muttaqin-fathers.html">5. Al Muttaqin Fathers (LIVE v2.6) ↗</a></li>
           </ul>
         </div>
 
@@ -741,7 +740,7 @@
         </div>
       </div>
       <div style="text-align:center;font-size:0.78rem;color:#A9B5AE;padding-top:18px;">
-        <div class="cms-footer-bar">&copy; 2026/2027 Majelis Ta'lim Al Muttaqin • Al Muttaqin Family Ecosystem v2.8 Full-Sync 5 Pilar • <span id="cmsSyncBadge">Mode Data Bawaan (Siap CMS Sheets)</span> • <button type="button" id="btnForceCmsRefresh" class="cms-refresh-btn">↻ Segarkan CMS</button></div>
+        <div class="cms-footer-bar">&copy; 2026/2027 Majelis Ta'lim Al Muttaqin • Al Muttaqin Family Ecosystem v2.9 Full-Sync 5 Pilar • <span id="cmsSyncBadge">Mode Data Bawaan (Siap CMS Sheets)</span> • <button type="button" id="btnForceCmsRefresh" class="cms-refresh-btn">↻ Segarkan CMS</button></div>
       </div>
     </div>
   </footer>
@@ -840,7 +839,7 @@
       {
         num: "01",
         cat: "LIVE",
-        statusText: "LIVE v8.2",
+        statusText: "LIVE v8.5",
         statusCls: "st-live",
         barColor: "var(--pilar-kids-pri)",
         dotColor: "var(--pilar-kids-sec)",
@@ -854,38 +853,38 @@
       },
       {
         num: "02",
-        cat: "SOON",
-        statusText: "SEGERA HADIR",
-        statusCls: "st-soon",
+        cat: "LIVE",
+        statusText: "LIVE v1.2",
+        statusCls: "st-live",
         barColor: "var(--pilar-bro-pri)",
         dotColor: "var(--pilar-bro-sec)",
         title: "Al Muttaqin Brothers",
         sub: "Remaja Putra & Pemuda (13–28 Tahun)",
         tagline: "“Energi Muda, Jembatan Generasi”",
-        desc: "Kaderisasi pemuda putra, kajian kepemudaan, dakwah kreatif, dan seri modul MAM-BRO dengan protokol pemisahan ruang mutlak (Zero Ikhtilat).",
-        ctaText: "Tahap Persiapan Materi",
-        ctaHref: "#sekretariat",
-        ctaCls: "btn-outline"
+        desc: "7 Program Utama (Brotherhood Forum, Mabit, Sport, Baksos, Media, 14 Program Ramadhan & Tahsin), 3 Tier Pemuda, Pustaka Kitab & Tracker 100 Poin (Zero Ikhtilat).",
+        ctaText: "Buka Portal Brothers ↗",
+        ctaHref: "al-muttaqin-brothers.html",
+        ctaCls: "btn-emerald"
       },
       {
         num: "03",
-        cat: "SOON",
-        statusText: "SEGERA HADIR",
-        statusCls: "st-soon",
+        cat: "LIVE",
+        statusText: "LIVE v1.2",
+        statusCls: "st-live",
         barColor: "var(--pilar-sis-pri)",
         dotColor: "var(--pilar-sis-sec)",
         title: "Al Muttaqin Sisters",
         sub: "Remaja Putri & Muslimah Muda (13–28 Tahun)",
         tagline: "“Anggun Berilmu, Teguh Berprinsip”",
-        desc: "Ruang pembinaan akhlak muslimah muda, Sisters Halqah, fikih wanita, dan literasi dakwah (MAM-SIS) dengan protokol privasi Zero Face & Iffah.",
-        ctaText: "Tahap Persiapan Materi",
-        ctaHref: "#sekretariat",
-        ctaCls: "btn-outline"
+        desc: "5 Program Utama (Sisters Halqah, Karya & Literasi, Heart-to-Heart Circle, Peduli, Kakak Mentor), 3 Tier Muslimah & Tracker 100 Poin (Zero Face & Iffah).",
+        ctaText: "Buka Portal Sisters ↗",
+        ctaHref: "al-muttaqin-sisters.html",
+        ctaCls: "btn-emerald"
       },
       {
         num: "04",
         cat: "LIVE",
-        statusText: "LIVE v2.3",
+        statusText: "LIVE v2.5",
         statusCls: "st-live",
         barColor: "var(--pilar-mom-pri)",
         dotColor: "var(--pilar-mom-sec)",
@@ -900,7 +899,7 @@
       {
         num: "05",
         cat: "LIVE",
-        statusText: "LIVE v2.3",
+        statusText: "LIVE v2.6",
         statusCls: "st-live",
         barColor: "var(--pilar-fth-pri)",
         dotColor: "var(--pilar-fth-sec)",
@@ -939,6 +938,14 @@
           </div>
         </article>
       `).join("");
+      const footUl = document.getElementById("footerPilarLinks");
+      if (footUl && Array.isArray(PILAR_ITEMS) && PILAR_ITEMS.length) {
+        footUl.innerHTML = PILAR_ITEMS.map((p, idx) => {
+          const n = parseInt(p.num, 10) || (idx + 1);
+          const arrow = p.cat === "LIVE" ? " ↗" : "";
+          return `<li><a href="${p.ctaHref}">${n}. ${p.title} (${p.statusText})${arrow}</a></li>`;
+        }).join("");
+      }
     }
     renderPillars("ALL");
 
@@ -993,9 +1000,9 @@
       },
       {
         pilar: "PILAR 01 • KIDS",
-        badge: "LIVE • 4 SERIAL GAME & CMS v8.2",
+        badge: "LIVE • 4 SERIAL GAME & CMS v8.5",
         title: "Al-Muttaqin Heartopia 3D & 21 Katalog Buku A5",
-        desc: "Portal santri cilik berbasis Google Sheets Full Dynamic CMS v8.2, 18 buku A5 + 3 seri eksklusif, & game 3D terbaru.",
+        desc: "Portal santri cilik berbasis Google Sheets Full Dynamic CMS v8.5, 18 buku A5 + 3 seri eksklusif, & game 3D terbaru.",
         img: "https://ahmadizzuddinalqosam-bot.github.io/al-muttaqin-kids/assets/hero/MAM_HERO_KELUARGA_ALMUTTAQIN_V4.webp",
         vis: "FINAL",
         href: "https://ahmadizzuddinalqosam-bot.github.io/al-muttaqin-kids/",
@@ -1045,78 +1052,63 @@
     renderReleases();
 
     let GALERI_ITEMS = [
-      {
-        pilar: "MOTHERS",
-        kategori: "POSTER",
-        judul: "Poster Perilisan Resmi Web Al Muttaqin Mothers",
-        ket: "Tampilan asli Portal Ummahat Al-Muttaqin (Laptop & HP) + QR Code terverifikasi.",
-        img: "https://drive.google.com/file/d/1LfKIJ7-LhGWdH-u69y5BGOUk1vFupoRj/view",
-        vis: "FINAL",
-        link: "al-muttaqin-mothers.html"
-      },
-      {
-        pilar: "FATHERS",
-        kategori: "POSTER",
-        judul: "Poster Perilisan Resmi Web Al Muttaqin Fathers",
-        ket: "Poster rilis Portal Rijalul Muttaqin (5 Program, Jadwal Imam, 13 Buku & Tracker 100 Poin).",
-        img: "https://drive.google.com/file/d/1kqd0-zCTxQB2zC5YOCFKn-ELFkC0wb7h/view",
-        vis: "FINAL",
-        link: "al-muttaqin-fathers.html"
-      },
-      {
-        pilar: "MOTHERS",
-        kategori: "BUKU",
-        judul: "MAM-UMM-10: Burdah, Ratib Al-Athas & Al-Haddad",
-        ket: "Buku amaliyah terbaru Muslimat Al-Muttaqin (60 hal ISO A5, khat LPMQ Kemenag RI).",
-        img: "https://drive.google.com/file/d/16ogLtFXM1BBbfT0byHLRIAz5VYyNfivD/view",
-        vis: "FINAL",
-        link: "al-muttaqin-mothers.html"
-      },
-      {
-        pilar: "FATHERS",
-        kategori: "BUKU",
-        judul: "MAM-RM-07: Doa Belajar, Burdah & Ratib",
-        ket: "Poster perilisan resmi buku wirid kaum bapak (44 hal ISO A5, khat 21 pt).",
-        img: "https://drive.google.com/file/d/1YyDAnpyu3Ti15fI83zhVHyl0fAiQc_o8/view",
-        vis: "FINAL",
-        link: "al-muttaqin-fathers.html"
-      },
-      {
-        pilar: "MOTHERS",
-        kategori: "BUKU",
-        judul: "MAM-UMM-09: Sholawat Al Banjari × Firqotun",
-        ket: "Buku sholawat hadroh resmi Muslimat Al-Muttaqin & Tim Hadroh Firqotun Najiyyah.",
-        img: "https://drive.google.com/file/d/1c_BlrHlDqWTvPdRj7jSWUeJl7IXJkJom/view",
-        vis: "FINAL",
-        link: "al-muttaqin-mothers.html"
-      },
-      {
-        pilar: "MOTHERS",
-        kategori: "BUKU",
-        judul: "MAM-UMM-05: Tahsin Muslimat × Al-Jairy",
-        ket: "Edisi kolaborasi resmi bersama Yayasan Pontren Modern Al-Jairy (khat LPMQ).",
-        img: "https://drive.google.com/file/d/14XBIe_v1BrFI5wiSxSsvY9GP0gDGkJIc/view",
-        vis: "FINAL",
-        link: "al-muttaqin-mothers.html"
-      },
-      {
-        pilar: "KIDS",
-        kategori: "PRODUK",
-        judul: "Starter Kit Merchandise Santri 3D",
-        ket: "Konsep paket tas ransel, tumbler, sajadah anak & perlengkapan ngaji santri cilik.",
-        img: "https://ahmadizzuddinalqosam-bot.github.io/al-muttaqin-kids/assets/merch/MAM_MERCH_STARTERKIT_3D_V4.webp",
-        vis: "ILUSTRASI",
-        link: "https://ahmadizzuddinalqosam-bot.github.io/al-muttaqin-kids/#merchandise"
-      },
-      {
-        pilar: "FATHERS",
-        kategori: "POSTER",
-        judul: "Template Poster Kajian Al Muttaqin Fathers",
-        ket: "Konsep template poster pengajian rutin Rijalul Muttaqin — Krem Kitab & Deep Emerald.",
-        img: "https://drive.google.com/file/d/1HA30QF_VPlsNSNtuV30JvdxV3nBYF1fN/view",
-        vis: "ILUSTRASI",
-        link: "al-muttaqin-fathers.html"
-      }
+      // === PILAR 01: KIDS ===
+      { pilar: "KIDS", kategori: "BUKU", judul: "Buku 01: Fiqih Ibadah Praktis", ket: "Fiqih & Ibadah • 74 Hal • SELESAI 100% Cover Final ISO A5.", img: "https://drive.google.com/file/d/1V4XARyoPPDfjojt6lKbwbfxQEMYqHa0x/view", vis: "FINAL", link: "https://ahmadizzuddinalqosam-bot.github.io/al-muttaqin-kids/#katalog" },
+      { pilar: "KIDS", kategori: "BUKU", judul: "Buku 02: Tajwid Ceria", ket: "Al-Qur'an & Tajwid • 64 Hal • Cover Final & Naskah ISO A5.", img: "https://drive.google.com/file/d/1z0EE1RkDDSQXT1Jd9IgvWi4w7fq7XYJ_/view", vis: "FINAL", link: "https://ahmadizzuddinalqosam-bot.github.io/al-muttaqin-kids/#katalog" },
+      { pilar: "KIDS", kategori: "GAME", judul: "Jejak Kisah Kampung Al-Muttaqin (Seri 1)", ket: "15 Misi Kebaikan bersama Al Qosam & Kak Zahra menjelajahi 6 lokasi Kampung Al-Muttaqin.", img: "https://ahmadizzuddinalqosam-bot.github.io/al-muttaqin-kids/assets/locations/MAM_WORLD_GERBANG_KAMPUNG_V4.webp", vis: "FINAL", link: "https://ahmadizzuddinalqosam-bot.github.io/Game-Jejak-Kisah-Kampung-Al-Muttaqin/" },
+      { pilar: "KIDS", kategori: "POSTER", judul: "Poster Lirik: Generasi Cinta Al-Qur'an (Jingle Kids)", ket: "Jingle Resmi Al Muttaqin Kids • 115 BPM • Indonesian Children's Pop.", img: "https://drive.google.com/file/d/1WVQ3Ajia29KZow3ehJh0CNuCCV7v1g5c/view", vis: "FINAL", link: "https://ahmadizzuddinalqosam-bot.github.io/al-muttaqin-kids/" },
+      { pilar: "KIDS", kategori: "PRODUK", judul: "Tas Ransel Santri 3D", ket: "Cordura Waterproof 38×28×14 cm, muat Buku A5, cetak 3D Al Qosam berlatar Musholla Al-Muttaqin.", img: "https://drive.google.com/file/d/12kWuZbHtL6eKvw6L8u7-KgCw4e_J2eBQ/view", vis: "ILUSTRASI", link: "https://ahmadizzuddinalqosam-bot.github.io/al-muttaqin-kids/#merchandise" },
+      { pilar: "KIDS", kategori: "PRODUK", judul: "Tote Bag Kanvas Mengaji", ket: "Kanvas Krem tali Hijau cetak penuh Keluarga Al-Muttaqin.", img: "https://drive.google.com/file/d/1sYFslZz3ftu2U5i2ejlCktJusb8Xykxj/view", vis: "ILUSTRASI", link: "https://ahmadizzuddinalqosam-bot.github.io/al-muttaqin-kids/#merchandise" },
+      { pilar: "KIDS", kategori: "PRODUK", judul: "Starter Kit Merchandise Santri 3D", ket: "Konsep paket tas ransel, tumbler, sajadah anak & perlengkapan ngaji santri cilik.", img: "https://ahmadizzuddinalqosam-bot.github.io/al-muttaqin-kids/assets/merch/MAM_MERCH_STARTERKIT_3D_V4.webp", vis: "ILUSTRASI", link: "https://ahmadizzuddinalqosam-bot.github.io/al-muttaqin-kids/#merchandise" },
+
+      // === PILAR 02: BROTHERS ===
+      { pilar: "BROTHERS", kategori: "IDENTITAS VISUAL", judul: "Visual Identity & Logo Lockup Board Brothers", ket: "Primary Horizontal Lockup, Secondary Shield Crest & Palet 60-30-10 Al Muttaqin Brothers.", img: "https://drive.google.com/file/d/1asZgWDC7na7ERGAD67iFqrOcB3MbvzZl/view", vis: "FINAL", link: "al-muttaqin-brothers.html#galeri" },
+      { pilar: "BROTHERS", kategori: "BLUEPRINT ISO A5", judul: "Blueprint Arsitektur Desain Brothers", ket: "Grid Sampul Modul MAM-BRO ISO A5, Template Halaman Isi, Pola Feed IG 3×3 & Palet Warna.", img: "https://drive.google.com/file/d/1xeuIjlxKmX6UvOxe-yT6s6v_GlMykRMt/view", vis: "FINAL", link: "al-muttaqin-brothers.html#galeri" },
+      { pilar: "BROTHERS", kategori: "POSTER", judul: "Template Poster Kajian Resmi Brothers", ket: "Grid 3-Zona, Header Krem Logo Monokrom, Bingkai Geometris Kufi Slate-Emerald-Gold.", img: "https://drive.google.com/file/d/1g9f5XBfah_nhdYHtYl1IHVSb449gmqv3/view", vis: "FINAL", link: "al-muttaqin-brothers.html#galeri" },
+      { pilar: "BROTHERS", kategori: "PRODUK", judul: "Simulasi Katalog Merchandise & Buku A5 Brothers", ket: "Rompi lapangan, kaus polo, miki hat, tumbler matte black, tote bag emerald & buku MAM-BRO.", img: "https://drive.google.com/file/d/1u3yyGAkxN8IAn_8WfGB2odXLj4GiFlxR/view", vis: "FINAL", link: "al-muttaqin-brothers.html#merch" },
+      { pilar: "BROTHERS", kategori: "PRESTASI", judul: "Juara I Festival Bedug Kecamatan Cengkareng 2024", ket: "Momen penganugerahan Juara I Festival Bedug Tingkat Kecamatan Cengkareng 2024 (Rp2.500.000).", img: "https://drive.google.com/file/d/1G_WOCuhef7NTgM9sbH1nKhWZP-sLkEt0/view", vis: "FINAL", link: "al-muttaqin-brothers.html#galeri" },
+      { pilar: "BROTHERS", kategori: "DOKUMENTASI", judul: "Tim Pemuda Musholla Al-Muttaqin — Festival Bedug 2024", ket: "Kebersamaan tim bedug pemuda Musholla Al-Muttaqin saat meraih juara pertama tingkat kecamatan.", img: "https://drive.google.com/file/d/1GYddmnJBNQhZ4CxedH1huNUZni85PIx9/view", vis: "FINAL", link: "al-muttaqin-brothers.html#galeri" },
+
+      // === PILAR 03: SISTERS ===
+      { pilar: "SISTERS", kategori: "IDENTITAS VISUAL", judul: "Visual Identity & Logo Lockup Board Sisters", ket: "Primary Lockup, Stacked Arch Lockup & Palet Alabaster–Sage–Dusty Rose–Gold (Zero Face).", img: "https://drive.google.com/file/d/133oo408FupmMq5WNcRRM9ols9Av05NMf/view", vis: "FINAL", link: "al-muttaqin-sisters.html#galeri" },
+      { pilar: "SISTERS", kategori: "BLUEPRINT ISO A5", judul: "Blueprint Arsitektur Visual Sisters", ket: "Grid Sampul Buku MAM-SIS ISO A5, Template Halaman Isi, Grid Feed IG 3×3 & Protokol Privasi Iffah.", img: "https://drive.google.com/file/d/1yJHR0O30-S416wwIgtR9aF1MQf5P8XgL/view", vis: "FINAL", link: "al-muttaqin-sisters.html#galeri" },
+      { pilar: "SISTERS", kategori: "PRODUK", judul: "Simulasi Katalog Merchandise & Buku A5 Sisters", ket: "Buku MAM-SIS-01, tote bag linen, tumbler archway, pin bros magnetik, jurnal & stiker faceless.", img: "https://drive.google.com/file/d/1kDEi_fPUt05htVzPYJHT8b_cbW0VRzCm/view", vis: "FINAL", link: "al-muttaqin-sisters.html#merch" },
+
+      // === PILAR 04: MOTHERS ===
+      { pilar: "MOTHERS", kategori: "POSTER", judul: "Poster Perilisan Resmi Web Al Muttaqin Mothers", ket: "Tampilan asli Portal Ummahat Al-Muttaqin (Laptop & HP) + QR Code terverifikasi.", img: "https://drive.google.com/file/d/1LfKIJ7-LhGWdH-u69y5BGOUk1vFupoRj/view", vis: "FINAL", link: "al-muttaqin-mothers.html" },
+      { pilar: "MOTHERS", kategori: "BUKU", judul: "MAM-UMM-10: Burdah, Ratib Al-Athas & Al-Haddad", ket: "Buku amaliyah terbaru Muslimat Al-Muttaqin (60 hal ISO A5, khat LPMQ Kemenag RI).", img: "https://drive.google.com/file/d/16ogLtFXM1BBbfT0byHLRIAz5VYyNfivD/view", vis: "FINAL", link: "al-muttaqin-mothers.html#katalog" },
+      { pilar: "MOTHERS", kategori: "BUKU", judul: "MAM-UMM-09: Sholawat Al Banjari × Firqotun Najiyyah", ket: "11 Qasidah inti Maulid Simtudduror, kode pembagian vokal & 6 lagu pilihan lintas acara.", img: "https://drive.google.com/file/d/1c_BlrHlDqWTvPdRj7jSWUeJl7IXJkJom/view", vis: "FINAL", link: "al-muttaqin-mothers.html#katalog" },
+      { pilar: "MOTHERS", kategori: "BUKU", judul: "MAM-UMM-05: Tahsin Muslimat × Yayasan Al-Jairy", ket: "Edisi kolaborasi resmi bersama Yayasan Pontren Modern Al-Jairy (56 hal ISO A5).", img: "https://drive.google.com/file/d/14XBIe_v1BrFI5wiSxSsvY9GP0gDGkJIc/view", vis: "FINAL", link: "al-muttaqin-mothers.html#katalog" },
+      { pilar: "MOTHERS", kategori: "BUKU", judul: "MAM-UMM-08: Maulid Nabi Simtudduror Muslimat", ket: "Rawi lengkap, Mahalul Qiyam, doa maulid & qasidah pilihan kaum ibu (48 hal ISO A5).", img: "https://drive.google.com/file/d/1vE3lzZXaehITCuR9bGy6v2iAA3EerJlh/view", vis: "FINAL", link: "al-muttaqin-mothers.html#katalog" },
+      { pilar: "MOTHERS", kategori: "BUKU", judul: "MAM-UMM-07: Tadarus Ba'da Sholat & Wirid Harian", ket: "Wirid 5 waktu, QS. Al-Mulk, Al-Waqi'ah, Ar-Rahman & 22 surat pendek (92 hal ISO A5).", img: "https://drive.google.com/file/d/1lO_Sdcio09yg0ak-5c5jXujcO-dlQRVc/view", vis: "FINAL", link: "al-muttaqin-mothers.html#katalog" },
+      { pilar: "MOTHERS", kategori: "BUKU", judul: "MAM-UMM-06: Kirim Doa, Yasin 83 Ayat & Tahlil", ket: "Hadhoroh lengkap, Surat Yasin 83 ayat, tahlil, doa arwah & lembar Shohibul Hajat (64 hal).", img: "https://drive.google.com/file/d/11zdbUECnlT6J_38OE345odIK7p8ZKifG/view", vis: "FINAL", link: "al-muttaqin-mothers.html#katalog" },
+      { pilar: "MOTHERS", kategori: "BUKU", judul: "MAM-UMM-05: Tahsin & Tartil Al-Qur'an Muslimat", ket: "Buku induk perbaikan makhraj, koreksi lahn & tashih Al-Fatihah (56 hal ISO A5).", img: "https://drive.google.com/file/d/11dreaEhxMXLux-Bs95SvsUHqwxcaivxR/view", vis: "FINAL", link: "al-muttaqin-mothers.html#katalog" },
+      { pilar: "MOTHERS", kategori: "BLUEPRINT A5", judul: "Blueprint Arsitektur Desain Ummahat V1.0", ket: "Standar palet 45-25-12-12-6, sudut lengkung halus, Botanical Mihrab & Zero Face Muslimah.", img: "https://drive.google.com/file/d/1ErUA6KrtDbbNHklDA9bi3_RLYBkWRG4e/view", vis: "FINAL", link: "al-muttaqin-mothers.html#galeri" },
+
+      { pilar: "MOTHERS", kategori: "PRODUK", judul: "Tote Bag Linen-Kanvas Ummahat", ket: "Kanvas tebal krem gading & sage olive bordir mihrab botanical, muat mushaf & 3 buku ISO A5.", img: "assets/merch/ummahat-01-totebag.jpg", vis: "ILUSTRASI", link: "al-muttaqin-mothers.html#merch" },
+      { pilar: "MOTHERS", kategori: "PRODUK", judul: "Mukena & Kerudung Seragam Muslimat", ket: "Bahan adem jatuh Warm Ivory & Sage Olive, rapi, syar'i & bebas bordir punggung.", img: "assets/merch/ummahat-02-mukena.jpg", vis: "ILUSTRASI", link: "al-muttaqin-mothers.html#merch" },
+      { pilar: "MOTHERS", kategori: "PRODUK", judul: "Pin Bross Hijab Magnetik Emas-Mauve", ket: "Diameter 20 mm magnet kuat anti-merusak kerudung, paduan Waqar Gold & Soft Mauve Rose.", img: "assets/merch/ummahat-03-bross.jpg", vis: "ILUSTRASI", link: "al-muttaqin-mothers.html#merch" },
+      { pilar: "MOTHERS", kategori: "PRODUK", judul: "Jurnal Wirid & Catatan Kajian A5 Ummahat", ket: "Hardbound kain sage olive & mauve berlis emas, kertas krem Bookpaper 80 gsm.", img: "assets/merch/ummahat-04-jurnal.jpg", vis: "ILUSTRASI", link: "al-muttaqin-mothers.html#merch" },
+      { pilar: "MOTHERS", kategori: "PRODUK", judul: "Tumbler & Mug Teh Hangat Muslimat", ket: "Matte Soft Mauve Rose & mug keramik krem bergaris sage-emas untuk halaqah tahsin.", img: "assets/merch/ummahat-05-tumbler.jpg", vis: "ILUSTRASI", link: "al-muttaqin-mothers.html#merch" },
+      { pilar: "MOTHERS", kategori: "PRODUK", judul: "Lanyard Soft Mauve & Kartu Muslimat", ket: "Lanyard satin Soft Mauve Rose + kartu anggota resmi Ummahat Al-Muttaqin ber-QR.", img: "assets/merch/ummahat-06-lanyard.jpg", vis: "ILUSTRASI", link: "al-muttaqin-mothers.html#merch" },
+
+      // === PILAR 05: FATHERS ===
+      { pilar: "FATHERS", kategori: "POSTER", judul: "Poster Perilisan Resmi Web Al Muttaqin Fathers", ket: "Poster rilis Portal Rijalul Muttaqin (5 Program, Jadwal Imam, 13 Buku & Tracker 100 Poin).", img: "https://drive.google.com/file/d/1kqd0-zCTxQB2zC5YOCFKn-ELFkC0wb7h/view", vis: "FINAL", link: "al-muttaqin-fathers.html" },
+      { pilar: "FATHERS", kategori: "BUKU", judul: "MAM-RM-07: Doa Belajar, Burdah & Ratib Al-Athas", ket: "Poster perilisan resmi buku wirid kaum bapak (44 hal ISO A5, khat 21 pt).", img: "https://drive.google.com/file/d/1YyDAnpyu3Ti15fI83zhVHyl0fAiQc_o8/view", vis: "FINAL", link: "al-muttaqin-fathers.html#katalog" },
+      { pilar: "FATHERS", kategori: "BUKU", judul: "MAM-RM-03: Kirim Doa, Yasin 83 Ayat & Tahlil", ket: "Panduan amalan malam Jumat: Hadhoroh, Surat Yasin 83 ayat, tahlil & doa arwah (60 hal).", img: "https://drive.google.com/file/d/1M05aq26QDMVACrTK9sCsjJ_hvAGhKcPV/view", vis: "FINAL", link: "al-muttaqin-fathers.html#katalog" },
+      { pilar: "FATHERS", kategori: "BUKU", judul: "MAM-RM-04: Modul Tahsin Qur'an Dasar & Lanjutan", ket: "28 Huruf Hijaiyah, Makhraj, Sifatul Huruf & 5 Rukun Qauli Sholat (48 hal ISO A5).", img: "https://drive.google.com/file/d/1Gv_KX4C9kBXS8T6TXd3zQm4TzsrJVyaU/view", vis: "FINAL", link: "al-muttaqin-fathers.html#katalog" },
+      { pilar: "FATHERS", kategori: "BUKU", judul: "MAM-RM-02: Cover Resmi Wirid Tadarus Ba'da Sholat", ket: "Sampul bentang buku saku Wirid Tadarus Maghrib & Subuh (97 hal ISO A5).", img: "https://drive.google.com/file/d/13MRwAHjwqBjsDda7mwCzhQLCtyKIfM5B/view", vis: "FINAL", link: "al-muttaqin-fathers.html#katalog" },
+      { pilar: "FATHERS", kategori: "JADWAL IMAM", judul: "Poster Jadwal Imam Sholat Musholla Al-Muttaqin", ket: "Jadwal Imam Sholat Subuh, Maghrib & Isya (Senin–Ahad) RT 05/RW 02 Rawa Buaya.", img: "https://drive.google.com/file/d/10UeGQGjUy1g537vRxfSrOEfh-92QpNNd/view", vis: "FINAL", link: "al-muttaqin-fathers.html#jadwal-imam" },
+      { pilar: "FATHERS", kategori: "KALIGRAFI", judul: "Teks Arab Al-'Aqidah Al-Ijmaliyyah", ket: "Naskah rujukan Doa Sebelum Belajar susunan Imam Abdullah Al-Haddad RA.", img: "https://drive.google.com/file/d/1lwB-W-Mo-xtcRSN1cgra-DhtUYYq79kP/view", vis: "FINAL", link: "al-muttaqin-fathers.html#galeri" },
+      { pilar: "FATHERS", kategori: "POSTER", judul: "Template Poster Kajian Al Muttaqin Fathers", ket: "Acuan standar poster pengajian rutin Rijalul Muttaqin — Krem Kitab & Deep Emerald.", img: "https://drive.google.com/file/d/1HA30QF_VPlsNSNtuV30JvdxV3nBYF1fN/view", vis: "ILUSTRASI", link: "al-muttaqin-fathers.html#galeri" },
+      { pilar: "FATHERS", kategori: "BLUEPRINT A5", judul: "Blueprint Arsitektur Desain Fathers V1.0", ket: "Standar margin 20-15-15-18 mm, sudut tegas 90° / chamfer 45°, Double-Line Frame & khat LPMQ.", img: "https://drive.google.com/file/d/18Yy8lW3Sfpdr97wZvPOiA6bUygfWRKSV/view", vis: "ILUSTRASI", link: "al-muttaqin-fathers.html#galeri" },
+      { pilar: "FATHERS", kategori: "PRODUK", judul: "Baju Koko / Kurta Qawwam Series", ket: "Katun toyobo/linen hijau zamrud & krem gading, bordir monogram dada kiri, punggung polos.", img: "assets/merch/qawwam-01-koko.jpg", vis: "ILUSTRASI", link: "al-muttaqin-fathers.html#merch" },
+      { pilar: "FATHERS", kategori: "PRODUK", judul: "Peci Beludru + Pin Monogram 20 mm", ket: "Peci hitam Kohl Charcoal dengan pin kuningan emas Rub el Hizb diameter 20 mm.", img: "assets/merch/qawwam-02-peci.jpg", vis: "ILUSTRASI", link: "al-muttaqin-fathers.html#merch" },
+      { pilar: "FATHERS", kategori: "PRODUK", judul: "Messenger Bag Kitab ISO A5 Qawwam", ket: "Tas selempang kanvas tebal water-repellent muat 3–4 kitab ISO A5 + mushaf saku.", img: "assets/merch/qawwam-03-messenger.jpg", vis: "ILUSTRASI", link: "al-muttaqin-fathers.html#merch" },
+      { pilar: "FATHERS", kategori: "PRODUK", judul: "Jurnal Kajian Linen / Kulit A5 Fathers", ket: "Sampul hardbound linen zamrud & arang emboss emas + kertas krem Bookpaper 80 gsm.", img: "assets/merch/qawwam-04-jurnal.jpg", vis: "ILUSTRASI", link: "al-muttaqin-fathers.html#merch" },
+      { pilar: "FATHERS", kategori: "PRODUK", judul: "Tumbler Stainless Vacuum 500 ml Fathers", ket: "Matte Deep Emerald & Kohl Charcoal tahan panas-dingin 12 jam untuk kajian malam.", img: "assets/merch/qawwam-05-tumbler.jpg", vis: "ILUSTRASI", link: "al-muttaqin-fathers.html#merch" },
+      { pilar: "FATHERS", kategori: "PRODUK", judul: "Mug Keramik Kajian Malam Fathers", ket: "Keramik krem gading bergaris ganda zamrud-emas untuk kopi/teh ukhuwah ba'da Isya.", img: "assets/merch/qawwam-06-mug.jpg", vis: "ILUSTRASI", link: "al-muttaqin-fathers.html#merch" },
+      { pilar: "FATHERS", kategori: "PRODUK", judul: "Lanyard & Kartu Anggota Jamaah Fathers", ket: "Lanyard woven hijau zamrud + kartu jamaah resmi Rijalul Muttaqin & QR profil majelis.", img: "assets/merch/qawwam-07-lanyard.jpg", vis: "ILUSTRASI", link: "al-muttaqin-fathers.html#merch" }
     ];
 
     window.openGaleriPreview = function(idx) {
@@ -1126,16 +1118,37 @@
     };
 
     let curGalFilter = "ALL";
+    let showAllGaleri = false;
+
+    function updateGaleriFilterCounts() {
+      const counts = { ALL: GALERI_ITEMS.length, KIDS: 0, BROTHERS: 0, SISTERS: 0, MOTHERS: 0, FATHERS: 0 };
+      GALERI_ITEMS.forEach(g => {
+        const p = String(g.pilar || "").toUpperCase();
+        if (counts[p] !== undefined) counts[p]++;
+      });
+      const labels = { ALL: "Semua", KIDS: "Kids", BROTHERS: "Brothers", SISTERS: "Sisters", MOTHERS: "Mothers", FATHERS: "Fathers" };
+      document.querySelectorAll("#galeriFilter .filter-btn").forEach(btn => {
+        const k = btn.dataset.g;
+        if (labels[k]) btn.textContent = `${labels[k]} (${counts[k] || 0})`;
+      });
+    }
+
     function renderGaleri(filter) {
+      if (filter && filter !== curGalFilter) showAllGaleri = false;
       curGalFilter = filter || curGalFilter;
+      updateGaleriFilterCounts();
       const el = document.getElementById("galeriGrid");
+      const moreWrap = document.getElementById("galeriMoreWrap");
       if (!el) return;
       const indexed = GALERI_ITEMS.map((g, i) => Object.assign({ _idx: i }, g));
-      const list = curGalFilter === "ALL" ? indexed : indexed.filter(g => String(g.pilar || "").toUpperCase() === curGalFilter);
-      if (!list.length) {
-        el.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:24px;background:var(--mtm-ivory);border:1px dashed var(--mtm-border);border-radius:12px;color:var(--mtm-muted);font-size:0.86rem;">Belum ada showcase visual untuk pilar ini — akan tampil otomatis begitu produksi dimulai &amp; masuk ke Google Sheets / Drive.</div>`;
+      const fullList = curGalFilter === "ALL" ? indexed : indexed.filter(g => String(g.pilar || "").toUpperCase() === curGalFilter);
+      if (!fullList.length) {
+        el.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:24px;background:var(--mtm-ivory);border:1px dashed var(--mtm-border);border-radius:12px;color:var(--mtm-muted);font-size:0.86rem;">Belum ada showcase visual untuk pilar ini — akan tampil otomatis begitu produksi masuk ke Google Sheets / Drive.</div>`;
+        if (moreWrap) moreWrap.innerHTML = "";
         return;
       }
+      const limit = (curGalFilter === "ALL" && !showAllGaleri) ? 16 : fullList.length;
+      const list = fullList.slice(0, limit);
       el.innerHTML = list.map(g => {
         const fin = isFinalVisual(g.vis, g.kategori);
         const visBadge = fin
@@ -1155,7 +1168,17 @@
           </div>
         </article>`;
       }).join("");
+      if (moreWrap) {
+        if (curGalFilter === "ALL" && fullList.length > 16) {
+          moreWrap.innerHTML = showAllGaleri
+            ? `<button type="button" class="btn btn-outline btn-sm" onclick="window._toggleGaleriAll(false)">Ringkas Galeri ↑</button>`
+            : `<button type="button" class="btn btn-emerald btn-sm" onclick="window._toggleGaleriAll(true)">Tampilkan Semua (${fullList.length} Item Lintas 5 Pilar) ↓</button>`;
+        } else {
+          moreWrap.innerHTML = "";
+        }
+      }
     }
+    window._toggleGaleriAll = function(val) { showAllGaleri = !!val; renderGaleri(curGalFilter); };
     renderGaleri("ALL");
 
     document.querySelectorAll("#galeriFilter .filter-btn").forEach(btn => {
@@ -1268,7 +1291,7 @@
             return {
               num: p.NO || "00",
               cat: st,
-              statusText: p.STATUS_LABEL || "SEGERA HADIR",
+              statusText: p.STATUS_LABEL || "LIVE",
               statusCls: st === "LIVE" ? "st-live" : (st === "PROGRESS" ? "st-prog" : "st-soon"),
               barColor: p.WARNA_UTAMA || "#125A3E",
               dotColor: p.WARNA_AKSEN || "#D4A037",

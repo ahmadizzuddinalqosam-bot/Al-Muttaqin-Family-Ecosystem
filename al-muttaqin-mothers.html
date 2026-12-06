@@ -716,9 +716,10 @@
           <h4 style="color:var(--umm-gold-soft);margin-bottom:8px;font-size:0.9rem;">Navigasi Ekosistem</h4>
           <ul class="footer-links">
             <li><a href="index.html">← Portal Induk Family Ecosystem</a></li>
-            <li><a href="https://ahmadizzuddinalqosam-bot.github.io/al-muttaqin-kids/">1. Al Muttaqin Kids (Live v8.2) ↗</a></li>
-            <li><a href="al-muttaqin-fathers.html">5. Al Muttaqin Fathers (Live v2.5) ↗</a></li>
-            <li><a href="#katalog">Katalog 11 Buku ISO A5</a></li>
+            <li><a href="https://ahmadizzuddinalqosam-bot.github.io/al-muttaqin-kids/">1. Al Muttaqin Kids (LIVE v8.5) ↗</a></li>
+            <li><a href="al-muttaqin-brothers.html">2. Al Muttaqin Brothers (LIVE v1.2) ↗</a></li>
+            <li><a href="al-muttaqin-sisters.html">3. Al Muttaqin Sisters (LIVE v1.2) ↗</a></li>
+            <li><a href="al-muttaqin-fathers.html">5. Al Muttaqin Fathers (LIVE v2.6) ↗</a></li>
           </ul>
         </div>
 
@@ -1064,16 +1065,26 @@
     window.openMerchModal = function(idx) {
       const m = MOM_MERCH[idx];
       if (!m) return;
-      openVisualModal({ tag: `UMMAHAT SERIES #${m.no} • ${m.kat}`, judul: m.nama, ket: m.spek, img: m.img, vis: m.vis });
+      openVisualModal({ tag: `UMMAHAT SERIES #${m.no} • ${m.kat}`, judul: m.nama, ket: m.spek, img: resolveMomMerchImg(m.img, idx), vis: m.vis });
     };
 
+    const MOM_MERCH_PHOTOS = [
+      "assets/merch/ummahat-01-totebag.jpg",
+      "assets/merch/ummahat-02-mukena.jpg",
+      "assets/merch/ummahat-03-bross.jpg",
+      "assets/merch/ummahat-04-jurnal.jpg",
+      "assets/merch/ummahat-05-tumbler.jpg",
+      "assets/merch/ummahat-06-lanyard.jpg"
+    ];
+    function resolveMomMerchImg(imgUrl, idx) {
+      return (imgUrl && String(imgUrl).trim()) ? imgUrl : (MOM_MERCH_PHOTOS[idx] || MOM_MERCH_PHOTOS[0]);
+    }
     function renderMerch() {
       const pal = { pri: "#4A7C59", sec: "#D8A7B1", bg: "#F8F5EB" };
       document.getElementById("merchGrid").innerHTML = MOM_MERCH.map((m, i) => {
         const fin = isFinalVis(m.vis);
-        const visualHtml = m.img
-          ? `<img src="${normalizeDriveImg(m.img)}" alt="${m.nama}" loading="lazy" onerror="handleSmartImgError(this)" />`
-          : getMerchConceptSvg(m.nama, m.kat, pal);
+        const imgSrc = resolveMomMerchImg(m.img, i);
+        const visualHtml = `<img src="${normalizeDriveImg(imgSrc)}" alt="${m.nama}" loading="lazy" onerror="handleSmartImgError(this)" />`;
         return `
         <article class="media-card">
           <div class="thumb-wrap" onclick="openMerchModal(${i})">
@@ -1300,12 +1311,12 @@
 
         // 6. MERCH_UMMAHAT
         if (Array.isArray(data.merch) && data.merch.length > 0) {
-          MOM_MERCH = data.merch.map(m => ({
+          MOM_MERCH = data.merch.map((m, idx) => ({
             no: m.NO || "",
             kat: m.KATEGORI || "ATRIBUT",
             nama: m.NAMA_PRODUK || "",
             spek: m.SPESIFIKASI || "",
-            img: m.GAMBAR_URL || "",
+            img: resolveMomMerchImg(m.GAMBAR_URL, idx),
             vis: String(m.STATUS_VISUAL || "ILUSTRASI").toUpperCase()
           }));
           renderMerch();

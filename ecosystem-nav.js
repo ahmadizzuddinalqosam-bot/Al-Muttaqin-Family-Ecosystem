@@ -65,7 +65,7 @@
       relHref: 'al-muttaqin-mothers.html',
       absHref: ECO_BASE + 'al-muttaqin-mothers.html',
       status: 'LIVE',
-      version: 'v2.3'
+      version: 'v2.6'
     },
     {
       id: 'fathers',

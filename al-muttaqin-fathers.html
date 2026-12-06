@@ -742,9 +742,10 @@
           <h4 style="color:var(--fth-gold-soft);margin-bottom:8px;font-size:0.9rem;text-transform:uppercase;">Navigasi Ekosistem</h4>
           <ul class="footer-links">
             <li><a href="index.html">← Portal Induk Family Ecosystem</a></li>
-            <li><a href="https://ahmadizzuddinalqosam-bot.github.io/al-muttaqin-kids/">1. Al Muttaqin Kids (Live v8.2) ↗</a></li>
-            <li><a href="al-muttaqin-mothers.html">4. Al Muttaqin Mothers (Live v2.2) ↗</a></li>
-            <li><a href="#katalog">Katalog 13 Buku ISO A5</a></li>
+            <li><a href="https://ahmadizzuddinalqosam-bot.github.io/al-muttaqin-kids/">1. Al Muttaqin Kids (LIVE v8.5) ↗</a></li>
+            <li><a href="al-muttaqin-brothers.html">2. Al Muttaqin Brothers (LIVE v1.2) ↗</a></li>
+            <li><a href="al-muttaqin-sisters.html">3. Al Muttaqin Sisters (LIVE v1.2) ↗</a></li>
+            <li><a href="al-muttaqin-mothers.html">4. Al Muttaqin Mothers (LIVE v2.5) ↗</a></li>
           </ul>
         </div>
 
@@ -1120,16 +1121,27 @@
     window.openMerchModal = function(idx) {
       const m = FTH_MERCH[idx];
       if (!m) return;
-      openVisualModal({ tag: `QAWWAM SERIES #${m.no} • ${m.kat}`, judul: m.nama, ket: m.spek, img: m.img, vis: m.vis });
+      openVisualModal({ tag: `QAWWAM SERIES #${m.no} • ${m.kat}`, judul: m.nama, ket: m.spek, img: resolveFthMerchImg(m.img, idx), vis: m.vis });
     };
 
+    const FTH_MERCH_PHOTOS = [
+      "assets/merch/qawwam-01-koko.jpg",
+      "assets/merch/qawwam-02-peci.jpg",
+      "assets/merch/qawwam-03-messenger.jpg",
+      "assets/merch/qawwam-04-jurnal.jpg",
+      "assets/merch/qawwam-05-tumbler.jpg",
+      "assets/merch/qawwam-06-mug.jpg",
+      "assets/merch/qawwam-07-lanyard.jpg"
+    ];
+    function resolveFthMerchImg(imgUrl, idx) {
+      return (imgUrl && String(imgUrl).trim()) ? imgUrl : (FTH_MERCH_PHOTOS[idx] || FTH_MERCH_PHOTOS[0]);
+    }
     function renderMerch() {
       const pal = { pri: "#125A3E", sec: "#232323", bg: "#F8F5EB" };
       document.getElementById("merchGrid").innerHTML = FTH_MERCH.map((m, i) => {
         const fin = isFinalVis(m.vis);
-        const visualHtml = m.img
-          ? `<img src="${normalizeDriveImg(m.img)}" alt="${m.nama}" loading="lazy" onerror="handleSmartImgError(this)" />`
-          : getMerchConceptSvg(m.nama, m.kat, pal);
+        const imgSrc = resolveFthMerchImg(m.img, i);
+        const visualHtml = `<img src="${normalizeDriveImg(imgSrc)}" alt="${m.nama}" loading="lazy" onerror="handleSmartImgError(this)" />`;
         return `
         <article class="media-card">
           <div class="thumb-wrap" onclick="openMerchModal(${i})">
@@ -1355,12 +1367,12 @@
 
         // 6. MERCH_QAWWAM
         if (Array.isArray(data.merch) && data.merch.length > 0) {
-          FTH_MERCH = data.merch.map(m => ({
+          FTH_MERCH = data.merch.map((m, idx) => ({
             no: m.NO || "",
             kat: m.KATEGORI || "ATRIBUT",
             nama: m.NAMA_PRODUK || "",
             spek: m.SPESIFIKASI || "",
-            img: m.GAMBAR_URL || "",
+            img: resolveFthMerchImg(m.GAMBAR_URL, idx),
             vis: String(m.STATUS_VISUAL || "ILUSTRASI").toUpperCase()
           }));
           renderMerch();

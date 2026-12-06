@@ -24,7 +24,15 @@
  * ============================================================================
  */
 
-const HUB_VERSION = '2.0-SuperAdaptiveHub';
+const HUB_VERSION = '2.2-SuperAdaptiveHub-FullThumbnails';
+const KIDS_BASE_URL = 'https://ahmadizzuddinalqosam-bot.github.io/al-muttaqin-kids/';
+const PILLAR_CMS_IDS = {
+  KIDS:     '1DKHIvNzInSXLE19spyUMH-pPBIHAf0O2iekj8yiDV2Y',
+  BROTHERS: '1cp9tgLXyhuHk_L3p82vC_0m0Zdg072BgcRnQbOOPOts',
+  SISTERS:  '1tieFeKShT3VIKuPnFFDvlLnYuuGv5ZMMp-3yfrxvJE0',
+  MOTHERS:  '14K-0F-acc4F5_C5BQm0bELHcp5oX4OFeVts_YuBJ7T8',
+  FATHERS:  '1zNcAmWlzUi1z7_minSAgQFjOQm38llpS1rbmfOfI9xU'
+};
 const DEFAULT_LOGO_HEADER = 'https://ahmadizzuddinalqosam-bot.github.io/al-muttaqin-kids/assets/logo/LOGO_AL_MUTTAQIN_MASTER_RESOLUSI_2000PX_TRANSPARAN.png';
 const DEFAULT_LOGO_FOOTER = 'https://ahmadizzuddinalqosam-bot.github.io/al-muttaqin-kids/assets/logo/LOGO_AL_MUTTAQIN_MASTER_RESOLUSI_2000PX_PUTIH.png';
 
@@ -48,11 +56,17 @@ function doGet(e) {
       ? String(e.parameter.pilar).trim().toUpperCase()
       : '';
 
-    const profilRows = readSheetObjects_(ss, 'PROFIL_INDUK');
+    const forceRefresh = Boolean(e && e.parameter && (e.parameter.refresh === '1' || e.parameter.nocache === '1'));
+    const profilRows = readSheetObjects_(ss, 'PROFIL_INDUK').filter(r => isAktif_(r.AKTIF));
     const profilMap = {};
     profilRows.forEach(r => {
-      if (isAktif_(r.AKTIF) && r.KODE) profilMap[String(r.KODE).trim()] = String(r.ISI || '').trim();
+      if (r.KODE) profilMap[String(r.KODE).trim()] = String(r.ISI || '').trim();
     });
+
+    const sonicRows = readSheetObjects_(ss, 'SONIC_AUDIO').filter(r => isAktif_(r.AKTIF));
+    const galeriGabungan = filterPilar
+      ? readSheetObjects_(ss, 'GALERI_VISUAL').filter(r => isAktif_(r.AKTIF))
+      : ambilGaleriLintas5Pilar_(ss, forceRefresh);
 
     const jejakAll = readSheetObjects_(ss, 'JEJAK_KEGIATAN').filter(r => isAktif_(r.AKTIF));
     const kitabAll = readSheetObjects_(ss, 'PUSTAKA_KITAB').filter(r => isAktif_(r.AKTIF));
@@ -64,16 +78,23 @@ function doGet(e) {
       ok: true,
       version: HUB_VERSION,
       updatedAt: new Date().toISOString(),
+      syncMeta: {
+        masterPetaConnected: true,
+        fivePillarGallerySynced: !filterPilar,
+        totalGalleryItems: galeriGabungan.length
+      },
       assets: {
         logo_header: profilMap.LOGO_HEADER_URL || DEFAULT_LOGO_HEADER,
         logo_footer: profilMap.LOGO_FOOTER_URL || DEFAULT_LOGO_FOOTER
       },
       // Backward-compatible keys untuk Portal Induk (index.html)
-      profil: profilMap,
+      profil: profilRows,
+      profilMap: profilMap,
       pilar: readSheetObjects_(ss, 'PILAR_5').filter(r => isAktif_(r.AKTIF)),
       rilisan: readSheetObjects_(ss, 'RILISAN_TERBARU').filter(r => isAktif_(r.AKTIF)),
-      galeri: readSheetObjects_(ss, 'GALERI_VISUAL').filter(r => isAktif_(r.AKTIF)),
-      audio: readSheetObjects_(ss, 'SONIC_AUDIO').filter(r => isAktif_(r.AKTIF)),
+      galeri: galeriGabungan,
+      sonic: sonicRows,
+      audio: sonicRows,
       asatidz: readSheetObjects_(ss, 'DEWAN_ASATIDZ').filter(r => isAktif_(r.AKTIF)),
       keuangan: readSheetObjects_(ss, 'KEUANGAN_INDUK').filter(r => isAktif_(r.AKTIF)),
       // Super-Adaptive Universal Keys untuk SEMUA 6 Portal
@@ -121,15 +142,15 @@ function inisialisasiTabSuperAdaptiveV2() {
     ['KODE', 'PILAR', 'TAHUN', 'KATEGORI', 'JUDUL', 'RINGKASAN', 'FOTO_URL', 'LINK_ARSIP', 'ZERO_FACE_OK', 'KUNCI_MANUAL', 'AKTIF'],
     [
       ['JJK-01', 'ALL,BROTHERS,FATHERS', '2024', 'Prestasi Kecamatan', 'Juara I Festival Bedug Kecamatan Cengkareng 2024', 'Tim pemuda Musholla Al-Muttaqin meraih Juara I Festival Bedug Tingkat Kecamatan Cengkareng, Jakarta Barat Tahun 2024 beserta hadiah pembinaan Rp2.500.000.', 'https://drive.google.com/file/d/1G_WOCuhef7NTgM9sbH1nKhWZP-sLkEt0/view?usp=drivesdk', 'https://drive.google.com/drive/folders/1-9_DWbS-R7pBGJNu0vTZ6yT_SNVKzWoK', 'YA', 'YA', 'YA'],
-      ['JJK-02', 'ALL,BROTHERS,SISTERS,MOTHERS,FATHERS,KIDS', '2026', 'Maulid Lintas Generasi', 'Maulid Nabi 1448H/2026M — Talk Show Lintas Generasi & Moresco 05', 'Tema "Menyambung Cinta kepada Rasulullah dari Generasi ke Generasi": Talk Show Sesepuh RT 05, Pemuda Moresco 05 & Ibu-Ibu Majelis, Hadroh Al Muttaqin, Storytelling Kisah Rasul untuk Kids, Mahallul Qiyam & Kembulan.', '', 'https://drive.google.com/file/d/1WyBfmA6jqXlAiZh20z3qHXgiWMFZhy7V/view?usp=drivesdk', 'YA', 'YA', 'YA'],
-      ['JJK-03', 'ALL,BROTHERS,FATHERS', '2026', 'Operasional Ramadhan', '14 Program Operasional Ramadhan 2026 & Kader Moresco 05', 'Tarawih, Muadzin, Bilal, Tadarus Ba\'da Ashar, Bukber Harian & Akbar (Nuzulul Qur\'an & Muhasabah), Pengajian Remaja, Pesantren Ramadhan (I\'tikaf, Tahajud, Sahur Bersama), Bangunin Sahur, Hadits Ba\'da Subuh, Imam Rawatib, Kerja Bakti 2x/Pekan, Media Sosmed & Zakat.', '', 'https://drive.google.com/drive/folders/1LNcCluiXxP2_yRsIZG02x72x_6ZFXl8E', 'YA', 'YA', 'YA'],
-      ['JJK-04', 'ALL,MOTHERS', '2026', 'Kemitraan & Apresiasi', 'Pembagian Sarana Ibadah Gratis PT Inti Berkah Sejati (IBS)', 'Program pembagian sarana ibadah gratis dari PT Inti Berkah Sejati khusus bagi jamaah Majelis Ibu-Ibu Al Muttaqin pada Selasa, 15 September 2026 di Musholla Al-Muttaqin.', '', 'https://drive.google.com/file/d/12f949spHArembH0zIjjtC3mtzV9-Diqo/view?usp=drivesdk', 'YA', 'YA', 'YA'],
-      ['JJK-05', 'ALL,KIDS', '2023-2025', 'Syiar Seni Islami', 'Festival Marawis Al Muttaqin Junior (Al Washilah) & Tingkat RPTRA', 'Penampilan tim Marawis santri cilik Musholla Al-Muttaqin pada ajang Festival Marawis Al Washilah dan Festival Marawis Tingkat RPTRA.', '', 'https://drive.google.com/drive/folders/1MNuPnFQXdSH4AbiF3bFreKbsmWQJCYV0', 'YA', 'YA', 'YA'],
-      ['JJK-06', 'BROTHERS,SISTERS,KIDS', '2025-2027', 'Pembinaan Rutin', 'Pesantren Ramadhan, Kajian Kitab Dasar & Tahsin Mingguan Remaja', 'Pengajian kitab Safinatunnajah, Aqidatul Awam & Ta\'lim Muta\'allim, Tadarus Ba\'da Ashar, serta program berkelanjutan Absen Ngaji Tahsin Mingguan Remaja menuju Ramadhan 2027.', '', 'https://drive.google.com/drive/folders/1LYxUFtCx8dgF4M_48BastLWxAs9EolPM', 'YA', 'YA', 'YA'],
-      ['JJK-07', 'ALL,MOTHERS,FATHERS', '2024-2025', 'Tradisi Majelis', 'Tawaquf Ramadhan 2024–2025 & Silaturahmi Lebaran LMJ 2025', 'Rangkaian penutupan pengajian menjelang Ramadhan (Tawaquf) dan kebersamaan Silaturahmi Lebaran lintas keluarga jamaah Musholla Al-Muttaqin.', '', 'https://drive.google.com/drive/folders/1MmUGgs4b290wkoTqZcmKXcHk5bCxPJzJ', 'YA', 'YA', 'YA'],
-      ['JJK-08', 'ALL,SISTERS,KIDS', '2024-2026', 'Syiar Sholawat', 'Playlist Resmi Sholawat Majelis Ta\'lim Al Muttaqin', 'Kumpulan audio sholawat resmi Majelis Ta\'lim Al Muttaqin untuk pembiasaan cinta Rasul bagi santri, remaja, dan keluarga.', '', 'https://drive.google.com/file/d/1CY8qAdiR1uQzxxgaIezJYgxfFgfkQqoM/view?usp=drivesdk', 'YA', 'YA', 'YA'],
+      ['JJK-02', 'ALL,BROTHERS,SISTERS,MOTHERS,FATHERS,KIDS', '2026', 'Maulid Lintas Generasi', 'Maulid Nabi 1448H/2026M — Talk Show Lintas Generasi & Moresco 05', 'Tema "Menyambung Cinta kepada Rasulullah dari Generasi ke Generasi": Talk Show Sesepuh RT 05, Pemuda Moresco 05 & Ibu-Ibu Majelis, Hadroh Al Muttaqin, Storytelling Kisah Rasul untuk Kids, Mahallul Qiyam & Kembulan.', 'https://ahmadizzuddinalqosam-bot.github.io/Al-Muttaqin-Family-Ecosystem/assets/jejak/jjk-02-maulid.jpg', 'https://drive.google.com/file/d/1WyBfmA6jqXlAiZh20z3qHXgiWMFZhy7V/view?usp=drivesdk', 'YA', 'YA', 'YA'],
+      ['JJK-03', 'ALL,BROTHERS,FATHERS', '2026', 'Operasional Ramadhan', '14 Program Operasional Ramadhan 2026 & Kader Moresco 05', 'Tarawih, Muadzin, Bilal, Tadarus Ba\'da Ashar, Bukber Harian & Akbar (Nuzulul Qur\'an & Muhasabah), Pengajian Remaja, Pesantren Ramadhan (I\'tikaf, Tahajud, Sahur Bersama), Bangunin Sahur, Hadits Ba\'da Subuh, Imam Rawatib, Kerja Bakti 2x/Pekan, Media Sosmed & Zakat.', 'https://ahmadizzuddinalqosam-bot.github.io/Al-Muttaqin-Family-Ecosystem/assets/jejak/jjk-03-ramadhan.jpg', 'https://drive.google.com/drive/folders/1LNcCluiXxP2_yRsIZG02x72x_6ZFXl8E', 'YA', 'YA', 'YA'],
+      ['JJK-04', 'ALL,MOTHERS', '2026', 'Kemitraan & Apresiasi', 'Pembagian Sarana Ibadah Gratis PT Inti Berkah Sejati (IBS)', 'Program pembagian sarana ibadah gratis dari PT Inti Berkah Sejati khusus bagi jamaah Majelis Ibu-Ibu Al Muttaqin pada Selasa, 15 September 2026 di Musholla Al-Muttaqin.', 'https://ahmadizzuddinalqosam-bot.github.io/Al-Muttaqin-Family-Ecosystem/assets/jejak/jjk-04-ibs.jpg', 'https://drive.google.com/file/d/12f949spHArembH0zIjjtC3mtzV9-Diqo/view?usp=drivesdk', 'YA', 'YA', 'YA'],
+      ['JJK-05', 'ALL,KIDS', '2023-2025', 'Syiar Seni Islami', 'Festival Marawis Al Muttaqin Junior (Al Washilah) & Tingkat RPTRA', 'Penampilan tim Marawis santri cilik Musholla Al-Muttaqin pada ajang Festival Marawis Al Washilah dan Festival Marawis Tingkat RPTRA.', 'https://drive.google.com/file/d/1MSZLsOOjJlT-E_zCmjkylupE6s06k80f/view?usp=drivesdk', 'https://drive.google.com/drive/folders/1MNuPnFQXdSH4AbiF3bFreKbsmWQJCYV0', 'YA', 'YA', 'YA'],
+      ['JJK-06', 'BROTHERS,SISTERS,KIDS', '2025-2027', 'Pembinaan Rutin', 'Pesantren Ramadhan, Kajian Kitab Dasar & Tahsin Mingguan Remaja', 'Pengajian kitab Safinatunnajah, Aqidatul Awam & Ta\'lim Muta\'allim, Tadarus Ba\'da Ashar, serta program berkelanjutan Absen Ngaji Tahsin Mingguan Remaja menuju Ramadhan 2027.', 'https://ahmadizzuddinalqosam-bot.github.io/Al-Muttaqin-Family-Ecosystem/assets/jejak/jjk-06-tahsin.jpg', 'https://drive.google.com/drive/folders/1LYxUFtCx8dgF4M_48BastLWxAs9EolPM', 'YA', 'YA', 'YA'],
+      ['JJK-07', 'ALL,MOTHERS,FATHERS', '2024-2025', 'Tradisi Majelis', 'Tawaquf Ramadhan 2024–2025 & Silaturahmi Lebaran LMJ 2025', 'Rangkaian penutupan pengajian menjelang Ramadhan (Tawaquf) dan kebersamaan Silaturahmi Lebaran lintas keluarga jamaah Musholla Al-Muttaqin.', 'https://drive.google.com/file/d/1Ncs4J0ZsIbF7w0D-fm9HWEcLlospU5Th/view?usp=drivesdk', 'https://drive.google.com/drive/folders/1MmUGgs4b290wkoTqZcmKXcHk5bCxPJzJ', 'YA', 'YA', 'YA'],
+      ['JJK-08', 'ALL,SISTERS,KIDS', '2024-2026', 'Syiar Sholawat', 'Playlist Resmi Sholawat Majelis Ta\'lim Al Muttaqin', 'Kumpulan audio sholawat resmi Majelis Ta\'lim Al Muttaqin untuk pembiasaan cinta Rasul bagi santri, remaja, dan keluarga.', 'https://ahmadizzuddinalqosam-bot.github.io/Al-Muttaqin-Family-Ecosystem/assets/jejak/jjk-08-sholawat.jpg', 'https://drive.google.com/file/d/1CY8qAdiR1uQzxxgaIezJYgxfFgfkQqoM/view?usp=drivesdk', 'YA', 'YA', 'YA'],
       ['JJK-09', 'BROTHERS,FATHERS', '2024', 'Dokumentasi Prestasi', 'Kebersamaan Tim Bedug Musholla Al-Muttaqin 2024', 'Dokumentasi kekompakan tim bedug pemuda Musholla Al-Muttaqin saat meraih juara pertama tingkat Kecamatan Cengkareng.', 'https://drive.google.com/file/d/1GYddmnJBNQhZ4CxedH1huNUZni85PIx9/view?usp=drivesdk', 'https://drive.google.com/drive/folders/1-9_DWbS-R7pBGJNu0vTZ6yT_SNVKzWoK', 'YA', 'YA', 'YA'],
-      ['JJK-10', 'ALL,KIDS', '2026', 'Video Edukasi & Lomba', 'Produk Al Muttaqin — Video Edukasi & Lomba Santri Kids', 'Kumpulan video edukasi islami (Wudhu, Rakaat Sholat, Arah Kiblat, Hewan Qurban, Harakat Hijaiyah, Manasik Haji, 25 Nama Nabi, Bulan Hijriyah) serta dokumentasi Lomba Adzan, Tahsin Al-Alaq, Hafalan Surah Pendek, Mewarnai & Pawai Muharram.', '', 'https://drive.google.com/drive/folders/1GcOkYxxZYHIJVYH4Oih42uH8Bn4-PBos', 'YA', 'YA', 'YA']
+      ['JJK-10', 'ALL,KIDS', '2026', 'Video Edukasi & Lomba', 'Produk Al Muttaqin — Video Edukasi & Lomba Santri Kids', 'Kumpulan video edukasi islami (Wudhu, Rakaat Sholat, Arah Kiblat, Hewan Qurban, Harakat Hijaiyah, Manasik Haji, 25 Nama Nabi, Bulan Hijriyah) serta dokumentasi Lomba Adzan, Tahsin Al-Alaq, Hafalan Surah Pendek, Mewarnai & Pawai Muharram.', 'https://drive.google.com/file/d/1-CelWXekM6ED0p8L8TaJKANmfSzGyc6O/view?usp=drivesdk', 'https://drive.google.com/drive/folders/1GcOkYxxZYHIJVYH4Oih42uH8Bn4-PBos', 'YA', 'YA', 'YA']
     ]
   );
 
@@ -234,8 +255,11 @@ function syncSemuaArsipDanPetaDrive() {
         const tahun = tahunMatch ? tahunMatch[0] : String(new Date().getFullYear());
         const kode = 'JJK-' + String(shJejak.getLastRow()).padStart(2, '0');
         const url = 'https://drive.google.com/drive/folders/' + sid;
-        // Zero Face Policy: FOTO_URL selalu dikosongkan pada auto-discover sampai diverifikasi manual
-        shJejak.appendRow([kode, pilar, tahun, 'Arsip Kegiatan Auto-Sync', sname, 'Dokumentasi & arsip kegiatan Majelis Ta\'lim Al Muttaqin terdeteksi otomatis dari Google Drive.', '', url, 'YA', 'TIDAK', 'YA']);
+        const isZeroFacePilar = /MOTHERS|SISTERS|IBU|MUSLIMAH/i.test(pilar + ' ' + sname);
+        let autoThumb = cariThumbnailTerbaikDiFolder_(sub, isZeroFacePilar);
+        if (!autoThumb) autoThumb = pilihThumbnailEditorialFallback_(sname, pilar);
+        const zeroFaceOk = (isZeroFacePilar && autoThumb.indexOf('/assets/jejak/') === -1) ? 'TIDAK' : 'YA';
+        shJejak.appendRow([kode, pilar, tahun, 'Arsip Kegiatan Auto-Sync', sname, 'Dokumentasi & arsip kegiatan Majelis Ta\'lim Al Muttaqin terdeteksi otomatis dari Google Drive.', autoThumb, url, zeroFaceOk, 'TIDAK', 'YA']);
         existingJejakIds.add(sid);
         addedJejak++;
         logAudit_(shLog, pilar, 'AUTO_JEJAK', sname, url);
@@ -243,8 +267,42 @@ function syncSemuaArsipDanPetaDrive() {
     }
   });
 
+  // C. Backfill otomatis thumbnail kosong pada baris JEJAK_KEGIATAN yang sudah ada
+  let backfilledThumbs = 0;
+  if (shJejak && shJejak.getLastRow() > 1) {
+    const jData = shJejak.getDataRange().getValues();
+    const hdr = jData[0].map(h => String(h || '').trim().toUpperCase());
+    const idxPilar = hdr.indexOf('PILAR');
+    const idxJudul = hdr.indexOf('JUDUL');
+    const idxFoto = hdr.indexOf('FOTO_URL');
+    const idxArsip = hdr.indexOf('LINK_ARSIP');
+    if (idxFoto !== -1 && idxArsip !== -1) {
+      for (let r = 1; r < jData.length; r++) {
+        const curFoto = String(jData[r][idxFoto] || '').trim();
+        if (curFoto) continue;
+        const linkArsip = String(jData[r][idxArsip] || '').trim();
+        const judul = idxJudul !== -1 ? String(jData[r][idxJudul] || '') : '';
+        const pilar = idxPilar !== -1 ? String(jData[r][idxPilar] || '') : '';
+        const isZeroFacePilar = /MOTHERS|SISTERS|IBU|MUSLIMAH/i.test(pilar + ' ' + judul);
+        let foundThumb = '';
+        const folderMatch = linkArsip.match(/folders\/([a-zA-Z0-9_-]{15,})/);
+        if (folderMatch) {
+          try {
+            const fObj = DriveApp.getFolderById(folderMatch[1]);
+            foundThumb = cariThumbnailTerbaikDiFolder_(fObj, isZeroFacePilar);
+          } catch (e) {}
+        }
+        if (!foundThumb) foundThumb = pilihThumbnailEditorialFallback_(judul, pilar);
+        if (foundThumb) {
+          shJejak.getRange(r + 1, idxFoto + 1).setValue(foundThumb);
+          backfilledThumbs++;
+        }
+      }
+    }
+  }
+
   try {
-    SpreadsheetApp.getUi().alert('✅ Auto-Sync Selesai!\n• Kitab PDF baru ditambahkan: ' + addedKitab + '\n• Folder kegiatan baru ditambahkan: ' + addedJejak);
+    SpreadsheetApp.getUi().alert('✅ Auto-Sync Selesai!\n• Kitab PDF baru ditambahkan: ' + addedKitab + '\n• Folder kegiatan baru ditambahkan: ' + addedJejak + '\n• Thumbnail dokumentasi kosong dilengkapi otomatis: ' + backfilledThumbs);
   } catch (e) {}
 }
 
@@ -337,4 +395,316 @@ function logAudit_(shLog, pilar, aksi, namaFile, url) {
   if (!shLog) return;
   const now = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'dd/MM/yyyy HH:mm');
   shLog.appendRow([now, pilar, aksi, namaFile, now, 'AUTO_ADDED', 'TERVERIFIKASI', url]);
+}
+
+
+/**
+ * ============================================================================
+ * AGREGATOR GALERI OTOMATIS LINTAS 5 PILAR (KIDS, BROTHERS, SISTERS, MOTHERS, FATHERS)
+ * Membaca langsung dari ke-5 Spreadsheet CMS Pilar & menggabungkannya dengan
+ * tab GALERI_VISUAL induk (dengan cache 5 menit agar tetap super cepat).
+ * ============================================================================
+ */
+function ambilGaleriLintas5Pilar_(ssInduk, forceRefresh) {
+  const cacheKey = 'AL_MUTTAQIN_GALERI_5PILAR_V22';
+  const cache = CacheService.getScriptCache();
+  if (!forceRefresh) {
+    try {
+      const cached = cache.get(cacheKey);
+      if (cached) return JSON.parse(cached);
+    } catch (e) {}
+  }
+
+  const out = [];
+  const seenKey = {};
+
+  function normKey_(url, judul) {
+    const u = String(url || '').trim();
+    const m = u.match(/\/d\/([a-zA-Z0-9_-]{15,})/) || u.match(/[?&]id=([a-zA-Z0-9_-]{15,})/);
+    if (m) return 'DRV:' + m[1];
+    if (u) return 'URL:' + u.toLowerCase();
+    return 'TTL:' + String(judul || '').trim().toLowerCase();
+  }
+
+  function pushItem_(item) {
+    const img = String(item.GAMBAR_URL || '').trim();
+    if (!img) return;
+    const k = normKey_(img, item.JUDUL);
+    if (seenKey[k]) return;
+    seenKey[k] = true;
+    out.push(item);
+  }
+
+  function prefixKids_(url) {
+    const u = String(url || '').trim();
+    if (!u) return '';
+    if (/^https?:\/\//i.test(u)) return u;
+    return KIDS_BASE_URL + u.replace(/^\/+/, '');
+  }
+
+  // 0. Item unggulan dari tab GALERI_VISUAL induk
+  readSheetObjects_(ssInduk, 'GALERI_VISUAL').filter(r => isAktif_(r.AKTIF)).forEach(g => {
+    pushItem_({
+      PILAR: String(g.PILAR || 'INDUK').toUpperCase(),
+      KATEGORI: String(g.KATEGORI || 'VISUAL').toUpperCase(),
+      JUDUL: String(g.JUDUL || '').trim(),
+      KETERANGAN: String(g.KETERANGAN || '').trim(),
+      GAMBAR_URL: String(g.GAMBAR_URL || '').trim(),
+      STATUS_VISUAL: String(g.STATUS_VISUAL || 'FINAL').toUpperCase(),
+      LINK_TUJUAN: String(g.LINK_TUJUAN || '#').trim()
+    });
+  });
+
+  // 1. PILAR 01 — KIDS (BUKU + GAMES + LAGU_LIRIK + MERCH)
+  try {
+    const ssKids = SpreadsheetApp.openById(PILLAR_CMS_IDS.KIDS);
+    readSheetObjects_(ssKids, 'BUKU').filter(r => isAktif_(r.AKTIF)).forEach(b => {
+      const img = prefixKids_(b.GAMBAR_COVER);
+      if (!img) return;
+      pushItem_({
+        PILAR: 'KIDS',
+        KATEGORI: 'BUKU',
+        JUDUL: (b.NO ? 'Buku ' + b.NO + ': ' : '') + String(b.JUDUL || '').trim(),
+        KETERANGAN: [b.NAMA_KLASTER, b.HALAMAN, b.STATUS].filter(Boolean).join(' • '),
+        GAMBAR_URL: img,
+        STATUS_VISUAL: String(b.STATUS_VISUAL || 'FINAL').toUpperCase(),
+        LINK_TUJUAN: KIDS_BASE_URL + '#katalog'
+      });
+    });
+    readSheetObjects_(ssKids, 'GAMES').filter(r => isAktif_(r.AKTIF)).forEach(gm => {
+      const img = prefixKids_(gm.GAMBAR);
+      if (!img) return;
+      pushItem_({
+        PILAR: 'KIDS',
+        KATEGORI: 'GAME',
+        JUDUL: String(gm.JUDUL || '').trim(),
+        KETERANGAN: String(gm.DESKRIPSI || gm.BADGE || '').trim(),
+        GAMBAR_URL: img,
+        STATUS_VISUAL: 'FINAL',
+        LINK_TUJUAN: String(gm.URL || KIDS_BASE_URL + '#game').trim()
+      });
+    });
+    readSheetObjects_(ssKids, 'LAGU_LIRIK').filter(r => isAktif_(r.AKTIF)).forEach(lg => {
+      const img = prefixKids_(lg.URL_POSTER_PNG);
+      if (!img) return;
+      pushItem_({
+        PILAR: 'KIDS',
+        KATEGORI: 'POSTER',
+        JUDUL: 'Poster Lirik: ' + String(lg.JUDUL || '').trim(),
+        KETERANGAN: String(lg.SUBJUDUL || lg.TEMPO_DURASI || '').trim(),
+        GAMBAR_URL: img,
+        STATUS_VISUAL: 'FINAL',
+        LINK_TUJUAN: KIDS_BASE_URL
+      });
+    });
+    readSheetObjects_(ssKids, 'MERCH').filter(r => isAktif_(r.AKTIF)).forEach(m => {
+      const img = prefixKids_(m.GAMBAR);
+      if (!img) return;
+      pushItem_({
+        PILAR: 'KIDS',
+        KATEGORI: 'PRODUK',
+        JUDUL: String(m.NAMA_PRODUK || '').trim(),
+        KETERANGAN: String(m.SPESIFIKASI || m.NAMA_KLASTER || '').trim(),
+        GAMBAR_URL: img,
+        STATUS_VISUAL: String(m.STATUS_VISUAL || 'ILUSTRASI').toUpperCase(),
+        LINK_TUJUAN: KIDS_BASE_URL + '#merchandise'
+      });
+    });
+  } catch (e) {}
+
+  // 2. PILAR 02 — BROTHERS (GALERI_POSTER + KATALOG_BUKU ber-cover)
+  try {
+    const ssBro = SpreadsheetApp.openById(PILLAR_CMS_IDS.BROTHERS);
+    readSheetObjects_(ssBro, 'GALERI_POSTER').forEach(g => {
+      const st = String(g.STATUS || 'FINAL').toUpperCase();
+      if (st === 'NONAKTIF' || st === 'TIDAK') return;
+      pushItem_({
+        PILAR: 'BROTHERS',
+        KATEGORI: String(g.KATEGORI || 'VISUAL').toUpperCase(),
+        JUDUL: String(g.JUDUL || '').trim(),
+        KETERANGAN: String(g.DESKRIPSI || '').trim(),
+        GAMBAR_URL: String(g.LINK_GAMBAR_DRIVE || '').trim(),
+        STATUS_VISUAL: st === 'ILUSTRASI' ? 'ILUSTRASI' : 'FINAL',
+        LINK_TUJUAN: 'al-muttaqin-brothers.html#galeri'
+      });
+    });
+    readSheetObjects_(ssBro, 'KATALOG_BUKU').forEach(b => {
+      if (!b.LINK_COVER_DRIVE) return;
+      pushItem_({
+        PILAR: 'BROTHERS',
+        KATEGORI: 'BUKU',
+        JUDUL: (b.KODE_SERI ? b.KODE_SERI + ': ' : '') + String(b.JUDUL_BUKU || '').trim(),
+        KETERANGAN: String(b.SUB_JUDUL || b.DESKRIPSI || '').trim(),
+        GAMBAR_URL: String(b.LINK_COVER_DRIVE || '').trim(),
+        STATUS_VISUAL: 'FINAL',
+        LINK_TUJUAN: 'al-muttaqin-brothers.html#buku'
+      });
+    });
+  } catch (e) {}
+
+  // 3. PILAR 03 — SISTERS (GALERI_POSTER + KATALOG_BUKU ber-cover)
+  try {
+    const ssSis = SpreadsheetApp.openById(PILLAR_CMS_IDS.SISTERS);
+    readSheetObjects_(ssSis, 'GALERI_POSTER').forEach(g => {
+      const st = String(g.STATUS || 'FINAL').toUpperCase();
+      if (st === 'NONAKTIF' || st === 'TIDAK') return;
+      pushItem_({
+        PILAR: 'SISTERS',
+        KATEGORI: String(g.KATEGORI || 'VISUAL').toUpperCase(),
+        JUDUL: String(g.JUDUL || '').trim(),
+        KETERANGAN: String(g.DESKRIPSI || '').trim(),
+        GAMBAR_URL: String(g.LINK_GAMBAR_DRIVE || '').trim(),
+        STATUS_VISUAL: st === 'ILUSTRASI' ? 'ILUSTRASI' : 'FINAL',
+        LINK_TUJUAN: 'al-muttaqin-sisters.html#galeri'
+      });
+    });
+    readSheetObjects_(ssSis, 'KATALOG_BUKU').forEach(b => {
+      if (!b.LINK_COVER_DRIVE) return;
+      pushItem_({
+        PILAR: 'SISTERS',
+        KATEGORI: 'BUKU',
+        JUDUL: (b.KODE_SERI ? b.KODE_SERI + ': ' : '') + String(b.JUDUL_BUKU || '').trim(),
+        KETERANGAN: String(b.SUB_JUDUL || b.DESKRIPSI || '').trim(),
+        GAMBAR_URL: String(b.LINK_COVER_DRIVE || '').trim(),
+        STATUS_VISUAL: 'FINAL',
+        LINK_TUJUAN: 'al-muttaqin-sisters.html#buku'
+      });
+    });
+  } catch (e) {}
+
+  // 4. PILAR 04 — MOTHERS (GALERI_POSTER + KATALOG_BUKU FINAL)
+  try {
+    const ssMom = SpreadsheetApp.openById(PILLAR_CMS_IDS.MOTHERS);
+    readSheetObjects_(ssMom, 'GALERI_POSTER').filter(r => isAktif_(r.AKTIF)).forEach(g => {
+      pushItem_({
+        PILAR: 'MOTHERS',
+        KATEGORI: String(g.KATEGORI || 'POSTER').toUpperCase(),
+        JUDUL: String(g.JUDUL || '').trim(),
+        KETERANGAN: String(g.KETERANGAN || '').trim(),
+        GAMBAR_URL: String(g.GAMBAR_URL || '').trim(),
+        STATUS_VISUAL: String(g.STATUS_VISUAL || 'FINAL').toUpperCase(),
+        LINK_TUJUAN: 'al-muttaqin-mothers.html#galeri'
+      });
+    });
+    readSheetObjects_(ssMom, 'KATALOG_BUKU').filter(r => isAktif_(r.AKTIF) && String(r.STATUS_VISUAL || '').toUpperCase() === 'FINAL').forEach(b => {
+      pushItem_({
+        PILAR: 'MOTHERS',
+        KATEGORI: 'BUKU',
+        JUDUL: (b.KODE ? b.KODE + ': ' : '') + String(b.JUDUL || '').trim(),
+        KETERANGAN: String(b.DESKRIPSI || '').trim(),
+        GAMBAR_URL: String(b.GAMBAR_URL || '').trim(),
+        STATUS_VISUAL: 'FINAL',
+        LINK_TUJUAN: 'al-muttaqin-mothers.html#katalog'
+      });
+    });
+  } catch (e) {}
+
+  // 5. PILAR 05 — FATHERS (GALERI_POSTER + KATALOG_BUKU FINAL)
+  try {
+    const ssFth = SpreadsheetApp.openById(PILLAR_CMS_IDS.FATHERS);
+    readSheetObjects_(ssFth, 'GALERI_POSTER').filter(r => isAktif_(r.AKTIF)).forEach(g => {
+      pushItem_({
+        PILAR: 'FATHERS',
+        KATEGORI: String(g.KATEGORI || 'POSTER').toUpperCase(),
+        JUDUL: String(g.JUDUL || '').trim(),
+        KETERANGAN: String(g.KETERANGAN || '').trim(),
+        GAMBAR_URL: String(g.GAMBAR_URL || '').trim(),
+        STATUS_VISUAL: String(g.STATUS_VISUAL || 'FINAL').toUpperCase(),
+        LINK_TUJUAN: 'al-muttaqin-fathers.html#galeri'
+      });
+    });
+    readSheetObjects_(ssFth, 'KATALOG_BUKU').filter(r => isAktif_(r.AKTIF) && String(r.STATUS_VISUAL || '').toUpperCase() === 'FINAL').forEach(b => {
+      pushItem_({
+        PILAR: 'FATHERS',
+        KATEGORI: 'BUKU',
+        JUDUL: (b.KODE ? b.KODE + ': ' : '') + String(b.JUDUL || '').trim(),
+        KETERANGAN: String(b.DESKRIPSI || '').trim(),
+        GAMBAR_URL: String(b.GAMBAR_URL || '').trim(),
+        STATUS_VISUAL: 'FINAL',
+        LINK_TUJUAN: 'al-muttaqin-fathers.html#katalog'
+      });
+    });
+  } catch (e) {}
+
+  // 6. Produk Studio Realistis Ummahat Series (Mothers) & Qawwam Series (Fathers) — Zero SVG
+  const STUDIO_BASE = 'https://ahmadizzuddinalqosam-bot.github.io/Al-Muttaqin-Family-Ecosystem/assets/merch/';
+  const STUDIO_MERCH_ITEMS = [
+    { PILAR: 'MOTHERS', KATEGORI: 'PRODUK', JUDUL: 'Totebag Kanvas Premium "Taman Surga Ummahat"', KETERANGAN: 'Kanvas twill ivory bordir emas sage & mauve • Edisi Majelis Ibu-Ibu', GAMBAR_URL: STUDIO_BASE + 'ummahat-01-totebag.jpg', STATUS_VISUAL: 'FINAL', LINK_TUJUAN: 'al-muttaqin-mothers.html#merchandise' },
+    { PILAR: 'MOTHERS', KATEGORI: 'PRODUK', JUDUL: 'Mukena Travel Silky Sage & Pouch Bordir', KETERANGAN: 'Armani silk lembut + pouch resleting mini emas • Zero Face Muslimah', GAMBAR_URL: STUDIO_BASE + 'ummahat-02-mukena.jpg', STATUS_VISUAL: 'FINAL', LINK_TUJUAN: 'al-muttaqin-mothers.html#merchandise' },
+    { PILAR: 'MOTHERS', KATEGORI: 'PRODUK', JUDUL: 'Sajadah Travel Saku & Tasbih Mutiara 33', KETERANGAN: 'Sajadah lipat motif mihrab sage-gold + tasbih mutiara ivory', GAMBAR_URL: STUDIO_BASE + 'ummahat-03-sajadah.jpg', STATUS_VISUAL: 'FINAL', LINK_TUJUAN: 'al-muttaqin-mothers.html#merchandise' },
+    { PILAR: 'MOTHERS', KATEGORI: 'PRODUK', JUDUL: 'Tumbler Vacuum Stainless "Majelis Ummahat"', KETERANGAN: '500ml matte sage green dengan grafir laser emas anti-karat', GAMBAR_URL: STUDIO_BASE + 'ummahat-04-tumbler.jpg', STATUS_VISUAL: 'FINAL', LINK_TUJUAN: 'al-muttaqin-mothers.html#merchandise' },
+    { PILAR: 'MOTHERS', KATEGORI: 'PRODUK', JUDUL: 'Buku Catatan Kajian & Jurnal Doa Ummahat', KETERANGAN: 'Hardcover linen mauve-ivory emboss emas A5 • 160 halaman', GAMBAR_URL: STUDIO_BASE + 'ummahat-05-jurnal.jpg', STATUS_VISUAL: 'FINAL', LINK_TUJUAN: 'al-muttaqin-mothers.html#merchandise' },
+    { PILAR: 'MOTHERS', KATEGORI: 'PRODUK', JUDUL: 'Lanyard & Pin Bros Pengurus Majelis Ibu-Ibu', KETERANGAN: 'Tali satin sage-gold & bros enamel bundar elegan', GAMBAR_URL: STUDIO_BASE + 'ummahat-06-lanyard.jpg', STATUS_VISUAL: 'FINAL', LINK_TUJUAN: 'al-muttaqin-mothers.html#merchandise' },
+    { PILAR: 'FATHERS', KATEGORI: 'PRODUK', JUDUL: 'Baju Koko / Kurta Qawwam Deep Emerald', KETERANGAN: 'Katun Toyobo premium • Monogram kecil di dada kiri, punggung polos bersih', GAMBAR_URL: STUDIO_BASE + 'qawwam-01-koko.jpg', STATUS_VISUAL: 'FINAL', LINK_TUJUAN: 'al-muttaqin-fathers.html#merchandise' },
+    { PILAR: 'FATHERS', KATEGORI: 'PRODUK', JUDUL: 'Peci Songkok Nasional & Peci Rajut Qawwam', KETERANGAN: 'Beludru hitam AC + peci rajut tebal charcoal-emerald', GAMBAR_URL: STUDIO_BASE + 'qawwam-02-peci.jpg', STATUS_VISUAL: 'FINAL', LINK_TUJUAN: 'al-muttaqin-fathers.html#merchandise' },
+    { PILAR: 'FATHERS', KATEGORI: 'PRODUK', JUDUL: 'Sarung Tenun Premium "Qawwam Series"', KETERANGAN: 'Motif geometris deep emerald, charcoal & garis tipis emas', GAMBAR_URL: STUDIO_BASE + 'qawwam-03-sarung.jpg', STATUS_VISUAL: 'FINAL', LINK_TUJUAN: 'al-muttaqin-fathers.html#merchandise' },
+    { PILAR: 'FATHERS', KATEGORI: 'PRODUK', JUDUL: 'Sajadah Travel Saku & Tasbih Kayu Kokka 33', KETERANGAN: 'Sajadah lipat charcoal-emerald + tasbih kokka cokelat tua', GAMBAR_URL: STUDIO_BASE + 'qawwam-04-sajadah.jpg', STATUS_VISUAL: 'FINAL', LINK_TUJUAN: 'al-muttaqin-fathers.html#merchandise' },
+    { PILAR: 'FATHERS', KATEGORI: 'PRODUK', JUDUL: 'Tumbler Vacuum Matte Charcoal "Majelis Qawwam"', KETERANGAN: '500ml stainless steel matte charcoal dengan grafir laser emas', GAMBAR_URL: STUDIO_BASE + 'qawwam-05-tumbler.jpg', STATUS_VISUAL: 'FINAL', LINK_TUJUAN: 'al-muttaqin-fathers.html#merchandise' },
+    { PILAR: 'FATHERS', KATEGORI: 'PRODUK', JUDUL: 'Buku Catatan Kajian & Jurnal Pemimpin Keluarga', KETERANGAN: 'Hardcover kulit sintetis charcoal-emerald emboss emas A5', GAMBAR_URL: STUDIO_BASE + 'qawwam-06-jurnal.jpg', STATUS_VISUAL: 'FINAL', LINK_TUJUAN: 'al-muttaqin-fathers.html#merchandise' },
+    { PILAR: 'FATHERS', KATEGORI: 'PRODUK', JUDUL: 'Lanyard & ID Card Panitia / Pengurus Bapak-Bapak', KETERANGAN: 'Lanyard emerald-gold + holder kulit charcoal premium', GAMBAR_URL: STUDIO_BASE + 'qawwam-07-lanyard.jpg', STATUS_VISUAL: 'FINAL', LINK_TUJUAN: 'al-muttaqin-fathers.html#merchandise' }
+  ];
+  STUDIO_MERCH_ITEMS.forEach(item => pushItem_(item));
+
+  try {
+    const serialized = JSON.stringify(out);
+    if (serialized.length < 95000) cache.put(cacheKey, serialized, 300);
+  } catch (e) {}
+  return out;
+}
+
+
+/**
+ * Mencari foto/video terbaik di dalam folder (hingga 1 tingkat subfolder)
+ * untuk dijadikan thumbnail otomatis pada tab JEJAK_KEGIATAN.
+ * Mematuhi protokol Zero Face Muslimah untuk pilar SISTERS & MOTHERS.
+ */
+function cariThumbnailTerbaikDiFolder_(folder, isZeroFacePilar) {
+  function scanFiles_(fld) {
+    const imgs = [];
+    const vids = [];
+    const files = fld.getFiles();
+    while (files.hasNext()) {
+      const fl = files.next();
+      const mt = String(fl.getMimeType() || '').toLowerCase();
+      const nm = String(fl.getName() || '').toLowerCase();
+      if (isZeroFacePilar) {
+        // Hanya pilih poster/flyer/banner/cover/pdf aman (bukan foto wajah jamaah)
+        if ((mt.indexOf('image/') === 0 || mt.indexOf('pdf') >= 0) && /poster|flyer|banner|cover|undangan|surat|katalog|logo|hadiah/i.test(nm)) {
+          imgs.push(fl);
+        }
+      } else {
+        if (mt.indexOf('image/') === 0) imgs.push(fl);
+        else if (mt.indexOf('video/') === 0) vids.push(fl);
+      }
+    }
+    if (imgs.length > 0) return imgs[0];
+    if (vids.length > 0) return vids[0];
+    return null;
+  }
+
+  let best = scanFiles_(folder);
+  if (!best) {
+    const subs = folder.getFolders();
+    let checked = 0;
+    while (subs.hasNext() && checked < 6) {
+      checked++;
+      best = scanFiles_(subs.next());
+      if (best) break;
+    }
+  }
+  if (best) {
+    try { best.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW); } catch (e) {}
+    return best.getUrl();
+  }
+  return '';
+}
+
+function pilihThumbnailEditorialFallback_(judul, pilar) {
+  const base = 'https://ahmadizzuddinalqosam-bot.github.io/Al-Muttaqin-Family-Ecosystem/assets/jejak/';
+  const txt = (String(judul || '') + ' ' + String(pilar || '')).toLowerCase();
+  if (/sholawat|hadroh|marawis|audio|playlist/.test(txt)) return base + 'jjk-08-sholawat.jpg';
+  if (/ibs|hadiah|sarana ibadah|mukena|sajadah|ibu|mothers|sisters|muslimah/.test(txt)) return base + 'jjk-04-ibs.jpg';
+  if (/tahsin|kitab|pesantren|ngaji|remaja/.test(txt)) return base + 'jjk-06-tahsin.jpg';
+  if (/ramadhan|tarawih|bukber|sahur|tawaquf|lebaran/.test(txt)) return base + 'jjk-03-ramadhan.jpg';
+  return base + 'jjk-02-maulid.jpg';
 }
